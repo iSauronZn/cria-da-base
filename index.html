@@ -2338,8 +2338,26 @@ function mesa(c) {
   vol();
 }
 const vol = () => { if (!ac) return; const t = ac.currentTime; mst.gain.setTargetAtTime(pf.v, t, .03); fx.gain.setTargetAtTime(pf.e ? 2.1 : 0, t, .03); mus.gain.setTargetAtTime(pf.m && cena === 'menu' ? .7 : 0, t, .25); tor.gain.setTargetAtTime(pf.e && cena === 'jogo' ? .13 + nivel * .2 : 0, t, .5); };
+/* No iPhone, som de página obedece ao modo silencioso. Aqui o jogo avisa que é mídia, como um tocador de música.
+   Safari novo: audioSession. Safari antigo: um áudio mudo em repetição faz o mesmo efeito. */
+const iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); let mudo = null, preso = 0;
+function mudoURL() { const n = 4000, b = new DataView(new ArrayBuffer(44 + n)), w = (p, t) => [...t].forEach((c, i) => b.setUint8(p + i, c.charCodeAt(0))); w(0, 'RIFF'); b.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, 8000, true); b.setUint32(28, 8000, true); b.setUint16(32, 1, true); b.setUint16(34, 8, true); w(36, 'data'); b.setUint32(40, n, true); for (let i = 0; i < n; i++) b.setUint8(44 + i, 128); return URL.createObjectURL(new Blob([b.buffer], { type: 'audio/wav' })); }
+function midia(on) {
+  try { if (navigator.audioSession) { navigator.audioSession.type = on ? 'playback' : 'auto'; return; } } catch (e) { }
+  if (!iOS) return; try { if (on) { if (!mudo) { mudo = new Audio(mudoURL()); mudo.loop = true; mudo.setAttribute('playsinline', ''); } if (mudo.paused) { const p = mudo.play(); p && p.catch(() => { }); } } else if (mudo) mudo.pause(); } catch (e) { }
+}
 /* o navegador só libera som depois de um toque */
-function liga() { if (!AC || (!pf.e && !pf.m)) return; try { if (!ac) { mesa(new AC()); if (!tq) tq = setInterval(toca, 90); } if (ac.state !== 'running' && !document.hidden) ac.resume(); } catch (e) { } }
+function liga() {
+  const on = pf.e || pf.m; if (!AC) return; if (!on) return midia(0);
+  try {
+    midia(1); if (!ac) { mesa(new AC()); if (!tq) tq = setInterval(toca, 90); }
+    if (ac.state !== 'running' && !document.hidden) {
+      const c = ac, p = c.resume(); p && p.catch(() => { });
+      /* depois de uma ligação ou de trocar de app, o iPhone às vezes não devolve o som: monta a mesa de novo no toque seguinte */
+      clearTimeout(dorme); dorme = setTimeout(() => { if (ac === c && c.state !== 'running' && !document.hidden && ++preso > 1) { preso = 0; ac = null; try { c.close(); } catch (e) { } } }, 900);
+    } else preso = 0;
+  } catch (e) { }
+}
 const ok = () => ac && pf.e && (ac.state === 'running' || ac.off);
 /* ---------- peças ---------- */
 function nota(f, t, d, g, tp = 'triangle', to = fx, f2, at = .006) { const o = ac.createOscillator(), a = ac.createGain(); o.type = tp; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(g, t + at); a.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(a); a.connect(to); o.start(t); o.stop(t + d + .03); }
@@ -2403,9 +2421,9 @@ function muda(c, o = {}) { if (c !== cena) { cena = c; if (c === 'jogo') { nivel
 /* sobe a torcida por um instante */
 function agita(x = 1) { if (!ok() || cena !== 'jogo') return; const t = ac.currentTime, b = .13 + nivel * .2; tor.gain.cancelScheduledValues(t); tor.gain.setTargetAtTime(b * (1 + x), t, .15); tor.gain.setTargetAtTime(b, t + 1.1, .7); }
 function ajusta(k, v) { pf[k] = v; try { localStorage.setItem(CH, JSON.stringify(pf)); } catch (e) { } liga(); vol(); }
-document.addEventListener('pointerup', liga, true); document.addEventListener('click', liga, true); document.addEventListener('keydown', liga, true);
-document.addEventListener('visibilitychange', () => { if (!ac) return; clearTimeout(dorme); if (document.hidden) ac.suspend && ac.suspend(); else ac.resume && ac.resume(); });
-window.SOM = { som, fala, muda, agita, ajusta, get pf() { return pf; }, tem: !!AC, get cena() { return cena; }, get est() { return ac ? ac.state : 'nada'; }, _t: { mesa, E, compasso, bateria, get mus() { return mus; }, get tor() { return tor; }, off: c => { c.off = 1; } } };
+for (const n of ['pointerup', 'touchend']) document.addEventListener(n, liga, { capture: true, passive: true }); document.addEventListener('click', liga, true); document.addEventListener('keydown', liga, true);
+document.addEventListener('visibilitychange', () => { if (!ac) return; clearTimeout(dorme); try { if (document.hidden) { mudo && mudo.pause(); ac.suspend(); } else { if (pf.e || pf.m) midia(1); const p = ac.resume(); p && p.catch(() => { }); } } catch (e) { } });
+window.SOM = { som, liga, fala, muda, agita, ajusta, get pf() { return pf; }, tem: !!AC, get cena() { return cena; }, get est() { return ac ? ac.state : 'nada'; }, _t: { mesa, E, compasso, bateria, get mus() { return mus; }, get tor() { return tor; }, off: c => { c.off = 1; } } };
 }
 
 </script>
@@ -2555,13 +2573,13 @@ const SM = window.SOM || { som() { }, fala() { }, muda() { }, agita() { }, ajust
 const trilha = () => SM.muda(L ? 'jogo' : E_ ? 'ent' : 'menu');
 let avs = null, avn = 0;
 function avisa() { if (res && res !== avs) { avs = res; const m = res.M || {}; if (res.title) SM.som('taca'); else if (res.sobe || m.cn > 0) SM.som('passou'); else if (m.cn < 0) SM.som('caiu'); else if (res.les) SM.som('dor'); } if (!res) { const n = S && S.newAch ? S.newAch.length : 0; if (n > avn && $('#modal [data-a=ach]')) SM.som('medalha'); avn = n; } }
-const TOQ = { tab: 'aba', svida: 'aba', sevo: 'aba', salb: 'aba', tsub: 'aba', irv: 'aba', fol: 'abre', inf: 'abre', ajuda: 'abre', folx: 'fecha', inff: 'fecha', no: 'fecha', ajfim: 'fecha', ok: 'fecha', pop: 'fecha', nvok: 'fecha', up: 'sobe', autoup: 'sobe', posta: 'posta', merc: 'assina', staff: 'caixa', play: '', opt: '', kbate: '', sair: '', end: '', som1: '', som2: '', vol: '' };
+const TOQ = { tsom: '', tab: 'aba', svida: 'aba', sevo: 'aba', salb: 'aba', tsub: 'aba', irv: 'aba', fol: 'abre', inf: 'abre', ajuda: 'abre', folx: 'fecha', inff: 'fecha', no: 'fecha', ajfim: 'fecha', ok: 'fecha', pop: 'fecha', nvok: 'fecha', up: 'sobe', autoup: 'sobe', posta: 'posta', merc: 'assina', staff: 'caixa', play: '', opt: '', kbate: '', sair: '', end: '', som1: '', som2: '', vol: '' };
 const toque = (a, v) => { if (a === 'tr') return SM.som(v === 'rest' ? 'descanso' : 'treino'); if (a === 'yes' && ask) return SM.som(ask.s || 'clique'); const k = a in TOQ ? TOQ[a] : 'clique'; if (k) SM.som(k); };
 const icSom = () => { const on = SM.pf.e || SM.pf.m; return `<svg width="22" height="22" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 4h2v4h-2zM3 3h1v6h-1zM4 2h1v8h-1zM5 1h1v10h-1z${on ? 'M7 4h1v4h-1zM9 3h1v6h-1zM11 2h1v8h-1z' : 'M7 4h1v1h-1zM8 5h1v2h-1zM9 4h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1z'}"/></svg>`; };
 const btSom = (c = 'ajb') => SM.tem ? `<button class="${c} bsom" data-a="som1" aria-pressed="${!!(SM.pf.e || SM.pf.m)}" aria-label="Som">${icSom()}</button>` : '';
 /* ajustes: som, música e imprensa */
 const liga2 = (a, v, on, t, x) => `<button class="bt lig lj" data-a="${a}" data-v="${v}" role="switch" aria-checked="${!!on}"><span><b>${t}</b><small>${x}</small></span><i></i></button>`;
-const vAjus = () => `<section class="cd ajus"><h2>Ajustes</h2>${SM.tem ? `${liga2('som2', 'e', SM.pf.e, 'Sons do jogo', 'Torcida, apito, chute, gol e botões')}${liga2('som2', 'm', SM.pf.m, 'Música', 'Toca nas telas, fora da partida')}<div class="row sb"><b>Volume</b><div class="p3 vols">${[[.35, 'Baixo'], [.8, 'Médio'], [1.25, 'Alto']].map(([v, n]) => `<button class="op ${SM.pf.v === v ? 'on' : ''}" data-a="vol" data-v="${v}" aria-pressed="${SM.pf.v === v}"><b>${n}</b></button>`).join('')}</div></div><p class="mu">Sem som no iPhone? Tire do modo silencioso, na chave lateral ou na Central de Controle.</p>` : ''}${S && !S.over ? `<h3>Entrevistas</h3><div class="p3">${[[0, 'Normal'], [1, 'Só as especiais'], [2, 'Nunca']].map(([v, n]) => `<button class="op ${(S.entv || 0) === v ? 'on' : ''}" data-a="entv" data-v="${v}" aria-pressed="${(S.entv || 0) === v}"><b>${n}</b></button>`).join('')}</div>` : ''}</section>`;
+const vAjus = () => `<section class="cd ajus"><h2>Ajustes</h2>${SM.tem ? `${liga2('som2', 'e', SM.pf.e, 'Sons do jogo', 'Torcida, apito, chute, gol e botões')}${liga2('som2', 'm', SM.pf.m, 'Música', 'Toca nas telas, fora da partida')}<div class="row sb"><b>Volume</b><div class="p3 vols">${[[.35, 'Baixo'], [.8, 'Médio'], [1.25, 'Alto']].map(([v, n]) => `<button class="op ${SM.pf.v === v ? 'on' : ''}" data-a="vol" data-v="${v}" aria-pressed="${SM.pf.v === v}"><b>${n}</b></button>`).join('')}</div></div><button class="bt" data-a="tsom">Testar o som</button><p class="mu" id="ssom" role="status">Não ouviu? Suba o volume com a música tocando e confira o modo silencioso.</p>` : ''}${S && !S.over ? `<h3>Entrevistas</h3><div class="p3">${[[0, 'Normal'], [1, 'Só as especiais'], [2, 'Nunca']].map(([v, n]) => `<button class="op ${(S.entv || 0) === v ? 'on' : ''}" data-a="entv" data-v="${v}" aria-pressed="${(S.entv || 0) === v}"><b>${n}</b></button>`).join('')}</div>` : ''}</section>`;
 function vTitle() { return `<div class="tl"><h1>Cria<br>da Base</h1><div class="fig"><div class="in"><canvas data-c="tit" width="230" height="116"></canvas></div></div><p style="max-width:44ch">Você tem 16 anos e um lugar no banco do Sub-17. Treine, decida os lances e faça alguém chamar seu nome no draft.</p><button class="bt p" data-a="new" style="min-width:270px">Criar meu jogador</button><div class="row"><button class="bt" data-a="ajuda">Como se joga</button>${btSom('bt')}</div><p class="mu" >Clubes, ligas e atletas são inventados.</p><div style="width:min(620px,100%)">${vSaves()}</div></div>`; }
 
 const forca = id => id > 176 ? 2 : C.LIGAC[id] ? (C.club(id).s >= 80 || (C.SUL.includes(C.LIGAC[id]) && C.club(id).s > 74) ? 5 : ptOf(id) === 'g' ? 4 : 3) : id > 9 ? (C.porte(id) === 'g' ? (C.club(id).s > 74 ? 5 : 4) : 3) : C.club(id).s > 48 ? 2 : 1;
@@ -3175,6 +3193,7 @@ const X = {
   staff: v => { const c = C.staffCost(S, v); if (S.money >= c) { S.money -= c; S.staff[v] = 1; save(); draw(); } },
   fim: () => { C.seasonEnd(S); save(); draw(); }, after: () => { C.afterSeason(S); tdiv = null; note = ''; save(); go('home'); }, psair: () => { ask = { t: 'Pedir para sair?', b: 'Confiança do técnico -6, vestiário -8 e popularidade -3. Em troca, o clube abre conversa com outros times.', y: 'Pedir para sair', f: () => { C.pedeSair(S); save(); draw(); } }; drawMod(); }, sign: v => { const e = S.pend[0]; C.sign(S, v === 'up' ? e.up : v === 'ren' ? e.ren : e.of[+v]); tdiv = null; save(); go('home'); }, loan: v => { const e = S.pend[0]; C.loan(S, (e.of || [e.c])[+v], v !== 'n'); tdiv = null; save(); draw(); }, pop: () => { S.pend.shift(); save(); draw(); },
   som1: () => { const on = !(SM.pf.e || SM.pf.m); SM.ajusta('e', on ? 1 : 0); SM.ajusta('m', on ? 1 : 0); document.querySelectorAll('.bsom').forEach(b => { b.innerHTML = icSom(); b.setAttribute('aria-pressed', on); }); if (on) SM.som('aba'); },
+  tsom: () => { if (!SM.pf.e) SM.ajusta('e', 1); SM.liga && SM.liga(); setTimeout(() => { SM.som('gol'); const e = $('#ssom'); if (e) e.textContent = SM.est === 'running' ? 'O jogo está tocando um gol agora. Se você não ouve, é o volume, o modo silencioso ou um fone conectado.' : 'O navegador bloqueou o som. Toque de novo. Se continuar, feche a página e abra outra vez.'; }, 350); },
   som2: v => { SM.ajusta(v, SM.pf[v] ? 0 : 1); const y = scrollY; draw(); scrollTo(0, y); foco('som2', v); SM.som('aba'); }, vol: v => { SM.ajusta('v', +v); const y = scrollY; draw(); scrollTo(0, y); SM.som('sobe'); }, entv: v => { S.entv = +v; save(); const y = scrollY; draw(); scrollTo(0, y); },
   eres: v => { const e = S.pend[0], a = C.responde(S, e, +v); E_ = { ...E_, f: 'a', x: a[1], tom: a[0], ok: 0, sm: 0 }; save(); drawMod(); },
   eprox: () => { const e = S.pend[0]; if (!E_ || E_.f !== 'a') return; if (e.h.length < C.total(e)) { E_ = null; drawMod(); return; } const r = C.fechaEnt(S, e); E_ = { ...E_, f: 'fim', r, sm: 0 }; save(); drawMod(); },
