@@ -33,8 +33,10 @@ const BONECOS = (() => {
       let ang = longa ? (g ? mistura(1.15, 1.62, p) : o.guarda ? .5 : 1.15 + resp * .02) : g ? mistura(-1.15, 1.95, p) : o.guarda ? -.12 : .62 + resp * .03; if (t === 'arco') ang = 0;
       if (o.anda) c.rotate(.1); else if (o.guarda) c.rotate(-.05); if (g && !bate) c.rotate(-.08 * p);
       const mx = (mao[0] - a.x) * u, my = (mao[1] - h) * u + (bate ? 0 : resp * .5);
-      if (t && !(t === 'arco')) naMao(mx, my, () => arma(c, t, 0, 0, ang)); quadro(bate ? 'g' : 'p', 1, bate ? 1 : 1 + resp * .008); if (t === 'arco') naMao(mx, my, () => arma(c, t, 0, 0, 0));
-      if (k.escudo) escudo(c, mx + (o.guarda ? 5 : bate ? -20 : -3), my - (o.guarda ? 6 : 1), k.escudo); c.restore(); return;
+      quadro(bate ? 'g' : 'p', 1, bate ? 1 : 1 + resp * .008); if (t) naMao(mx, my, () => arma(c, t, 0, 0, ang));
+      /* os punhos por cima do cabo, para a mão segurar de verdade */
+      if (t && a.maos) { const r = a.maos[2], [x, y, w] = a.r; c.save(); c.beginPath(); c.arc(mx, my, r * u, 0, 7); c.clip(); c.scale(u, u); c.drawImage(i, x, y, w, h, -a.x, -h + (bate ? 0 : resp * .5 / u), w, h); c.restore(); }
+      if (k.escudo) naMao(mx + (o.guarda ? 8 : bate ? -19 : 5), my + (o.guarda ? 5 : bate ? 13 : 13), () => { c.scale(.78, .78); escudo(c, 0, 0, k.escudo); }); c.restore(); return;
     }
     const n = lado || o.luta ? 'l' : o.d === 'c' ? 'c' : 'f', a = m[n], [x, y, w, h] = a.r, bob = o.anda ? Math.abs(Math.cos(o.t * 11)) * h * .02 : 0;
     /* arma na mão, atrás do corpo */

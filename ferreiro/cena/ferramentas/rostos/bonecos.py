@@ -25,6 +25,14 @@ def partes(R,n):
     return out
 def pes(P,f=.06):
     h=P.shape[0]; r=np.where(P[int(h*(1-f)):,:,3].max(0)>120)[0]; return (r.min()+r.max())/2
+def punhos(q,n):
+    # pele: matiz quente, clara; fora do rosto (alto) e das pernas
+    h,w=q.shape[:2]; H=cv2.cvtColor(q[...,:3],cv2.COLOR_BGR2HSV); m=((q[...,3]>200)&(H[...,0]<22)&(H[...,1]>25)&(H[...,1]<150)&(H[...,2]>165)).astype('uint8')
+    if n=='p': m[:int(h*.25)]=0; m[int(h*.56):]=0; m[:,:int(w*.25)]=0
+    else: m[:int(h*.12)]=0; m[int(h*.5):]=0; m[:,:int(w*.62)]=0
+    m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((3,3),'uint8')); m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((9,9),'uint8')); z,_,S,C=cv2.connectedComponentsWithStats(m); L=[i for i in range(1,z) if S[i,4]>50]
+    if not L: return None
+    L=sorted(L,key=lambda i:-S[i,4])[:2]; x0,y0=min(S[i,0] for i in L),min(S[i,1] for i in L); x1,y1=max(S[i,0]+S[i,2] for i in L),max(S[i,1]+S[i,3] for i in L); return [int((x0+x1)/2),int((y0+y1)/2),int(max(x1-x0,y1-y0)/2+4)]
 def faz(k):
     cel,meta=[],{}; cf=CFG.get(k,{}); esc=None
     for t in 'vlk':
@@ -40,6 +48,10 @@ def faz(k):
         h,w=q.shape[:2]; F[:h,x:x+w]=q; m={'r':[x,0,w,h],'x':round(pes(q),1)}
         if n in 'flc':
             A=q[...,3]>120; f=A[int(h*.9):int(h*.965)].any(0); r=np.where(f)[0]; m['perna']=[int(r.min()),int(r.max())]; v=np.where(A[int(h*.49):int(h*.56)].any(0))[0]; m['mao']=[int(v.min()),int(v.max())]
+        if n in 'pg':
+            a=cf.get('maos_'+n) or punhos(q,n)
+            if a: m['maos']=a
+            else: print('SEM PUNHO',k,n)
         meta[n]=m; x+=w+4
     cv2.imwrite(f'b2/{k}.webp',F,[cv2.IMWRITE_WEBP_QUALITY,86]); cv2.imwrite(f'b2/{k}.png',F); return meta
 if __name__=='__main__':
