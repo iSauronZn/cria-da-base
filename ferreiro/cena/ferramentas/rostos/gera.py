@@ -3,7 +3,7 @@ import sys,json,time,gc,os,torch
 from PIL import Image
 from diffusers import Flux2KleinPipeline
 torch.set_num_threads(4); D='k'; T=torch.bfloat16
-L=[q for q in json.load(open(sys.argv[1])) if not os.path.exists(q['sai'])]; N=160
+L=[q for q in json.load(open(sys.argv[1])) if not os.path.exists(q['sai'])]; N=320
 if not L: sys.exit()
 with torch.inference_mode():
     t=time.time(); p=Flux2KleinPipeline.from_pretrained(D,transformer=None,vae=None,torch_dtype=T); E={}

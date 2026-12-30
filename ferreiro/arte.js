@@ -10,7 +10,7 @@ const ARTE = (() => {
   const bola = (c, x, y, rx, ry, cor, lw = 1.8) => { lw *= .62; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, 7); c.fillStyle = cor; c.fill(); if (lw) { c.strokeStyle = INK; c.lineWidth = lw; c.stroke(); } };
 
   function arma(c, t, x, y, a) {
-    c.save(); c.translate(x, y); c.rotate(a);
+    c.save(); c.translate(x, y); c.rotate(a); if (BONECOS.peca(c, t)) { c.restore(); return; }
     if (t === 'espada' || t === 'curta') { const n = t === 'espada' ? 47 : 28; f(c, `M-3 -6 L-3 ${-n + 6} L0 ${-n} L3 ${-n + 6} L3 -6Z`, '#b9c4ce', 0, 1.6); f(c, 'M-8 -7 H8 V-4 H-8Z', '#b08a4c', -99, 1.4); membro(c, [[0, -3], [0, 5]], 2.6, '#4a2f22'); }
     if (t === 'lanca') { membro(c, [[0, 22], [0, -40]], 2.2, '#7a5638'); f(c, 'M-4 -40 L0 -54 L4 -40Z', '#b9c4ce', 0, 1.5); }
     if (t === 'forcado') { membro(c, [[0, 24], [0, -34]], 2.2, '#8a6440'); l(c, 'M-6 -46 V-36 H6 V-46 M0 -36 V-48', INK, 4); l(c, 'M-6 -46 V-36 H6 V-46 M0 -36 V-48', '#9aa3ad', 1.8); }
@@ -19,7 +19,7 @@ const ARTE = (() => {
     if (t === 'arco') { l(c, 'M0 -22 C14 -14 14 14 0 22', INK, 5); l(c, 'M0 -22 C14 -14 14 14 0 22', '#a3713f', 2.6); l(c, 'M0 -22 L0 22', '#e8ddd0', .9); }
     c.restore();
   }
-  const escudo = (c, x, y, cor) => { c.save(); c.translate(x, y); f(c, 'M-9 -13 Q0 -17 9 -13 V2 Q8 11 0 16 Q-8 11 -9 2Z', cor, 0, 1.8); l(c, 'M0 -14 V14 M-8 -3 H8', cla(cor, .35), 1.6); c.restore(); };
+  const escudo = (c, x, y, cor) => { c.save(); c.translate(x, y); if (BONECOS.peca(c, { '#3f7a78': 'esc-verde', '#7a3a5e': 'esc-roxo' }[cor] || 'esc-cinza')) { c.restore(); return; } f(c, 'M-9 -13 Q0 -17 9 -13 V2 Q8 11 0 16 Q-8 11 -9 2Z', cor, 0, 1.8); l(c, 'M0 -14 V14 M-8 -3 H8', cla(cor, .35), 1.6); c.restore(); };
 
   /* o: d direção (b,c,l,r) | t fase do passo | anda | look: pele cab roupa calca capa barba corte elmo saia avental capuz arma escudo costas | pose: luta golpe(0..1) guarda dor cai joelho */
   function pessoa(c, o) {

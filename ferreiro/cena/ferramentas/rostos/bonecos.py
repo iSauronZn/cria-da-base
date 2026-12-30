@@ -48,3 +48,13 @@ if __name__=='__main__':
         m=faz(k)
         if m: J[k]=m; print(k,{n:v['r'][2:] for n,v in m.items()},os.path.getsize(f'b2/{k}.webp')//1024,'KB')
     json.dump(J,open('b2/bonecos.json','w'))
+    # armas: cada peça em pé, com o punho medido do pé da imagem
+    PC={'armas1':[('espada',66,.15),('curta',40,.16),('machado',46,.2),('lanca',88,.42),('arco',50,.5)],'armas2':[('esc-verde',32,.5),('esc-roxo',32,.5),('esc-cinza',32,.5),('forcado',80,.42),('pa',70,.42)]}
+    if all(os.path.exists(f's/{k}-x.png') for k in PC):
+        cel=[]; JA={}
+        for k,L in PC.items():
+            for (n,alt,pu),P in zip(L,partes(recorta(cv2.imread(f's/{k}-x.png')),5)):
+                s=alt*4.6/P.shape[0]; pre=P.copy(); pre[...,:3]*=pre[...,3:]/255; q=cv2.resize(pre,(max(1,round(P.shape[1]*s)),max(1,round(P.shape[0]*s))),interpolation=cv2.INTER_AREA); q[...,:3]/=np.maximum(q[...,3:]/255,1e-3); cel.append((n,alt,pu,q.clip(0,255).astype('uint8')))
+        W=sum(q.shape[1]+4 for *_,q in cel); H=max(q.shape[0] for *_,q in cel); F=np.zeros((H,W,4),'uint8'); x=0
+        for n,alt,pu,q in cel: h,w=q.shape[:2]; F[:h,x:x+w]=q; JA[n]={'r':[x,0,w,h],'alt':alt,'punho':pu}; x+=w+4
+        cv2.imwrite('b2/armas.webp',F,[cv2.IMWRITE_WEBP_QUALITY,88]); cv2.imwrite('b2/armas.png',F); J['armas']=JA; json.dump(J,open('b2/bonecos.json','w'))

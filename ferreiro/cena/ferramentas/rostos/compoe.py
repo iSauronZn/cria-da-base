@@ -16,11 +16,9 @@ def alinha(d,b,fora):
     return cv2.warpAffine(d,W,(T,T),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE),c,W
 def cor(d,b,fora):
     # 1) mapa de cor da imagem toda (reta por canal, refeita sem os pontos fora da curva); 2) resto suave, medido fora das regiões que mudam
-    p=fora; o=d.copy()
+    o=d.copy(); Q=np.concatenate([np.linspace(.5,99.5,40)])
     for c in range(3):
-        x,y=d[...,c][p][::7],b[...,c][p][::7]; q=np.polyfit(x,y,2)
-        for _ in range(4): r=np.abs(np.polyval(q,x)-y); k=r<max(3,np.percentile(r,70)); q=np.polyfit(x[k],y[k],2)
-        o[...,c]=np.polyval(q,d[...,c])
+        x,y=np.percentile(d[...,c][fora],Q),np.percentile(b[...,c][fora],Q); x,i=np.unique(x,return_index=True); y=y[i]; g=np.clip((y[-1]-y[-6])/(x[-1]-x[-6]+1e-3),.6,1.15); x=np.concatenate([[0],x,[255]]); y=np.concatenate([[max(0,y[0]-x[1])],y,[min(250,y[-1]+(255-x[-2])*g)]]); o[...,c]=np.interp(d[...,c],x,y)
     f=fora.astype('float32')*(np.abs(o-b).max(2)<20)*(b.max(2)>90); s=45; n=cv2.GaussianBlur(f,(0,0),s)+1e-3; k=cv2.GaussianBlur((b-o)*f[...,None],(0,0),s)/n[...,None]; return o+k
 def cilio(fech,e):
     """a linha dos cílios do olho fechado: o traço mais escuro de cada coluna, ajustado por uma curva"""
@@ -33,6 +31,8 @@ def meio(ab,fech,pal,sobe=.8):
     for e in pal:
         x,y,a,b=e; p=cilio(fech,e); s=sobe*b*.9; m=np.float32([[1,0,0],[0,1,s]]); f=cv2.warpAffine(fech,m,(T,T),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE); linha=np.polyval(p,XX)-s; q=np.clip((linha+5.5-YY)/2.5,0,1)*np.clip(1-np.abs(XX-x)/a,0,1)**.35; topo=np.clip((YY-(y-b*.62))/(b*.35),0,1); al=(q*topo*(elip(e,.3)[...,0]>0))[...,None]; o=o*(1-al)+f*al
     return o
+def palido(o,b,fora):
+    e=lambda i:i[...,2]-(i[...,0]+i[...,1])/2; lim=np.percentile(e(b)[fora&(b.max(2)>110)],75)+6; x=np.maximum(e(o)-lim,0)*.75; o=o.copy(); o[...,2]-=x*.8; o[...,1]+=x*.25; o[...,0]+=x*.2; return o
 def folha(k,qual=None):
     b=recorta(k); m=M[k]; eo=elip(m['olho'],.2); eb=elip(m['boca'],.28); ep=np.maximum(*[elip(e,.35) for e in m['pal']]); fora=((eo[...,0]+eb[...,0])<.01)&(b.max(2)>25); D={}
     for i in 'ABCDEFGH':
@@ -40,8 +40,8 @@ def folha(k,qual=None):
         if not os.path.exists(a): continue
         d,c,W=alinha(cv2.resize(cv2.imread(a),(T,T)).astype('float32'),b,fora); D[i]=cor(d,b,fora); print(k,i,'alinhamento',round(float(c),3),np.round(W[:,2],1),'erro fora',round(float(np.abs(D[i]-b)[fora].mean()),1))
     mx=lambda x,y,a:x*(1-a)+y*a; tem=lambda *q:next((D[i] for i in q if i in D),b)
-    O={2:mx(b,tem('A'),ep)}; O[1]=meio(b,O[2],m['pal']); O[3]=mx(b,tem('C'),eo); O[5]=mx(O[3],tem('B'),ep); O[4]=meio(O[3],O[5],m['pal']); O[6]=mx(b,tem('D','C'),eo); O[7]=mx(b,tem('E','C'),eo); O[8]=mx(b,tem('F','G'),eo); O[9]=mx(O[7],tem('B'),ep); O[10]=mx(O[8],tem('A') if 'F' in D else tem('B'),ep)
-    qb={1:'A',2:'B',3:'C',4:'E',5:'G',6:'DB',7:'HE',8:'FA'}; B={n:mx(b,tem(*i),eb) for n,i in qb.items()}
+    O={2:mx(b,tem('A'),ep)}; O[1]=meio(b,O[2],m['pal']); O[3]=mx(b,tem('C'),eo); O[5]=mx(O[3],tem('B'),ep); O[4]=meio(O[3],O[5],m['pal']); O[6]=mx(b,tem('D','C'),eo); O[7]=mx(b,tem('E','C'),eo); O[8]=mx(b,tem('F','G'),eo); O[8]=palido(O[8],b,fora) if 'F' not in D else O[8]; O[9]=mx(O[7],tem('B'),ep); O[10]=mx(O[8],tem('A') if 'F' in D else tem('B'),ep)
+    qb={1:'A',2:'B',3:'C',4:'E',5:'G',6:'DB',7:'HE',8:'FA'}; x,y,r1,r2=m['boca']; eg=elip((x,y+4,r1*1.28,r2*1.22),.2); B={n:mx(b,tem(*i),eg if n in(6,7) else eb) for n,i in qb.items()}
     return b,O,B
 def corta(k,im):
     H,W=abre(k)[0].shape[:2]; _,x,y=abre(k); x0,y0,x1,y1=R[k][1]; a=np.float32([[1,0,x-x0*W],[0,1,y-y0*H]]); w,h=int(round((x1-x0)*W)),int(round((y1-y0)*H)); return im[int(round(y0*H-y)):int(round(y0*H-y))+h,int(round(x0*W-x)):int(round(x0*W-x))+w]

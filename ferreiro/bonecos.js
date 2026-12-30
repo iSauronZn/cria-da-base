@@ -13,11 +13,12 @@ const BONECOS = (() => {
     const longe = tela(lw, lh), g = longe.getContext('2d'); g.drawImage(perto, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(12,6,20,.5)'; g.fillRect(0, 0, lw, lh);
     return S.lado = { corpo, perto, longe, x0, yc, lw, lh };
   }
-  const tem = k => k.boneco && folhas[k.boneco]?.ok;
+  /* Bran sem a máscara tem a própria folha */
+  const nome = k => k.boneco === 'bran' && k.mascara === 0 ? 'nu' : k.boneco, tem = k => k.boneco && folhas[nome(k)]?.ok;
   const mistura = (a, b, p) => a + (b - a) * p, suave = p => p * p * (3 - 2 * p);
   /* chamada com a origem nos pés, já virada e na escala do personagem; arma e escudo vêm de quem chama */
   function desenha(c, o, k, arma, escudo) {
-    const S = folhas[k.boneco], m = M[k.boneco], lado = o.d === 'l' || o.d === 'r', q = o.anda ? Math.sin(o.t * 11) : 0, u = ALT / 300, i = S.i;
+    const S = folhas[nome(k)], m = M[nome(k)], lado = o.d === 'l' || o.d === 'r', q = o.anda ? Math.sin(o.t * 11) : 0, u = ALT / 300, i = S.i;
     c.save(); c.imageSmoothingQuality = 'high'; if (o.dor) c.rotate(-.16 * o.dor);
     const quadro = (n, sx = 1, sy = 1) => { const a = m[n], [x, y, w, h] = a.r; c.save(); c.scale(u * sx, u * sy); c.drawImage(i, x, y, w, h, -a.x, -h, w, h); c.restore(); };
     const naMao = (px, py, f) => { c.save(); c.translate(px, py); f(); c.restore(); };
@@ -50,5 +51,7 @@ const BONECOS = (() => {
     }
     c.restore();
   }
-  return { carrega, tem, desenha, folhas };
+  /* arma ou escudo desenhado: o punho fica na origem, a lâmina para cima */
+  function peca(c, n) { const S = folhas.armas, a = S?.ok && M.armas[n]; if (!a) return false; const [x, y, w, h] = a.r, u = a.alt / h; c.scale(u, u); c.imageSmoothingQuality = 'high'; c.drawImage(S.i, x, y, w, h, -w / 2, -h * (1 - a.punho), w, h); return true; }
+  return { carrega, tem, desenha, peca, folhas };
 })();

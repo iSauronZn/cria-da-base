@@ -6,7 +6,7 @@ LUTA=" Two full body side views of the same character facing right, in one row w
 KN=" Two full body views of the same character kneeling with both knees on the ground, sitting on the heels, head lowered in sorrow, empty hands resting on the thighs, in one row with a wide empty gap between them: on the left seen from the front, on the right a side view facing right."
 L=[]
 def p(n,t,ref,d,pose,f=V,lado=(960,576)):
-    q=dict(sai=f's/{n}-{t}.png',pedido=d+pose+est(f),lado=list(lado))
+    q=dict(sai=f's/{n}-{t}.png',pedido=f+', no ground, no shadow, no text. '+d+pose+est(f),lado=list(lado))
     if ref: q['ref']='rs/'+ref+'.png'
     L.append(q)
 BR="This strong warrior: long messy black hair, black iron mask covering the lower face, dark leather armor with a black fur collar, torn crimson cape, tall dark boots"
