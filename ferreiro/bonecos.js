@@ -7,8 +7,8 @@ const BONECOS = (() => {
   function carrega(medidas) { M = medidas; for (const n in M) { const i = new Image(); folhas[n] = { i, ok: 0 }; i.onload = () => { folhas[n].ok = 1; }; i.src = 'arte/' + n + '.webp'; } }
   /* o quadro de lado sem as pernas, e a perna sozinha: clara (perto) e escura (longe) */
   function partes(S, m) {
-    if (S.lado) return S.lado; const [x, y, w, h] = m.r, [a, b] = m.perna, x0 = Math.max(0, a - 3), lw = Math.min(w, b + 3) - x0, yc = Math.round(h * .66), lh = h - yc;
-    const corpo = tela(w, h), k = corpo.getContext('2d'); k.drawImage(S.i, x, y, w, h, 0, 0, w, h); k.clearRect(x0, Math.round(h * .735), lw, h);
+    if (S.lado) return S.lado; const [x, y, w, h] = m.r, [a, b] = m.perna, x0 = Math.max(0, a - 3), lw = Math.min(w, b + 3) - x0, barra = m.corte > .8 ? m.corte : 0, yc = Math.round(h * (barra ? barra - .05 : .66)), lh = h - yc;
+    const corpo = tela(w, h), k = corpo.getContext('2d'); k.drawImage(S.i, x, y, w, h, 0, 0, w, h); k.clearRect(x0, Math.round(h * (barra || .735)), lw, h);
     const perto = tela(lw, lh), p = perto.getContext('2d'); p.drawImage(S.i, x + x0, y + yc, lw, lh, 0, 0, lw, lh);
     const longe = tela(lw, lh), g = longe.getContext('2d'); g.drawImage(perto, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(12,6,20,.5)'; g.fillRect(0, 0, lw, lh);
     return S.lado = { corpo, perto, longe, x0, yc, lw, lh };
@@ -43,11 +43,11 @@ const BONECOS = (() => {
     if (k.arma && !k.costas && a.mao) { const comp = k.arma === 'lanca' || k.arma === 'forcado' || k.arma === 'pa', mx = (lado ? (a.mao[0] + a.mao[1]) / 2 : n === 'c' ? a.mao[0] + 9 : a.mao[1] - 9) - a.x; naMao(mx * u, (-h * .47 - bob) * u, () => arma(c, k.arma, 0, 0, comp ? .05 : Math.PI * (lado ? 1.12 : .94))); }
     if (!o.anda) { quadro(n, 1, 1 + Math.sin(o.t * 2.1) * .007); c.restore(); return; }
     c.scale(u, u);
-    if (n === 'l' && a.perna && !k.saia) {
-      const L = partes(S, a), hx = L.x0 + L.lw / 2 - a.x, hy = -h * .36, passo = (img, f) => { const s = Math.sin(o.t * 11 + f), v = Math.cos(o.t * 11 + f); c.save(); c.translate(hx, hy - bob - Math.max(0, v) * h * .03); c.rotate(-s * .4); c.drawImage(img, -L.lw / 2, L.yc - h - hy); c.restore(); };
+    if (n === 'l' && a.perna) {
+      const L = partes(S, a), hx = L.x0 + L.lw / 2 - a.x, hy = -h * .36, passo = (img, f) => { const s = Math.sin(o.t * 11 + f), v = Math.cos(o.t * 11 + f); c.save(); c.translate(hx, hy - bob - Math.max(0, v) * h * .03); c.rotate(-s * (a.corte > .9 ? .05 : a.corte > .8 ? .24 : .4)); c.drawImage(img, -L.lw / 2, L.yc - h - hy); c.restore(); };
       passo(L.longe, Math.PI); passo(L.perto, 0); c.save(); c.translate(0, -bob); c.rotate(.035); c.drawImage(L.corpo, -a.x, -h); c.restore();
     } else {
-      const y1 = Math.round(h * (k.saia ? .9 : .74)), meio = Math.round(a.perna ? (a.perna[0] + a.perna[1]) / 2 : a.x), sobe = h * .045;
+      const y1 = Math.round(h * (a.corte || .74)), meio = Math.round(a.perna ? (a.perna[0] + a.perna[1]) / 2 : a.x), sobe = h * .045;
       if (n === 'l') c.rotate(q * .025); c.drawImage(i, x, y + y1 - 2, meio, h - y1 + 2, -a.x, y1 - 2 - h - Math.max(0, q) * sobe, meio, h - y1 + 2); c.drawImage(i, x + meio, y + y1 - 2, w - meio, h - y1 + 2, meio - a.x, y1 - 2 - h - Math.max(0, -q) * sobe, w - meio, h - y1 + 2);
       c.save(); c.translate(0, -bob); c.rotate(q * .012); c.drawImage(i, x, y, w, y1 + 2, -a.x, -h, w, y1 + 2); c.restore();
     }

@@ -33,6 +33,11 @@ def punhos(q,n):
     m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((3,3),'uint8')); m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((9,9),'uint8')); z,_,S,C=cv2.connectedComponentsWithStats(m); L=[i for i in range(1,z) if S[i,4]>50]
     if not L: return None
     L=sorted(L,key=lambda i:-S[i,4])[:2]; x0,y0=min(S[i,0] for i in L),min(S[i,1] for i in L); x1,y1=max(S[i,0]+S[i,2] for i in L),max(S[i,1]+S[i,3] for i in L); return [int((x0+x1)/2),int((y0+y1)/2),int(max(x1-x0,y1-y0)/2+4)]
+def corte(q):
+    # altura (0 a 1) em que as pernas se separam no meio: abaixo da barra da roupa
+    h,w=q.shape[:2]; A=q[...,3]>90; c=int(pes(q)); d=int(w*.12); y=int(h*.93)
+    while y>h*.7 and (~A[y,max(0,c-d):c+d]).sum()>=2: y-=1
+    return round(min(.94,max(.74,(y+2)/h)),3)
 def faz(k):
     cel,meta=[],{}; cf=CFG.get(k,{}); esc=None
     for t in 'vlk':
@@ -47,12 +52,14 @@ def faz(k):
     for n,q in cel:
         h,w=q.shape[:2]; F[:h,x:x+w]=q; m={'r':[x,0,w,h],'x':round(pes(q),1)}
         if n in 'flc':
+            m['corte']=corte(q) if n!='l' else 0
             A=q[...,3]>120; f=A[int(h*.9):int(h*.965)].any(0); r=np.where(f)[0]; m['perna']=[int(r.min()),int(r.max())]; v=np.where(A[int(h*.49):int(h*.56)].any(0))[0]; m['mao']=[int(v.min()),int(v.max())]
         if n in 'pg':
             a=cf.get('maos_'+n) or punhos(q,n)
             if a: m['maos']=a
             else: print('SEM PUNHO',k,n)
         meta[n]=m; x+=w+4
+    if 'l' in meta and 'f' in meta: meta['l']['corte']=max(meta['f']['corte'],meta['c']['corte'])
     cv2.imwrite(f'b2/{k}.webp',F,[cv2.IMWRITE_WEBP_QUALITY,86]); cv2.imwrite(f'b2/{k}.png',F); return meta
 if __name__=='__main__':
     J=json.load(open('b2/bonecos.json')) if os.path.exists('b2/bonecos.json') else {}
