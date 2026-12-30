@@ -18,10 +18,10 @@
   const A = 'cena/arte/';
   const G = (nome, f) => ({ nome, lado: 'd', arte: { fig: A + 'g-' + f + '.webp', corte: [0, 1] } });
   const ELENCO = {
-    bran: { nome: 'Bran', arte: { fig: A + 'bran-frente-mascara.webp', corte: [.02, .66] } }, nu: { nome: 'Bran', arte: { fig: A + 'bran-frente.webp', corte: [.02, .66], caras: A + 'bran-expressoes.webp', area: [.33, .235, .71, .452], humor: { serio: [0, 1, 3, 0], leve: [2, 5, 3, 4, 2], triste: [7, 8, 3, 7], choque: [6, 8] } } },
-    velho: { nome: 'Bran', arte: { fig: A + 'bran-velho-mascara.webp', corte: [.02, .66] } }, carta: { nome: 'A carta de Edric', lado: 'd', arte: { fig: A + 'edric-menino.webp', corte: [.06, .7], caras: A + 'edric-menino-expressoes.webp', area: [.3247, .3098, .7147, .5048], humor: { serio: [0, 4, 2, 3, 0], leve: [1, 4, 2, 3, 1], triste: [6, 8, 7, 6] } } },
+    bran: { nome: 'Bran', arte: { fig: A + 'bran-frente-mascara.webp', corte: [.02, .66] } }, nu: { nome: 'Bran', arte: { fig: A + 'bran-frente.webp', corte: [.02, .66], caras: A + 'bran-expressoes.webp', area: [.33, .235, .71, .452] } },
+    velho: { nome: 'Bran', arte: { fig: A + 'bran-velho-mascara.webp', corte: [.02, .66] } }, carta: { nome: 'A carta de Edric', lado: 'd', arte: { fig: A + 'edric-menino.webp', corte: [.06, .7], caras: A + 'edric-menino-expressoes.webp', area: [.3247, .3098, .7147, .5048] } },
     oswin: G('Oswin', 'oswin'), lute: G('Lute', 'lute'), garrick: G('Garrick', 'garrick'), pell: G('Pell', 'pell'), rurik: G('Comandante Rurik', 'rurik'), menino: G('Soldado inimigo', 'menino-inimigo'), ansel: G('Anselmo', 'ansel'), lina: G('Lina', 'lina'), nessa: G('Nessa', 'nessa'), guarda: G('Guarda', 'guarda'), voss: G('Capitão Voss', 'voss'), vulto: G('', 'isolda'), cap: G('Soldado', 'soldado-azul'), ultimo: G('O último', 'ultimo'),
-    edric: { nome: 'Edric', lado: 'd', arte: { fig: A + 'edric-frente.webp', corte: [.02, .66], caras: A + 'edric-expressoes.webp', area: [.3247, .2548, .7046, .4749], humor: { serio: [0, 3, 4, 5, 0], frio: [6, 3, 4, 6] } } }, homem: { nome: 'Um homem' }, mulher: { nome: 'Uma mulher' },
+    edric: { nome: 'Edric', lado: 'd', arte: { fig: A + 'edric-frente.webp', corte: [.02, .66], caras: A + 'edric-expressoes.webp', area: [.3247, .2548, .7046, .4749] } }, homem: { nome: 'Um homem' }, mulher: { nome: 'Uma mulher' },
   };
 
   /* ---------- pintura do chão ---------- */
