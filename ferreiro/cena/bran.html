@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ferreiro das Cinzas: Bran</title>
+<meta name="claude:search" content="Teste de quadro animado do Bran, o herói do jogo Ferreiro das Cinzas, em português. A ilustração ganha câmera, vento no cabelo e na capa, brasas e o tema musical. Arte em estilo manhwa, preto e vermelho.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Grenze+Gotisch:wght@800&display=swap">
+<style>
+*{box-sizing:border-box}html,body{height:100%}[hidden]{display:none!important}
+body{color-scheme:dark;margin:0;background:#070305;color:#f6ece2;font:500 18px/1.4 "Alegreya Sans",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#palco{position:fixed;inset:0;margin:auto;width:min(100vw,58vh);height:100%;overflow:hidden}#palco>img,canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#nome{position:absolute;left:0;right:0;bottom:15%;text-align:center;opacity:0;transition:opacity 1.2s;pointer-events:none;text-shadow:0 2px 22px #000,0 0 5px #000}#nome.v{opacity:1}#nome b{display:block;font:800 clamp(58px,17vmin,104px)/.8 "Grenze Gotisch",Georgia,serif}#nome span{font-weight:700;font-size:20px}
+button{position:absolute;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);min-height:54px;padding:0 34px;border:0;border-radius:8px;background:#c2202c;color:#fff;font:800 20px "Alegreya Sans",sans-serif;cursor:pointer;white-space:nowrap;touch-action:manipulation}button:hover{background:#d8303a}button:focus-visible{outline:3px solid #ffd08a;outline-offset:3px}
+@media(max-height:520px){#palco{width:min(100vw,120vh)}button{min-height:44px;bottom:12px}#nome{bottom:24%}}
+</style>
+</head>
+<body>
+<main id="palco"><img id="im" src="arte/bran-mascara.webp" alt="Bran, de cabelo preto com uma mecha cinza, máscara de ferro rachada em brasa e capa vermelha, diante de uma porta enorme ao anoitecer"><canvas id="gl" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas><div id="nome"><b>Bran</b><span>o Ferreiro que o reino teme</span></div><button id="ver">Assistir com música</button></main>
+<script src="trilha.js"></script><script src="vivo.js"></script>
+<script>
+{
+  const $ = i => document.getElementById(i), im = $('im'), G = $('gl'), X = $('fx'), c = X.getContext('2d'), lim = v => Math.max(0, Math.min(1, v)), sv = p => p * p * (3 - 2 * p), fx = (t, a, b) => sv(lim((t - a) / (b - a)));
+  const Q = { im, brasa: [.455, .4, .15],
+    perto: [[0, .57], [.12, .53], [.08, .3], [.2, .15], [.45, .1], [.66, .15], [.8, .3], [.88, .42], [1, .43], [1, 1], [0, 1]],
+    cabelo: [[.95, [-.02, .22], [.2, .13], [.3, .2], [.24, .34], [.22, .52], [.06, .56], [-.02, .5]], [.7, [.16, .4], [.32, .4], [.36, .6], [.2, .64], [.12, .54]], [.6, [.74, .22], [.9, .3], [.92, .42], [.76, .42], [.71, .32]], [.35, [.3, .1], [.62, .1], [.66, .16], [.3, .17]], [.3, [0, .57], [.2, .55], [.3, .64], [0, .74]], [.3, [.76, .44], [1, .42], [1, .54], [.74, .54]]],
+    pano: [[.9, [.44, .74], [1, .6], [1.05, 1.05], [.5, 1.05]], [.8, [-.05, .8], [.34, .73], [.14, .9], [-.05, 1.02]]] };
+  let pinta, t = 0, ini = -99, ult = 0, W, H, D, mx = 0, my = 0, ax = 0, ay = 0, forca = null;
+  const mede = () => { const b = $('palco'); D = Math.min(2, devicePixelRatio || 1); W = b.clientWidth * D; H = b.clientHeight * D; for (const k of [G, X]) { k.width = W; k.height = H; } };
+  /* roteiro da câmera: [segundo, x, y, zoom, rotação] */
+  const CAM = [[0, .56, .295, 3.0, -.035], [3.6, .53, .3, 2.75, -.02], [6.4, .47, .4, 2.5, .015], [7.4, .47, .4, 2.62, .015], [11.5, .5, .5, 1.05, 0]];
+  function desenha() { const s = forca ?? t - ini, play = s >= 0 && s < 60; let k = CAM.length - 1; if (play) while (k > 0 && CAM[k][0] > s) k--; const a = CAM[k], b = CAM[Math.min(k + 1, CAM.length - 1)], p = a === b ? 0 : sv(lim((s - a[0]) / (b[0] - a[0]))), m = i => a[i] + (b[i] - a[i]) * p, respira = Math.sin(t * .7); ax += (mx - ax) * .06; ay += (my - ay) * .06;
+    const gol = play ? Math.max(0, 1 - Math.abs(s - 7.2) / 1.1) : 0, tr = play && s > 6.9 && s < 7.9 && !VIVO.calmo ? .0016 * (7.9 - s) : 0;
+    pinta({ t, x: m(1) + Math.sin(t * 67) * tr, y: m(2) + Math.cos(t * 81) * tr, z: m(3) + respira * .008 * m(3), rot: m(4), px: ax * 16 + Math.sin(t * .33) * 9, py: ay * 10 + respira * 4, vento: 1 + gol * 1.4 + (play && s > 8 ? .5 * (1 - fx(s, 12, 18)) : 0), pulso: .32 + .22 * Math.sin(t * 1.9) + .1 * Math.sin(t * 5.3) + gol * 1.8, claro: play ? fx(s, 0, 1.4) : 1 });
+    c.clearRect(0, 0, W, H); VIVO.brasas(c, W, H, t, play && s > 7 ? 80 : 44, 1); const v = c.createRadialGradient(W / 2, H * .45, Math.min(W, H) * .4, W / 2, H / 2, Math.hypot(W, H) * .56); v.addColorStop(0, 'rgba(5,2,4,0)'); v.addColorStop(1, 'rgba(5,2,4,.42)'); c.fillStyle = v; c.fillRect(0, 0, W, H); $('nome').classList.toggle('v', play && s > 10.6 && s < 17); if (play && s > 18 && $('ver').hidden) { $('ver').hidden = false; $('ver').textContent = 'Ver de novo'; } }
+  const quadro = a => { requestAnimationFrame(quadro); const dt = Math.min(.05, (a - ult) / 1000 || 0); ult = a; if (forca !== null) return; t += dt; desenha(); };
+  im.decode().then(() => { pinta = VIVO.cria(G, Q); mede(); if (!pinta) { G.remove(); pinta = () => {}; } new ResizeObserver(() => { mede(); desenha(); }).observe($('palco')); requestAnimationFrame(quadro); });
+  $('ver').onclick = () => { ini = t; $('ver').hidden = true; TRILHA.liga(); TRILHA.cala(.2); setTimeout(() => TRILHA.musica('tema'), 260); };
+  addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; });
+  window.TESTE = (s, tt) => { forca = s; t = tt ?? s; desenha(); };
+}
+</script>
+</body>
+</html>
