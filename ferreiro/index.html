@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Ferreiro das Cinzas</title>
-<meta name="claude:search" content="Amostra de arte de um RPG idle medieval sombrio, em português: a tela do herói Téo, com equipamentos em volta, a vila à noite ao fundo e uma barra de karma que muda o rosto dele, a espada e o céu. Também: tela de personagem, protótipo de jogo, sistema de honra.">
+<meta name="claude:search" content="Protótipo de um RPG idle medieval sombrio, em português. Um mapa ilustrado com cinco cidades é a tela principal: a pessoa viaja, faz escolhas, e o karma e a fama em cada cidade mudam. Tocar no retrato abre a tela do herói Téo, com equipamentos. Também: mapa-múndi, sistema de honra e reputação.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Grenze+Gotisch:wght@500;700&display=swap">
 <style>
 :root{--brasa:#ff8a45;--osso:#f1e6da;--sub:#c3b3ad;--ferro:#211a22;--linha:#5b4a50}
@@ -28,17 +28,26 @@ input::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:li
 input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-8px;border-radius:4px;transform:rotate(45deg);background:var(--osso);border:3px solid #2a1f28}input::-moz-range-thumb{width:22px;height:22px;border-radius:4px;background:var(--osso);border:3px solid #2a1f28}
 input:focus-visible{outline:0}input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #8fd0e0}input:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px #8fd0e0}#kt{min-height:41px}.sub{color:var(--sub);font-size:15px}#peca{min-height:62px}
 .at{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}.at span{font-size:14px;color:var(--sub)}.at b{display:block;font-size:20px;line-height:1.1;color:var(--osso)}
-nav{display:grid;grid-template-columns:repeat(5,1fr);background:#130e14;position:sticky;bottom:0;z-index:3;padding-bottom:env(safe-area-inset-bottom,0px)}nav span{padding:8px 2px 9px;text-align:center;font-size:13px;color:var(--sub);display:grid;justify-items:center;gap:2px}nav svg{width:26px;height:26px}nav .on{background:#3a2a30;color:var(--osso);box-shadow:inset 0 3px var(--brasa)}
+.v{flex:1;display:flex;flex-direction:column}.v[hidden]{display:none}#rosto{padding:0;display:block;cursor:pointer}
+#mk{grid-column:2/-1;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:15px;color:var(--sub)}#mk b{color:var(--kc);font-size:16px}#mk i{height:8px;border-radius:4px;background:linear-gradient(90deg,#c9301c,#6b3a38 38%,#4b4550 50%,#4d7280 62%,#9fe0ee);position:relative;display:block}#mk i::after{content:"";position:absolute;left:var(--p);top:-4px;width:6px;height:16px;margin-left:-3px;border-radius:3px;background:var(--osso);border:1px solid #140d14;transition:left .6s}
+#t.m{height:100dvh;min-height:0}#vm{min-height:0}#jan{flex:1;overflow-y:auto;overscroll-behavior:contain;background:#4d5138;scrollbar-width:none}#mapa{display:block;width:100%;background:#4d5138}#mapa .toq{fill:transparent;cursor:pointer;outline:0}#mapa .toq:focus-visible{stroke:#8fd0e0;stroke-width:3}#mapa text{font:500 15px "Alegreya Sans",sans-serif;fill:#eadfd2;text-anchor:middle;paint-order:stroke;stroke:#140d14;stroke-width:4px;stroke-linejoin:round}#mapa text.c{font:700 20px "Grenze Gotisch",Georgia,serif;fill:#fff6ea}#mapa .halo{fill:#ffd9a0;opacity:0}#mapa .sel .halo{opacity:.38}.jl{fill:#ffc873}.triste .jl{fill:#2a1a20}.festa .jl{fill:#fff0b0}
+#fol{flex:none;max-height:54%;overflow-y:auto;z-index:3;background:linear-gradient(#2f242e,#1d161e);border-top:3px solid var(--linha);padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:10px;box-shadow:0 -10px 24px #0008}.lin{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.lin b{white-space:nowrap}
+.sv{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;color:var(--sub)}.bt{min-height:46px;padding:9px 16px;border-radius:8px;background:#b4452c;color:#fff8f0;font-weight:800;font-size:17px;border:2px solid #140d14;box-shadow:inset 0 2px #e0764f}.bt.n{background:#46363f;box-shadow:inset 0 2px #6a545e;text-align:left;font-weight:700}.esc{display:grid;gap:8px}.res{color:#ffd9b0}
+.pe{padding:12px 16px calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:10px;background:var(--ferro)}
 </style>
 </head>
 <body>
-<div id="t">
-<header><div id="rosto"></div><div><h1>Téo</h1></div><div class="poder">1.284<small>poder</small></div><div class="bs"><div class="b" style="--c:#7fb6c6;--w:62%"><small>Nível 14</small><i></i></div><div class="b" style="--c:#ff8a45;--w:31%"><small>Memória de Bran 3</small><i></i></div></div></header>
+<div id="t" class="m">
+<header><button id="rosto" aria-label="Abrir a tela do herói"></button><div><h1>Téo</h1></div><div class="poder">1.284<small>poder</small></div><div id="mk"><span>Karma</span><i></i><b id="mkn"></b></div></header>
+<div class="v" id="vm"><div id="jan"><svg id="mapa" viewBox="0 0 400 700" aria-label="Mapa do reino"></svg></div><section id="fol" aria-live="polite"></section></div>
+<div class="v" id="vh" hidden>
 <main id="palco"><svg id="cena" viewBox="0 0 400 600" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Téo de pé na vila à noite, apoiado na espada antiga rachada, com um martelo de ferreiro na outra mão"></svg><canvas id="fag"></canvas><div class="col e" id="ce"></div><div class="col d" id="cd"></div></main>
-<section id="info"><div class="k"><div><label for="karma">Karma</label><b id="kn"></b></div><input type="range" id="karma" min="-100" max="100" value="0"><p class="sub" id="kt"></p></div><div id="peca"></div><div class="at" id="at"></div><p class="sub">Amostra de arte: o karma e as peças respondem ao toque. Números de exemplo.</p></section>
-<nav id="nav" aria-label="Prévia do menu"></nav>
+<section id="info"><div class="k"><div><label for="karma">Karma</label><b id="kn"></b></div><input type="range" id="karma" min="-100" max="100" value="0"><p class="sub" id="kt"></p></div><div id="peca"></div><div class="at" id="at"></div><p class="sub">Amostra: arraste o karma para testar o visual. No jogo, só suas escolhas mexem nele. Números de exemplo.</p></section>
+<div class="pe"><button class="bt" id="volta">Voltar ao mapa</button><button class="bt n" id="zera">Recomeçar as escolhas da amostra</button></div>
+</div>
 </div>
 <script src="figura.js"></script>
+<script src="mapa.js"></script>
 <script>
 {
   const $ = i => document.getElementById(i), calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -49,10 +58,42 @@ nav{display:grid;grid-template-columns:repeat(5,1fr);background:#130e14;position
   const abre = i => { document.querySelectorAll('.sl').forEach((b, j) => b.classList.toggle('on', i === j)); $('peca').innerHTML = `<h2>${P[i][1]} +${P[i][2]}</h2><p class="sub">${P[i][4]}</p>`; };
   document.querySelectorAll('.sl').forEach(b => b.onclick = () => abre(+b.dataset.i)); abre(3);
   $('at').innerHTML = [['Força', 34], ['Agilidade', 21], ['Vigor', 28], ['Vontade', 17]].map(a => `<span><b>${a[1]}</b>${a[0]}</span>`).join('');
-  $('nav').innerHTML = [['vila', 'Vila'], ['bolsa', 'Mochila'], ['espada', 'Batalha'], ['elmo', 'Herói'], ['gente', 'Grupo']].map(([k, t]) => `<span class="${t === 'Herói' ? 'on' : ''}">${FIG.icone(k)}${t}</span>`).join('');
   const K = [[-61, 'Monstro', 'O Ferreiro das Cinzas voltou. Portas se fecham quando Téo passa.', '#ff6a48'], [-21, 'Temido', 'Obedecem por medo. Alguns companheiros pensam em ir embora.', '#f09a7a'], [20, 'Dividido', 'Nem Bran, nem Téo. Cada escolha ainda pesa.', '#e4d6cc'], [60, 'Justo', 'A vila confia nele. Gente nova quer se juntar ao grupo.', '#a5cfda'], [101, 'Herói', 'O nome de Bran pode, enfim, ser limpo.', '#b5ecf7']];
-  let k = 0; const muda = () => { k = +$('karma').value / 100; const q = K.find(a => k * 100 <= a[0]); $('kn').textContent = q[1]; $('kt').textContent = q[2]; $('kn').style.setProperty('--kc', q[3]); $('karma').setAttribute('aria-valuetext', q[1]); FIG.karma(k); };
-  $('cena').innerHTML = FIG.cena(); $('rosto').innerHTML = '<svg viewBox="156 100 90 90" aria-hidden="true"><rect x="150" y="90" width="100" height="110" fill="#3b2a35"/><use href="#cabeca"/></svg>'; $('karma').oninput = muda; muda();
+  let k = 0; const muda = () => { k = +$('karma').value / 100; const q = K.find(a => k * 100 <= a[0]); $('kn').textContent = q[1]; $('kt').textContent = q[2]; $('kn').style.setProperty('--kc', q[3]); $('karma').setAttribute('aria-valuetext', q[1]); FIG.karma(k); document.querySelector('#mk i').style.setProperty('--p', 50 + k * 48 + '%'); $('mkn').textContent = q[1]; $('mk').style.setProperty('--kc', q[3]); mundo(); };
+  /* mapa */
+  const { LUG, EV, EST, FAMA } = MAPA, zero = () => ({ onde: 'olmeda', fama: Object.fromEntries(Object.entries(LUG).filter(l => l[1].cid).map(([i, l]) => [i, l.fama])), feito: {} }); let J = zero(), alvo = 'olmeda', anda = false;
+  function mundo() {
+    if (!$('teo')) return; const t = $('tinta'); t.setAttribute('fill', k < 0 ? '#c01808' : '#8fe0ff'); t.setAttribute('opacity', Math.abs(k) * .75);
+    for (const i in J.fama) { $('f-' + i).setAttribute('fill', FAMA(J.fama[i])[1]); $('l-' + i).classList.toggle('triste', J.fama[i] < -1); $('l-' + i).classList.toggle('festa', J.fama[i] > 1); }
+    for (const i in LUG) $('l-' + i).classList.toggle('sel', i === alvo);
+  }
+  const foca = (y = LUG[alvo].y, suave) => { const j = $('jan'), e = j.clientWidth / 400; j.scrollTo({ top: y * e - j.clientHeight / 2, behavior: suave && !calmo ? 'smooth' : 'instant' }); };
+  const poe = (x, y) => $('teo').setAttribute('transform', `translate(${x} ${y - 30})`);
+  function folha(extra) {
+    const l = LUG[alvo], aqui = J.onde === alvo, f = l.cid && FAMA(J.fama[alvo]), e = EV[alvo], fez = J.feito[alvo]; let h = `<div class="lin"><h2>${l.n}</h2>${f ? `<b style="color:${f[1]}">${f[0]}</b>` : ''}</div><p class="sub">${l.d}</p>`;
+    if (f) h += `<p class="sub">${l.serv.join(', ')}.${l.tranca ? '' : ` <span style="color:${f[1]}">Para você: ${f[2]}, ${f[3]}.</span>`}</p>`;
+    if (l.tranca) h += `<p class="res">${l.tranca}${J.fama[alvo] < 0 ? ' Há um cartaz com o seu rosto no muro.' : ''}</p>`; else if (!aqui) h += `<button class="bt" data-v="ir">Viajar até ${l.n}</button>`;
+    else if (e && fez == null) h += `<h2 style="font-size:20px">${e[0]}</h2><p>${e[1]}</p><div class="esc">${e[2].map((o, i) => `<button class="bt n" data-v="${i}">${o[0]}</button>`).join('')}</div>`;
+    else if (e) h += `<p class="res">${e[2][fez][3]}</p>${extra || ''}`; else h += '<p class="res">Téo está aqui. A luta entra na próxima etapa.</p>';
+    $('fol').innerHTML = h; $('fol').scrollTop = 0; foca(undefined, true);
+  }
+  function viaja() {
+    const R = MAPA.rota(J.onde, alvo).map(([, i, inv]) => { const c = document.createElementNS('http://www.w3.org/2000/svg', 'path'); c.setAttribute('d', EST[i][2]); return { c, n: c.getTotalLength(), inv }; }), T = R.reduce((a, q) => a + q.n, 0), chega = () => { J.onde = alvo; anda = false; poe(LUG[alvo].x, LUG[alvo].y); folha(); guarda(); }; if (!T || calmo) return chega();
+    anda = true; $('fol').innerHTML = `<h2>A caminho de ${LUG[alvo].n}</h2><p class="sub">No jogo, encontros acontecem na estrada.</p>`; let t0; const passo = t => { t0 ??= t; let s = Math.min(T, (t - t0) * .17), i = 0; if (s >= T) return chega(); while (s > R[i].n) s -= R[i++].n; const q = R[i].c.getPointAtLength(R[i].inv ? R[i].n - s : s); poe(q.x, q.y - Math.abs(Math.sin(t / 90)) * 3); foca(q.y); requestAnimationFrame(passo); }; requestAnimationFrame(passo);
+  }
+  function escolhe(i) {
+    const o = EV[alvo][2][i], mud = Object.entries(o[2]).map(([c, v]) => { const a = J.fama[c]; J.fama[c] = Math.max(-3, Math.min(3, a + v)); return FAMA(a)[0] === FAMA(J.fama[c])[0] ? null : `${LUG[c].n}: ${FAMA(J.fama[c])[0].toLowerCase()}`; }).filter(Boolean);
+    J.feito[alvo] = i; $('karma').value = +$('karma').value + o[1]; muda(); folha(`<div class="sv"><span>Karma ${o[1] > 0 ? 'subiu' : 'caiu'}</span>${mud.map(m => `<span>${m}</span>`).join('')}</div>`); guarda();
+  }
+  const CH = 'ferreiro-amostra', guarda = () => { try { localStorage.setItem(CH, JSON.stringify({ J, k: +$('karma').value })); } catch (e) { } };
+  const toca = e => { const q = e.target.closest('.toq'); if (!q || anda) return; alvo = q.dataset.l; mundo(); folha(); };
+  const vista = h => { $('vm').hidden = h; $('vh').hidden = !h; $('t').classList.toggle('m', !h); if (!h) foca(); $('rosto').setAttribute('aria-label', h ? 'Voltar ao mapa' : 'Abrir a tela do herói'); scrollTo(0, 0); };
+  $('mapa').addEventListener('click', toca); $('mapa').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toca(e); } });
+  $('fol').addEventListener('click', e => { const v = e.target.closest('[data-v]')?.dataset.v; if (v === 'ir') viaja(); else if (v != null) escolhe(+v); });
+  $('rosto').onclick = () => vista($('vh').hidden); $('volta').onclick = () => vista(false); $('zera').onclick = () => { J = zero(); alvo = 'olmeda'; $('karma').value = 0; muda(); poe(LUG.olmeda.x, LUG.olmeda.y); folha(); guarda(); vista(false); };
+  $('cena').innerHTML = FIG.cena(); $('mapa').innerHTML = MAPA.svg(); $('rosto').innerHTML = '<svg viewBox="156 100 90 90" aria-hidden="true"><rect x="150" y="90" width="100" height="110" fill="#3b2a35"/><use href="#cabeca"/></svg>'; $('karma').oninput = () => { muda(); guarda(); };
+  try { const s = JSON.parse(localStorage.getItem(CH)); if (s && LUG[s.J.onde] && s.J.fama && s.J.feito) { J = { ...zero(), ...s.J, fama: { ...zero().fama, ...s.J.fama } }; alvo = J.onde; $('karma').value = s.k; } } catch (e) { }
+  muda(); poe(LUG[J.onde].x, LUG[J.onde].y); folha(); foca();
   /* fagulhas */
   const c = $('fag'), x = c.getContext('2d'); let W, H, f = []; const ro = new ResizeObserver(() => { const d = Math.min(2, devicePixelRatio || 1); W = c.clientWidth; H = c.clientHeight; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); if (calmo) passo(0); }); ro.observe(c);
   const nasce = y => ({ x: Math.random() * W, y: y ?? H + 5, v: 14 + Math.random() * 34, r: .8 + Math.random() * 1.9, a: Math.random() * 6 });
