@@ -10,4 +10,4 @@ RPG de história, um jogador, visto de cima, com luta por turnos. Está pronto o
 - `amostra/`: amostra antiga de arte e mapa
 
 O jogo salva no navegador no começo de cada cena (`ferreiro-prologo-1`). As escolhas ficam em `F`, para os próximos capítulos usarem.
-- `cena/`: cutscenes. `index.html` é a primeira amostra (a porta, desenhada em código); `bran.html` + `vivo.js` animam ilustrações de `arte/`. `arte/bran-mascara.webp` é a referência fixa do Bran
+- `cena/`: cutscene da porta. `palco.js` anima ilustrações recortadas (câmera, vento, luz, brasa), `porta.js` é o roteiro da cena, `trilha.js` a música. `arte/originais` são as ilustrações de referência do Bran; `ferramentas/` recorta, amplia e troca o fundo delas
