@@ -33,12 +33,15 @@ def lagr(im,f=1):
     return im
 sob=[(.476,.290,.036,.017,0,-.0085),(.537,.290,.036,.013,-.001,-.0115),(.405,.287,.028,.012,0,.0035),(.625,.281,.028,.012,0,.006)]
 def piscar(im,k):
-    # pálpebra desce: estica a pele de cima sobre o olho
-    o=im.copy()
-    for (xa,xb,topo,fundo) in [((.398),(.462),lambda x:.2985+.004*max(0,(x-.44))/.02,lambda x:.3075-.0032*max(0,(x-.43))/.03),((.562),(.641),lambda x:.3010-.0065*min(1,max(0,(x-.565)/.05)),lambda x:.3045-.0018*max(0,(x-.61))/.03)]:
-        n=24; xs=np.linspace(xa,xb,n); tp=[(x,topo(x)-.0012) for x in xs]; bt=[(x,topo(x)+(fundo(x)-topo(x))*k) for x in xs]; o=cor(o,tp+bt[::-1],pele*.8); o=traco(o,[bt[0],bt[n//3],bt[2*n//3],bt[-1]],.0062)
-    # devolve as mechas de cabelo que passam na frente
-    m=((im.max(2)<34)&((np.abs(XX/W-.6015)<.0022)|(np.abs(XX/W-.3965)<.004))).astype('float32'); m=cv2.GaussianBlur(m,(0,0),.7)[...,None]; return o*(1-m)+im*m
+    """olho fechado: pele contínua (sombra da sobrancelha que clareia até a bochecha), dobra fina e cílios em arco"""
+    o=im.copy(); xx=XX/W; yy=YY/H
+    olhos=[dict(p=[(.4015,.2955),(.43,.2962),(.45,.2985),(.463,.3035),(.468,.3065),(.45,.3085),(.425,.3098),(.4015,.31)],y0=.2965,y1=.3115,dob=[(.4015,.2975),(.43,.2978),(.462,.3035)],cil=[(.4015,.3058),(.415,.3076),(.436,.3079),(.4665,.3056)],fio=[]),
+           dict(p=[(.556,.3045),(.566,.3),(.585,.2965),(.61,.2945),(.641,.2925),(.6415,.3015),(.625,.3055),(.6,.3075),(.575,.307)],y0=.2955,y1=.309,dob=[(.562,.3022),(.588,.2968),(.6405,.2935)],cil=[(.558,.3045),(.58,.3066),(.61,.3062),(.6415,.3015)],fio=[])]
+    for q in olhos:
+        a=pol(q['p'],3.2); t=np.clip((yy-q['y0'])/(q['y1']-q['y0']),0,1); t=(t*t*(3-2*t))[...,None]; tom=(somb*1.04)*(1-t)+(pele*.93)*t; o=o*(1-a[...,None])+tom*a[...,None]
+        o=traco(o,q['dob'],.0017,(26,18,34),.75); o=traco(o,q['cil'],.0072); o=traco(o,[(x,y+.0034) for x,y in q['cil'][1:]],.0013,(30,22,44),.55)
+    o=traco(o,[(.6035,.279),(.6012,.293),(.6002,.304),(.6045,.319)],.0036)
+    borda=((im.max(2)<46)&(xx<.4018)&(yy>.292)&(yy<.314)).astype('float32'); borda=np.maximum(borda,(xx<.3995).astype('float32')); borda=cv2.GaussianBlur(borda,(0,0),.8)[...,None]; o=o*(1-borda)+im*borda; return o
 E={}
 E['serio']=base
 E['emoc']=lagr(warp(boca(tira(base,ruga),0,1.15),sob+[(.42,.2965,.024,.004,0,-.0012),(.605,.293,.024,.004,0,-.0012)]))
@@ -50,4 +53,4 @@ E['pisca']=piscar(base,.96)
 F=[E['pisca'],E['emoc'],lagr(warp(boca(tira(base,ruga),.0055,1.0),sob)),lagr(warp(boca(tira(base,ruga),.0105,.6,.9),sob)),E['emocpisca'],E['choque'],lagr(warp(boca(tira(base,ruga),0,-.9,.92),ch),1),warp(piscar(boca(tira(base,ruga),0,-.9,.92),.9),ch)]
 if __name__=='__main__':
     from PIL import Image
-    w,h=570,580; F2=[cv2.resize(v,(w,h),interpolation=cv2.INTER_AREA).clip(0,255) for v in F]; A=np.vstack([np.hstack(F2[:4]),np.hstack(F2[4:])]).astype('uint8'); Image.fromarray(A[...,::-1]).save('/home/user/cria-da-base/ferreiro/cena/arte/bran-expressoes.webp',quality=90); cv2.imwrite('expr.png',np.clip(cv2.resize(A,None,fx=.8,fy=.8,interpolation=cv2.INTER_AREA)*1.9,0,255)); print(ax/W,bx/W,ay/H,by/H)
+    w,h=570,580; F2=[cv2.resize(v,(w,h),interpolation=cv2.INTER_AREA).clip(0,255) for v in F]; A=np.vstack([np.hstack(F2[:4]),np.hstack(F2[4:])]).astype('uint8'); Image.fromarray(A[...,::-1]).save('/home/user/cria-da-base/ferreiro/cena/arte/bran-expressoes.webp',quality=90); cv2.imwrite('expr.png',np.clip(cv2.resize(A,None,fx=.8,fy=.8,interpolation=cv2.INTER_AREA)*1.9,0,255)); Z=np.hstack([cv2.resize(np.clip(v[int(.15*v.shape[0]):int(.52*v.shape[0])]*1.8,0,255),None,fx=.9,fy=.9) for v in (F[0],F[4],F[7])]); cv2.imwrite('zoom.png',Z); print(ax/W,bx/W,ay/H,by/H)
