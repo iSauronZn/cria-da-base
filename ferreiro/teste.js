@@ -21,7 +21,7 @@ const { chromium } = require('playwright'), [, , url, pasta, w = 390, h = 844, e
     }, { esc: +esc, turno });
     if (s.acao) turno++; if (s.larg > +w) erros.push('estouro lateral ' + s.larg);
     const chave = s.cena + '-' + s.modo + (s.falando ? '-fala' : ''); vistos[chave] = (vistos[chave] || 0) + 1; if (vistos[chave] === 6 || vistos[chave] === 45) await foto(String(++k).padStart(2, '0') + '-' + chave + vistos[chave]);
-    if (s.fez && s.fez !== ult) { log.push(`${s.cena} ${Math.round(s.T)}s ${s.fez}`); ult = s.fez; parado = 0; } else if (++parado > 500) { log.push('PAROU ' + JSON.stringify(s)); await foto('parou'); break; }
+    if (s.fez && s.fez !== ult) { log.push(`${s.cena} ${Math.round(s.T)}s ${s.fez}`); ult = s.fez; parado = 0; } else if (++parado > 500) { log.push('PAROU ' + JSON.stringify(s)); console.log('PAROU', s.cena, s.fez); await foto('parou'); break; }
     if (ate && s.cena === ate) { console.log('chegou em', ate); break; } if (s.fez === 'FIM') { await p.waitForTimeout(700); await foto('99-fim'); break; } await p.waitForTimeout(45);
   }
   require('fs').writeFileSync(pasta + '/log.txt', log.join('\n')); console.log(log.slice(-6).join('\n')); console.log('erros:', erros.length ? [...new Set(erros)].slice(0, 5) : 'nenhum', '| tempo', (Date.now() - ini) / 1000 | 0); await b.close();

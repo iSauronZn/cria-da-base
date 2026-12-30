@@ -11,7 +11,7 @@
 .cn-balao.grito{background:#fffaf4;color:#a50f22;padding:58px min(52px,12vmin);max-width:none;clip-path:polygon(50% 0,57% 17%,72% 3%,72% 20%,92% 11%,84% 30%,100% 38%,88% 49%,100% 64%,83% 68%,90% 90%,72% 80%,64% 100%,52% 83%,38% 100%,34% 81%,13% 92%,19% 71%,0 66%,13% 51%,0 35%,17% 31%,9% 9%,29% 20%,33% 2%,43% 17%)}.cn-balao.grito p{white-space:nowrap;font-size:clamp(32px,9vmin,42px);font-weight:900}
 @media(max-height:520px){.cn-palco{width:min(100vw,130vh)}}@media(prefers-reduced-motion:reduce){.cn-balao{animation:none}}
 /* lembrança e cochicho */
-.cn-balao.longe{background:none;color:#fff6e4;padding:10px 20px;text-shadow:0 2px 14px #000,0 0 4px #000}.cn-balao.longe p{font-size:26px;font-style:italic}.cn-balao.longe .cn-nome{display:none}
+.cn-balao.longe{background:radial-gradient(closest-side,#050307c4,#05030700);color:#fff6e4;padding:26px 40px;text-shadow:0 2px 14px #000,0 0 4px #000}.cn-balao.longe p{font-size:26px;font-style:italic}.cn-balao.longe .cn-nome{display:none}
 .cn-balao.baixo{background:#050307e6;color:#e9e2ee;border:1.5px solid #ffffff3d;border-radius:14px;padding:12px 24px}.cn-balao.baixo p{font-size:20px;font-style:italic;letter-spacing:.02em}.cn-balao.baixo .cn-nome{display:none}
 @media(max-width:300px){.cn-balao.grito{padding:46px 22px}.cn-balao.grito p{font-size:22px}}
 
