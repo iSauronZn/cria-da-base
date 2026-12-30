@@ -1,9 +1,9 @@
-"""junta as folhas 4x4: cada desenho do FLUX é alinhado ao rosto original e só entra na região dos olhos ou da boca"""
+"""junta as folhas de 5 colunas x 4 linhas: cada desenho do FLUX é alinhado ao rosto original e só entra na região dos olhos ou da boca"""
 import cv2,sys,os,numpy as np
 from rostos import *
 # em pixels do recorte 640: olhos (com sobrancelha), pálpebras [cx,cy,rx,ry] x2, boca [cx,cy,rx,ry]
 M={'bran':dict(olho=(300,180,235,118),pal=[(165,205,72,30),(445,196,76,32)],boca=(312,462,125,72)),
-'edric':dict(olho=(320,150,275,110),pal=[(145,170,95,44),(470,160,98,44)],boca=(318,488,125,68)),
+'edric':dict(olho=(320,150,275,110),pal=[(145,182,98,60),(470,176,100,60)],boca=(318,474,142,92)),
 'jovem':dict(olho=(320,172,250,108),pal=[(180,192,92,42),(455,190,95,42)],boca=(320,462,125,68)),
 'menino':dict(olho=(320,180,290,125),pal=[(155,205,102,56),(480,200,102,56)],boca=(322,478,110,62)),
 'velho':dict(olho=(320,155,265,105),pal=[(170,168,90,40),(480,166,90,40)],boca=(325,474,125,58))}
@@ -16,10 +16,10 @@ def alinha(d,b,fora):
     return cv2.warpAffine(d,W,(T,T),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE),c,W
 def cor(d,b,fora):
     # 1) mapa de cor da imagem toda (reta por canal, refeita sem os pontos fora da curva); 2) resto suave, medido fora das regiões que mudam
-    p=fora&(np.abs(d-b).max(2)<70); o=d.copy()
+    p=fora; o=d.copy()
     for c in range(3):
         x,y=d[...,c][p][::7],b[...,c][p][::7]; q=np.polyfit(x,y,2)
-        for _ in range(4): r=np.abs(np.polyval(q,x)-y); k=r<max(3,np.percentile(r,75)); q=np.polyfit(x[k],y[k],2)
+        for _ in range(4): r=np.abs(np.polyval(q,x)-y); k=r<max(3,np.percentile(r,70)); q=np.polyfit(x[k],y[k],2)
         o[...,c]=np.polyval(q,d[...,c])
     f=fora.astype('float32')*(np.abs(o-b).max(2)<20)*(b.max(2)>90); s=45; n=cv2.GaussianBlur(f,(0,0),s)+1e-3; k=cv2.GaussianBlur((b-o)*f[...,None],(0,0),s)/n[...,None]; return o+k
 def cilio(fech,e):
@@ -40,12 +40,12 @@ def folha(k,qual=None):
         if not os.path.exists(a): continue
         d,c,W=alinha(cv2.resize(cv2.imread(a),(T,T)).astype('float32'),b,fora); D[i]=cor(d,b,fora); print(k,i,'alinhamento',round(float(c),3),np.round(W[:,2],1),'erro fora',round(float(np.abs(D[i]-b)[fora].mean()),1))
     mx=lambda x,y,a:x*(1-a)+y*a; tem=lambda *q:next((D[i] for i in q if i in D),b)
-    O={2:mx(b,tem('A'),ep)}; O[1]=meio(b,O[2],m['pal']); O[3]=mx(b,tem('C'),eo); O[5]=mx(O[3],tem('B'),ep); O[4]=meio(O[3],O[5],m['pal']); O[6]=mx(b,tem('D','C'),eo); O[7]=mx(b,tem('E','C'),eo); O[8]=mx(b,tem('F','G'),eo)
+    O={2:mx(b,tem('A'),ep)}; O[1]=meio(b,O[2],m['pal']); O[3]=mx(b,tem('C'),eo); O[5]=mx(O[3],tem('B'),ep); O[4]=meio(O[3],O[5],m['pal']); O[6]=mx(b,tem('D','C'),eo); O[7]=mx(b,tem('E','C'),eo); O[8]=mx(b,tem('F','G'),eo); O[9]=mx(O[7],tem('B'),ep); O[10]=mx(O[8],tem('A') if 'F' in D else tem('B'),ep)
     qb={1:'A',2:'B',3:'C',4:'E',5:'G',6:'DB',7:'HE',8:'FA'}; B={n:mx(b,tem(*i),eb) for n,i in qb.items()}
     return b,O,B
 def corta(k,im):
     H,W=abre(k)[0].shape[:2]; _,x,y=abre(k); x0,y0,x1,y1=R[k][1]; a=np.float32([[1,0,x-x0*W],[0,1,y-y0*H]]); w,h=int(round((x1-x0)*W)),int(round((y1-y0)*H)); return im[int(round(y0*H-y)):int(round(y0*H-y))+h,int(round(x0*W-x)):int(round(x0*W-x))+w]
 if __name__=='__main__':
     for k in sys.argv[1:]:
-        b,O,B=folha(k); P=[corta(k,O[i]) for i in range(1,9)]+[corta(k,B[i]) for i in range(1,9)]; h=P[0].shape[0]//2*2; cw,ch=568,h//2*568//P[0].shape[1]//2*2; C=[cv2.resize(p[:h//2] if n<8 else p[h//2:h],(cw,ch),interpolation=cv2.INTER_AREA) for n,p in enumerate(P)]
-        F=np.vstack([np.hstack(C[i:i+4]) for i in range(0,16,4)]).clip(0,255); cv2.imwrite(f'f_{k}.png',F.astype('uint8')); F=255*(F/255)**(1/R[k][2]); cv2.imwrite(f'folha_{k}.png',F.round().astype('uint8'))
+        b,O,B=folha(k); P=[corta(k,O[i]) for i in range(1,11)]+[corta(k,B.get(i,b)) for i in range(1,11)]; h=P[0].shape[0]//2*2; cw,ch=568,h//2*568//P[0].shape[1]//2*2; C=[cv2.resize(p[:h//2] if n<10 else p[h//2:h],(cw,ch),interpolation=cv2.INTER_AREA) for n,p in enumerate(P)]
+        F=np.vstack([np.hstack(C[i:i+5]) for i in range(0,20,5)]).clip(0,255); cv2.imwrite(f'f_{k}.png',F.astype('uint8')); F=255*(F/255)**(1/R[k][2]); cv2.imwrite(f'folha_{k}.png',F.round().astype('uint8'))

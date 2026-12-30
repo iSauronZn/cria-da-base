@@ -1,16 +1,16 @@
 /* ROSTO: olhos e boca se mexem separados, com quadros intermediários. Serve às cenas e às conversas do jogo.
-   Folha de cada personagem: 4 colunas x 4 linhas. As 2 primeiras linhas são olhos, as 2 últimas são bocas; o 0 é o rosto da própria figura.
+   Folha de cada personagem: 5 colunas x 4 linhas. As 2 primeiras linhas são olhos, as 2 últimas são bocas; o 0 é o rosto da própria figura.
    Tudo é função do tempo: o mesmo instante dá sempre o mesmo rosto. */
 const ROSTO = (() => {
-  const O = { serio: 0, meio: 1, fechado: 2, triste: 3, tmeio: 4, tfechado: 5, choque: 6, leve: 7, frio: 8, choro: 8 }; /* o 8 é o olhar frio de Edric; nos outros é o olho cheio d'água */
+  const O = { serio: 0, meio: 1, fechado: 2, triste: 3, tmeio: 4, tfechado: 5, choque: 6, leve: 7, frio: 8, choro: 8, lfechado: 9, ffechado: 10 }; /* o 8 é o olhar frio de Edric; nos outros é o olho cheio d'água */
   const B = { fecha: 0, pouco: 1, abre: 2, o: 3, sorri: 4, triste: 5, grito: 6, ri: 7, dentes: 8 };
-  /* cada olhar pisca com a própria sobrancelha */
-  const PALPEBRA = { serio: ['meio', 'fechado'], frio: ['meio', 'fechado'], triste: ['tmeio', 'tfechado'], choque: ['tmeio', 'tfechado'], choro: ['tmeio', 'tfechado'], leve: ['tmeio', 'tfechado'] };
+  /* cada olhar pisca com a própria sobrancelha. Susto não pisca */
+  const PALPEBRA = { serio: ['meio', 'fechado'], triste: ['tmeio', 'tfechado'], leve: [0, 'lfechado'], frio: [0, 'ffechado'], choro: [0, 'ffechado'] };
   const lim = v => Math.max(0, Math.min(1, v)), sv = p => p * p * (3 - 2 * p);
   /* pálpebra: desce em 80 ms, segura 50 ms, sobe em 150 ms. 0 aberta, 1 fechada */
   const DESCE = .08, SEGURA = .05, SOBE = .15;
   const palpebra = d => d < 0 || d > DESCE + SEGURA + SOBE ? 0 : d < DESCE ? sv(d / DESCE) : d < DESCE + SEGURA ? 1 : 1 - sv((d - DESCE - SEGURA) / SOBE);
-  const fecha = (olhar, k) => { const [m, f] = PALPEBRA[olhar], a = O[olhar]; return k <= 0 ? [a, a, 0] : k < .5 ? [a, O[m], sv(k * 2)] : [O[m], O[f], sv(k * 2 - 1)]; };
+  const fecha = (olhar, k) => { const a = O[olhar], q = PALPEBRA[olhar]; if (!q || k <= 0) return [a, a, 0]; const [m, f] = q; return !m ? [a, O[f], sv(k)] : k < .5 ? [a, O[m], sv(k * 2)] : [O[m], O[f], sv(k * 2 - 1)]; };
   /* fala: o texto vira uma fila de bocas, uma por som. m, b, p fecham; a, e abrem; o, u arredondam; pontuação é pausa */
   const guarda = {};
   function sons(tx, fecha = 'fecha') {

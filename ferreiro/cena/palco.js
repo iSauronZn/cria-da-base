@@ -6,9 +6,9 @@ const PALCO = (() => {
   const VS = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0,1);}';
   const FS = `precision highp float;varying vec2 v;uniform sampler2D fg,bg,mp,ex;uniform vec4 cx;uniform vec3 fo,fb;uniform vec4 cam;uniform vec2 quad,par;uniform vec3 br,luz,tinta;uniform vec4 fr;uniform float ra,t,vento,pulso,rot,claro,cinza,fundo;
   vec2 cobre(vec2 q,float z){ return vec2(q.x/ra,q.y)/z; }
-  vec3 cel(vec3 k,vec2 e,float n){ if(n<.5) return k; n-=1.; vec2 g=vec2(mod(n,4.),floor(n/4.+.01)); return texture2D(ex,(g+clamp(e,vec2(.004,.008),vec2(.996,.992)))*.25).rgb; }
+  vec3 cel(vec3 k,vec2 e,float n){ if(n<.5) return k; n-=1.; vec2 g=vec2(floor(mod(n+.01,5.)),floor(n/5.+.01)); return texture2D(ex,(g+clamp(e,vec2(.004,.008),vec2(.996,.992)))*vec2(.2,.25)).rgb; }
   vec3 cara(vec3 k,vec2 u){ vec2 e=(u-cx.xy)/(cx.zw-cx.xy); if(e.x<0.||e.y<0.||e.x>1.||e.y>1.) return k; float a=smoothstep(0.,.05,e.x)*smoothstep(0.,.05,e.y)*(1.-smoothstep(.95,1.,e.x))*(1.-smoothstep(.95,1.,e.y));
-    vec3 p=e.y<.5?mix(cel(k,vec2(e.x,e.y*2.),fo.x),cel(k,vec2(e.x,e.y*2.),fo.y),fo.z):mix(cel(k,vec2(e.x,e.y*2.-1.),fb.x+8.*step(.5,fb.x)),cel(k,vec2(e.x,e.y*2.-1.),fb.y+8.*step(.5,fb.y)),fb.z); return mix(k,p,a*smoothstep(0.,.025,abs(e.y-.5))); }
+    vec3 p=e.y<.5?mix(cel(k,vec2(e.x,e.y*2.),fo.x),cel(k,vec2(e.x,e.y*2.),fo.y),fo.z):mix(cel(k,vec2(e.x,e.y*2.-1.),fb.x+10.*step(.5,fb.x)),cel(k,vec2(e.x,e.y*2.-1.),fb.y+10.*step(.5,fb.y)),fb.z); return mix(k,p,a*smoothstep(0.,.025,abs(e.y-.5))); }
   void main(){ vec2 q=(v-.5)*quad; float c=cos(rot),s=sin(rot); q=vec2(c*q.x-s*q.y,s*q.x+c*q.y);
     vec2 b=vec2(.5)+(cam.xy-.5)*.55+cobre(q,1.+(cam.z-1.)*.62)*.94-par*.35; vec3 k=texture2D(bg,clamp(b,.002,.998)).rgb*fundo;
     vec2 u=cam.xy+cobre(q,cam.z)+par; vec3 m=texture2D(mp,u).rgb; float f=u.x*9.+u.y*13.;
