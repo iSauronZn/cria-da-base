@@ -9,6 +9,7 @@ const { chromium } = require('playwright'), [, , url, pasta, w = 390, h = 844, e
       const $ = i => document.getElementById(i), v = i => !$(i).hidden, e = JOGO.estado; let fez = '';
       if (CENA.estado.on) { const x = CENA.estado; if (x.t > .6) CENA.pula(); return { ...e, modo: 'cena', fez: 'cena de ' + x.n }; }
       if ($('acoes').dataset.dilema && v('acoes')) { const B = $('acoes').children; if (B.length > esc % 2) { fez = 'dilema ' + B[esc % 2].textContent; B[esc % 2].click(); } return { ...e, fez }; }
+      if (v('carta')) { const B = $('carta').querySelectorAll('.ops button'), q = $('carta').querySelector('.papel'); if (B.length) { const n = B[Math.min(esc, B.length - 1)]; fez = 'carta ' + n.textContent; const r = { ...e, fez }; n.click(); return r; } q.click(); return { ...e, fez: 'escrevendo' }; }
       if (v('fim')) return { ...e, fez: 'FIM' };
       if (v('escolhas')) { const B = [...$('escolhas').children], q = $('texto').textContent; let i = Math.min(esc, B.length - 1); if (/Vamos subir|ensaiou/.test(q)) i = 0; if (/Vi você|prontos/.test(q)) i = 0; fez = 'escolha ' + B[i].textContent; const r = { ...e, fez, larg: document.documentElement.scrollWidth }; setTimeout(() => B[i].click(), 60); return r; }
       if (v('toca')) { $('toca').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true })); return { ...e, fez: 'fala ' + $('texto').textContent.slice(0, 50) }; }

@@ -14,3 +14,6 @@
 .cn-balao.longe{background:none;color:#fff6e4;padding:10px 20px;text-shadow:0 2px 14px #000,0 0 4px #000}.cn-balao.longe p{font-size:26px;font-style:italic}.cn-balao.longe .cn-nome{display:none}
 .cn-balao.baixo{background:#050307e6;color:#e9e2ee;border:1.5px solid #ffffff3d;border-radius:14px;padding:12px 24px}.cn-balao.baixo p{font-size:20px;font-style:italic;letter-spacing:.02em}.cn-balao.baixo .cn-nome{display:none}
 @media(max-width:300px){.cn-balao.grito{padding:46px 22px}.cn-balao.grito p{font-size:22px}}
+
+/* texto solto na tela preta */
+.cn-balao.limpo{bottom:auto;top:50%;transform:translate(-50%,-50%);animation:cn-chega 1.2s both;width:86%}.cn-balao.limpo p{font-size:clamp(26px,7vmin,38px);font-weight:700;line-height:1.3}.cn-balao.limpo .cn-nome{display:none}@keyframes cn-chega{from{opacity:0}}
