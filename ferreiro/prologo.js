@@ -76,7 +76,7 @@
     J.F.c3 = C3[await carta('Terceiro ano', ['Edric,', 'Li a sua carta tantas vezes que ela já abre sozinha.'], C3, ['Vai junto o soldo.', 'Bran'])]; await espera(.5);
     if (!await J.cena('mascara')) await narra('No quinto ano ele forjou uma máscara. Pararam de chamar ele de Bran.'); J.veu = 0;
     J.F.c5 = C5[await carta('Quinto ano', ['Edric,', 'Esta é a carta sessenta e uma.'], C5, ['Vai o soldo. Compra o que precisar.', 'Bran'])]; await espera(.5);
-    if (!await J.cena('devolvida')) { await narra('No sétimo ano, uma carta voltou. Ninguém tinha aberto.'); await diz('nu', 'Erraram a casa.'); } J.veu = 0;
+    if (!await J.cena('devolvida')) { await narra('No sétimo ano, as cartas voltaram. Ninguém tinha aberto nenhuma.'); await diz('nu', 'Erraram a casa.'); } J.veu = 0;
     await carta('Décimo ano', ['Edric,', 'Dizem que acaba este mês.', 'Estou voltando para casa.'], null, ['Bran']); await espera(.6); J.vai('acampamento');
   }
 
@@ -147,7 +147,7 @@
     J.monta(m, { look: L.bran, x: meioE(1640), y: 1640 });
     async function carta() {
       if (leu) return diz('bran', '“Volta logo.”'); leu = 1; vira('heroi', 'b'); SOM.toca('papel'); await narra('No bolso, a única carta que Edric mandou em dez anos. O papel já abre sozinho nas dobras.');
-      await diz('carta', '“Bran, a forja vai bem. O telhado da frente caiu no inverno e eu consertei sozinho. Você ia rir.”', 'leve'); await diz('carta', '“A Nessa da padaria pergunta de você. Eu cresci. Já bato a cabeça no batente da porta.”'); await diz('carta', '“Volta logo.”', 'triste'); await diz('bran', 'Sete anos, essa carta. Eu escrevi todo mês. Mandei o soldo junto. Todo mês.'); await espera(.4); await diz('bran', 'Uma voltou fechada. Erraram a casa.'); await diz('bran', 'O resto deve ter se perdido.'); objetiva('Siga a estrada', meioE(1140), 1140);
+      await diz('carta', '“Bran, a forja vai bem. O telhado da frente caiu no inverno e eu consertei sozinho. Você ia rir.”', 'leve'); await diz('carta', '“A Nessa da padaria pergunta de você. Eu cresci. Já bato a cabeça no batente da porta.”'); await diz('carta', '“Volta logo.”', 'triste'); await diz('bran', 'Sete anos, essa carta. Eu escrevi todo mês. Mandei o soldo junto. Todo mês.'); await espera(.4); await diz('bran', 'Um ano elas voltaram fechadas. Erraram a casa.'); await diz('bran', 'O resto deve ter se perdido.'); objetiva('Siga a estrada', meioE(1140), 1140);
     }
     let falouA = 0;
     async function anselmo() {
@@ -237,7 +237,7 @@
     const largou = await J.dilema('Atacar', 'Largar a espada', 6), m = B.ini[0]; J.F.fim = largou ? 'largou' : 'atacou'; J.F.k = (J.F.k || 0) + (largou ? 3 : 0);
     if (largou) { SOM.toca('aco'); B.h.look = { ...L.velho, arma: 0 }; await espera(1.2); await tween(.8, q => B.h.joelho = q > .5 ? 1 : 0); await narra('A espada cai na cinza. O menino olha para ela. Depois para você.'); } else { await tween(.5, q => { B.h.ox = innerWidth * .2 * q; B.h.golpe = q * .35; }); await espera(1); await narra('A lâmina para a um palmo do rosto dele. O braço não desce.'); }
     await espera(.6); SOM.toca('golpe'); m.i = ''; tween(.16, q => { m.ox = -innerWidth * .22 * q; m.golpe = q; }); await tween(.18, q => J.veu = q); J.fechaLuta('nada');
-    if (!await J.cena('morte', { frase: J.F.frase || 'Você cresceu.' })) { await clareia(.4); await diz('velho', 'Faltou o quatro.'); await diz('velho', J.F.frase || 'Você cresceu.'); await escurece(1); } if (!await J.cena('verdade', { c1: J.F.c1, c5: J.F.c5 })) { await narra('Bran morreu achando que as cartas se perderam. Chegaram. Todas.'); await narra('Edric guardou o dinheiro, levantou a casa grande e enterrou um caixão vazio.'); } await J.quebra(); SOM.clima('nada', 'nada'); await espera(2); for (let i = 0; i < 4; i++) { SOM.toca('martelo'); await espera(1.15); } SOM.toca('bebe'); await espera(3.6); await cartao('“É um menino.”', '', 1.6); await espera(.6); SOM.toca('martelo'); await cartao('“Vai se chamar Téo.”', 'Olmeda, cem anos depois', 2.6); J.vai('fim');
+    if (!await J.cena('morte', { frase: J.F.frase || 'Você cresceu.' })) { await clareia(.4); await diz('velho', 'Faltou o quatro.'); await diz('velho', J.F.frase || 'Você cresceu.'); await escurece(1); } if (!await J.cena('verdade', { c1: J.F.c1, c5: J.F.c5 })) { await narra('Bran morreu achando que as cartas se perderam. Todas chegaram.'); await narra('Edric guardou o dinheiro, levantou a casa grande e enterrou um caixão vazio.'); } await J.quebra(); SOM.clima('nada', 'nada'); await espera(2); for (let i = 0; i < 4; i++) { SOM.toca('martelo'); await espera(1.15); } SOM.toca('bebe'); await espera(3.6); await cartao('“É um menino.”', '', 1.6); await espera(.6); SOM.toca('martelo'); await cartao('“Vai se chamar Téo.”', 'Olmeda, cem anos depois', 2.6); J.vai('fim');
   }
 
   J.liga([{ id: 'promessa', roda: promessa }, { id: 'infancia', roda: infancia }, { id: 'lenda', roda: lenda }, { id: 'acampamento', roda: acampamento }, { id: 'passo', roda: passo }, { id: 'estrada', roda: estrada }, { id: 'noite', roda: noite }, { id: 'cinzal', roda: cinzal }, { id: 'porta', roda: porta }, { id: 'fogo', roda: fogo }, { id: 'campo', roda: campo }, { id: 'fim', roda: async () => J.fim() }], ELENCO, L.bran);
