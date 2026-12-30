@@ -6,7 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Ferreiro das Cinzas: prólogo</title>
 <meta name="claude:search" content="Jogo de RPG medieval sombrio em português, com história, visto de cima. A pessoa joga o prólogo: anda por acampamento, estrada e aldeia tocando na tela, conversa, faz escolhas, martela uma espada no ritmo e luta por turnos. Desenho em vetor, tons escuros e brasas.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Grenze+Gotisch:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800;900&family=Grenze+Gotisch:wght@500;700;800;900&display=swap">
+<link rel="stylesheet" href="cena/cenas.css">
 <style>
 :root{--brasa:#ff9a4d;--osso:#f1e6da;--sub:#c9b8b0;--ferro:#1d141c;--linha:#6d4f4a}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}[hidden]{display:none!important}
@@ -23,6 +24,7 @@ h1,h2{font:700 1em/1 "Grenze Gotisch",Georgia,serif;margin:0}p{margin:0}
 #rosto{grid-row:1/3;width:92px;height:100px;border-radius:6px;overflow:hidden;background:#3b2a35}#rosto svg{display:block;width:100%;height:100%}
 #nome{font:700 22px/1.1 "Grenze Gotisch",Georgia,serif;color:var(--brasa)}#texto{font-size:19px;line-height:1.35;text-wrap:pretty}#texto i{font-style:normal;visibility:hidden}
 #fala.narra{display:block;text-align:center;min-height:86px;padding:20px 24px 24px}#fala.narra #rosto,#fala.narra #nome{display:none}#fala.narra #texto{font-style:italic;color:#e9d9c8}
+#busto{justify-self:start;display:block;height:min(47vh,420px);width:auto;max-width:86%;object-fit:contain;object-position:left bottom;margin:0 0 -40px -14px;filter:drop-shadow(0 4px 14px #000a);pointer-events:none}#busto.d{justify-self:end;margin:0 -14px -40px 0}#fala.arte{display:block;padding:14px 20px 20px;min-height:104px;background:#140c13f2}#fala.arte #rosto{display:none}#fala.arte #nome{font-size:25px;margin-bottom:3px}
 #seta{position:absolute;right:12px;bottom:8px;width:12px;height:12px;border:solid var(--brasa);border-width:0 3px 3px 0;transform:rotate(45deg);animation:pisca 1s infinite alternate}@keyframes pisca{to{opacity:.25}}
 #escolhas{display:grid;gap:8px;pointer-events:auto}#escolhas button{min-height:52px;padding:9px 18px;background:#4a2228;border:2px solid #b0603f;border-radius:10px;font-weight:700;font-size:18px;line-height:1.2;text-align:left}#escolhas button:hover{background:#63292c}
 #cartao{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;padding:20px;pointer-events:none;z-index:5}#cartao h2{font-size:clamp(42px,11vw,76px);text-shadow:0 3px 0 #1a0c10,0 0 26px #000}#cartao p{font-size:20px;font-weight:700;text-shadow:0 2px 8px #000,0 0 3px #000}
@@ -37,7 +39,8 @@ h1,h2{font:700 1em/1 "Grenze Gotisch",Georgia,serif;margin:0}p{margin:0}
 .bt{min-height:54px;border-radius:10px;background:#8f3524;border:2px solid #e08a56;font-weight:800;font-size:20px;padding:4px 14px}.bt:hover{background:#a8432c}.bt.s{background:#1d141ce8;border-color:var(--linha)}
 #fim{align-content:center;gap:28px;background:#0b070bb8}#fim h2{font-size:clamp(44px,11vw,74px)}#fim p{max-width:30em;font-size:19px}
 #menu{position:absolute;inset:0;z-index:9;background:#0b070bd9;display:grid;place-items:center;padding:16px}#menu>div{width:min(100%,400px);background:var(--ferro);border:2px solid var(--linha);border-radius:12px;padding:20px 18px;display:grid;gap:10px}#menu h2{font-size:32px;margin-bottom:4px}.op{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}.op button{min-height:46px;width:172px;flex:none;border-radius:8px;background:#33232c;border:2px solid var(--linha)}
-body:not([data-modo=mapa]) #pausa{top:12px}@media(max-height:480px){#dica{top:12px;max-width:min(46%,440px)}#obj{max-width:26%}#acoes button{min-height:46px}#titulo{padding:3vh 20px}#titulo h1{font-size:54px}#titulo p{margin-top:4px}.bts{width:min(100%,520px);grid-auto-flow:column;grid-auto-columns:1fr}}
+body:not([data-modo=mapa]) #pausa{top:12px}@media(max-height:480px){#busto{height:44vh}#dica{top:12px;max-width:min(46%,440px)}#obj{max-width:26%}#acoes button{min-height:46px}#titulo{padding:3vh 20px}#titulo h1{font-size:54px}#titulo p{margin-top:4px}.bts{width:min(100%,520px);grid-auto-flow:column;grid-auto-columns:1fr}}@media(max-width:330px){#obj{max-width:64%}#titulo h1{font-size:44px}#titulo .bts{grid-auto-flow:row;grid-auto-columns:auto}}
+@media(min-aspect-ratio:4/5){#titulo{justify-items:start;text-align:left;align-content:center;gap:6vh;padding-left:max(6vw,22px)}#titulo .bts{width:min(44vw,320px);grid-auto-flow:row;grid-auto-columns:auto}#titulo h1{font-size:clamp(48px,9vw,112px)}}
 @media(min-width:640px) and (max-height:900px){#acoes{grid-template-columns:repeat(auto-fit,minmax(112px,1fr))}#acoes button:last-child:nth-child(odd):not(.largo){grid-column:auto}}@media(prefers-reduced-motion:reduce){#seta{animation:none}}
 </style>
 </head>
@@ -54,6 +57,7 @@ body:not([data-modo=mapa]) #pausa{top:12px}@media(max-height:480px){#dica{top:12
   </div>
   <button id="toca" aria-label="Continuar" hidden></button>
   <div id="caixa">
+    <canvas id="busto" aria-hidden="true" hidden></canvas>
     <div id="fala" aria-live="polite" hidden><div id="rosto"></div><div id="nome"></div><p id="texto"></p><span id="seta" hidden></span></div>
     <div id="escolhas" hidden></div>
   </div>
@@ -65,6 +69,6 @@ body:not([data-modo=mapa]) #pausa{top:12px}@media(max-height:480px){#dica{top:12
     <div class="op"><span>Som</span><button id="osom"></button></div><div class="op"><span>Andar</span><button id="oanda"></button></div><div class="op"><span>Aparar golpes</span><button id="oapara"></button></div><div class="op"><span>Texto</span><button id="otexto"></button></div>
     <button id="volta" class="bt">Voltar ao jogo</button><button id="sair" class="bt s">Sair para o início</button></div></section>
 </main>
-<script src="arte.js"></script><script src="som.js"></script><script src="jogo.js"></script><script src="prologo.js"></script>
+<script src="cena/trilha.js"></script><script src="cena/palco.js"></script><script src="cena/cenas.js"></script><script src="arte.js"></script><script src="som.js"></script><script src="jogo.js"></script><script src="prologo.js"></script>
 </body>
 </html>
