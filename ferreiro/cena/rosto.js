@@ -2,10 +2,10 @@
    Folha de cada personagem: 4 colunas x 4 linhas. As 2 primeiras linhas são olhos, as 2 últimas são bocas; o 0 é o rosto da própria figura.
    Tudo é função do tempo: o mesmo instante dá sempre o mesmo rosto. */
 const ROSTO = (() => {
-  const O = { serio: 0, meio: 1, fechado: 2, triste: 3, tmeio: 4, tfechado: 5, choque: 6, leve: 7, frio: 8 };
+  const O = { serio: 0, meio: 1, fechado: 2, triste: 3, tmeio: 4, tfechado: 5, choque: 6, leve: 7, frio: 8, choro: 8 }; /* o 8 é o olhar frio de Edric; nos outros é o olho cheio d'água */
   const B = { fecha: 0, pouco: 1, abre: 2, o: 3, sorri: 4, triste: 5, grito: 6, ri: 7, dentes: 8 };
   /* cada olhar pisca com a própria sobrancelha */
-  const PALPEBRA = { serio: ['meio', 'fechado'], frio: ['meio', 'fechado'], triste: ['tmeio', 'tfechado'], choque: ['tmeio', 'tfechado'], leve: ['tmeio', 'tfechado'] };
+  const PALPEBRA = { serio: ['meio', 'fechado'], frio: ['meio', 'fechado'], triste: ['tmeio', 'tfechado'], choque: ['tmeio', 'tfechado'], choro: ['tmeio', 'tfechado'], leve: ['tmeio', 'tfechado'] };
   const lim = v => Math.max(0, Math.min(1, v)), sv = p => p * p * (3 - 2 * p);
   /* pálpebra: desce em 80 ms, segura 50 ms, sobe em 150 ms. 0 aberta, 1 fechada */
   const DESCE = .08, SEGURA = .05, SOBE = .15;
@@ -28,7 +28,7 @@ const ROSTO = (() => {
     const [c, d, n] = trilho(r.boca || [[0, 'fecha']], t); let bo = [B[c], B[d], n]; for (const [s, tx] of r.fala || []) { const f = falando(tx, t - s, n > .5 ? d : c); if (f) bo = f; } return { ol, bo };
   }
   /* humores das conversas do jogo */
-  const HUMOR = { serio: ['serio', 'fecha'], leve: ['leve', 'sorri'], triste: ['triste', 'triste'], choque: ['choque', 'pouco'], frio: ['frio', 'fecha'] };
+  const HUMOR = { serio: ['serio', 'fecha'], leve: ['leve', 'sorri'], triste: ['triste', 'triste'], choque: ['choque', 'pouco'], frio: ['frio', 'fecha'], choro: ['choro', 'triste'] };
   /* piscadas sem ritmo de relógio, sempre as mesmas para o mesmo começo */
   const piscadas = (t, s = 1) => { let p = .9 + s % 1.3, i = 0; while (p + .7 < t) { i++; p += 2.3 + (Math.sin(i * 12.9 + s) * .5 + .5) * 2.6; } return [p, i % 4 === 2 ? p + .34 : 99]; };
   const conversa = (humor, t, tx, s) => { const [o, b] = HUMOR[humor] || HUMOR.serio; return em(t, { olhos: [[0, o]], boca: [[0, b]], pisca: piscadas(t, s), fala: tx ? [[.05, tx]] : [] }); };
