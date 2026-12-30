@@ -61,12 +61,16 @@ if __name__=='__main__':
         if m: J[k]=m; print(k,{n:v['r'][2:] for n,v in m.items()},os.path.getsize(f'b2/{k}.webp')//1024,'KB')
     json.dump(J,open('b2/bonecos.json','w'))
     # armas: cada peça em pé, com o punho medido do pé da imagem
-    PC={'armas1':[('espada',66,.15),('curta',40,.16),('machado',46,.2),('lanca',88,.42),('arco',50,.5)],'armas2':[('esc-verde',32,.5),('esc-roxo',32,.5),('esc-cinza',32,.5),('forcado',80,.42),('pa',70,.42)]}
-    if all(os.path.exists(f's/{k}-x.png') for k in PC):
+    if '--armas' in sys.argv:
+        A=partes(recorta(cv2.imread('s/armas1-x.png')),4); B=partes(recorta(cv2.imread('s/armas2-x.png')),4)
+        def semcabo(P):
+            l=(P[...,3]>120).sum(1); c=np.argmax(l); y=next(y for y in range(c,len(l)) if l[y]<l.max()*.14); return P[:y]
+        cinza=semcabo(B[0]).copy(); g=cinza[...,:3].mean(2,keepdims=True); cinza[...,:3]=np.clip(g*np.array([1.02,.95,.9]),0,255)
+        roxo=semcabo(B[1]).copy(); hs=cv2.cvtColor(roxo[...,:3].clip(0,255).astype('uint8'),cv2.COLOR_BGR2HSV); m=((hs[...,1]<70)&(hs[...,2]>45))[...,None]; roxo[...,:3]=np.where(m,np.clip(roxo[...,:3]*np.array([1.15,.5,1.05]),0,255),roxo[...,:3])
+        L=[('espada',66,.13,A[0]),('curta',44,.13,A[0]),('lanca',88,.42,A[2]),('arco',50,.5,A[3]),('esc-verde',34,.5,semcabo(B[0])),('esc-roxo',34,.5,roxo),('esc-cinza',34,.5,cinza),('forcado',80,.42,B[2]),('pa',70,.42,B[3])]
         cel=[]; JA={}
-        for k,L in PC.items():
-            for (n,alt,pu),P in zip(L,partes(recorta(cv2.imread(f's/{k}-x.png')),5)):
-                s=alt*4.6/P.shape[0]; pre=P.copy(); pre[...,:3]*=pre[...,3:]/255; q=cv2.resize(pre,(max(1,round(P.shape[1]*s)),max(1,round(P.shape[0]*s))),interpolation=cv2.INTER_AREA); q[...,:3]/=np.maximum(q[...,3:]/255,1e-3); cel.append((n,alt,pu,q.clip(0,255).astype('uint8')))
+        for n,alt,pu,P in L:
+            s=alt*4.6/P.shape[0]; pre=P.copy(); pre[...,:3]*=pre[...,3:]/255; q=cv2.resize(pre,(max(1,round(P.shape[1]*s)),max(1,round(P.shape[0]*s))),interpolation=cv2.INTER_AREA); q[...,:3]/=np.maximum(q[...,3:]/255,1e-3); cel.append((n,alt,pu,q.clip(0,255).astype('uint8')))
         W=sum(q.shape[1]+4 for *_,q in cel); H=max(q.shape[0] for *_,q in cel); F=np.zeros((H,W,4),'uint8'); x=0
         for n,alt,pu,q in cel: h,w=q.shape[:2]; F[:h,x:x+w]=q; JA[n]={'r':[x,0,w,h],'alt':alt,'punho':pu}; x+=w+4
-        cv2.imwrite('b2/armas.webp',F,[cv2.IMWRITE_WEBP_QUALITY,88]); cv2.imwrite('b2/armas.png',F); J['armas']=JA; json.dump(J,open('b2/bonecos.json','w'))
+        cv2.imwrite('b2/armas.webp',F,[cv2.IMWRITE_WEBP_QUALITY,88]); cv2.imwrite('b2/armas.png',F); J['armas']={'armas':JA}; json.dump(J,open('b2/bonecos.json','w'))

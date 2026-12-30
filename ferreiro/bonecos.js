@@ -38,7 +38,7 @@ const BONECOS = (() => {
       if (t && a.maos) { const r = a.maos[2], [x, y, w] = a.r; c.save(); c.beginPath(); c.arc(mx, my, r * u, 0, 7); c.clip(); c.scale(u, u); c.drawImage(i, x, y, w, h, -a.x, -h + (bate ? 0 : resp * .5 / u), w, h); c.restore(); }
       if (k.escudo) naMao(mx + (o.guarda ? 8 : bate ? -19 : 5), my + (o.guarda ? 5 : bate ? 13 : 13), () => { c.scale(.78, .78); escudo(c, 0, 0, k.escudo); }); c.restore(); return;
     }
-    const n = lado || o.luta ? 'l' : o.d === 'c' ? 'c' : 'f', a = m[n], [x, y, w, h] = a.r, bob = o.anda ? Math.abs(Math.cos(o.t * 11)) * h * .02 : 0;
+    let n = lado || o.luta ? 'l' : o.d === 'c' ? 'c' : 'f'; if (!m[n]) n = m.f ? 'f' : 'p'; const a = m[n], [x, y, w, h] = a.r, bob = o.anda ? Math.abs(Math.cos(o.t * 11)) * h * .02 : 0;
     /* arma na mão, atrás do corpo */
     if (k.arma && !k.costas && a.mao) { const comp = k.arma === 'lanca' || k.arma === 'forcado' || k.arma === 'pa', mx = (lado ? (a.mao[0] + a.mao[1]) / 2 : n === 'c' ? a.mao[0] + 9 : a.mao[1] - 9) - a.x; naMao(mx * u, (-h * .47 - bob) * u, () => arma(c, k.arma, 0, 0, comp ? .05 : Math.PI * (lado ? 1.12 : .94))); }
     if (!o.anda) { quadro(n, 1, 1 + Math.sin(o.t * 2.1) * .007); c.restore(); return; }
@@ -54,6 +54,6 @@ const BONECOS = (() => {
     c.restore();
   }
   /* arma ou escudo desenhado: o punho fica na origem, a lâmina para cima */
-  function peca(c, n) { const S = folhas.armas, a = S?.ok && M.armas[n]; if (!a) return false; const [x, y, w, h] = a.r, u = a.alt / h; c.scale(u, u); c.imageSmoothingQuality = 'high'; c.drawImage(S.i, x, y, w, h, -w / 2, -h * (1 - a.punho), w, h); return true; }
+  function peca(c, n) { const S = folhas.armas, a = S?.ok && M.armas.armas[n]; if (!a) return false; const [x, y, w, h] = a.r, u = a.alt / h; c.scale(u, u); c.imageSmoothingQuality = 'high'; c.drawImage(S.i, x, y, w, h, -w / 2, -h * (1 - a.punho), w, h); return true; }
   return { carrega, tem, desenha, peca, folhas };
 })();
