@@ -10,3 +10,4 @@ RPG de história, um jogador, visto de cima, com luta por turnos. Está pronto o
 - `amostra/`: amostra antiga de arte e mapa
 
 O jogo salva no navegador no começo de cada cena (`ferreiro-prologo-1`). As escolhas ficam em `F`, para os próximos capítulos usarem.
+- `cena/`: amostra de cutscene em estilo manhwa (a porta), com a pintura dos rostos e o tema do Bran
