@@ -25,6 +25,7 @@ const ARTE = (() => {
   function pessoa(c, o) {
     const k = o.look, s = (k.esc || 1) * (o.s || 1); c.save(); if (o.cai) { c.translate(0, -4 * s); c.rotate(-Math.PI / 2 * o.cai * (o.d === 'l' ? -1 : 1)); } c.scale(s, s);
     const lado = o.d === 'l' || o.d === 'r'; if (o.d === 'l') c.scale(-1, 1);
+    if (BONECOS.tem(k)) { BONECOS.desenha(c, o, k, arma, escudo); c.restore(); return; }
     const q = o.anda ? Math.sin(o.t * 11) : 0, bob = o.anda ? Math.abs(Math.cos(o.t * 11)) * 1.8 : Math.sin(o.t * 2.1) * .5, pele = k.pele || '#d79f7b', r = k.roupa || '#6b5a4c', cal = k.calca || '#3b3540', bota = k.bota || '#4d3529', joe = o.joelho ? 13 : -8;
     const y = joe - bob * (o.joelho ? 0 : 1), sw0 = o.anda ? Math.sin(o.t * 11 - .8) * 2.5 : Math.sin(o.t * 1.6) * .8;
     const capaA = () => k.capa && f(c, lado ? `M-1 -47 C-12 -38 -15 -20 ${-15 - (o.anda ? 7 : 0) + sw0} 2 L${-11 + sw0} -1 L${-9 + sw0} 4 L${-6 + sw0} 0 L-3 3 L4 -28Z` : `M-10 -47 C-14 -30 -15 -14 ${-15 + sw0} 1 L${-11 + sw0} -2 L${-7 + sw0} 4 L${-2 + sw0} 0 L${3 + sw0} 4 L${7 + sw0} -1 L${11 + sw0} 3 L${15 + sw0} 0 C15 -16 14 -32 10 -47Z`, k.capa, lado ? -9 : 0);

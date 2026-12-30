@@ -1,0 +1,54 @@
+/* BONECOS: corpo inteiro desenhado uma vez por lado, animado por partes. Pernas inteiras giram no quadril, o resto só acompanha.
+   Folhas em arte/<nome>.webp, medidas em MEDIDAS (feitas por cena/ferramentas/rostos/bonecos.py). Pés na origem, altura de 70 unidades.
+   Quadros: f frente, l lado (olhando para a direita), c costas, p pronto para a luta, g golpe, kf e kl de joelhos. */
+const BONECOS = (() => {
+  const ALT = 70, folhas = {}, tela = (w, h) => { const k = document.createElement('canvas'); k.width = w; k.height = h; return k; };
+  let M = {};
+  function carrega(medidas) { M = medidas; for (const n in M) { const i = new Image(); folhas[n] = { i, ok: 0 }; i.onload = () => { folhas[n].ok = 1; }; i.src = 'arte/' + n + '.webp'; } }
+  /* o quadro de lado sem as pernas, e a perna sozinha: clara (perto) e escura (longe) */
+  function partes(S, m) {
+    if (S.lado) return S.lado; const [x, y, w, h] = m.r, [a, b] = m.perna, x0 = Math.max(0, a - 3), lw = Math.min(w, b + 3) - x0, yc = Math.round(h * .66), lh = h - yc;
+    const corpo = tela(w, h), k = corpo.getContext('2d'); k.drawImage(S.i, x, y, w, h, 0, 0, w, h); k.clearRect(x0, Math.round(h * .735), lw, h);
+    const perto = tela(lw, lh), p = perto.getContext('2d'); p.drawImage(S.i, x + x0, y + yc, lw, lh, 0, 0, lw, lh);
+    const longe = tela(lw, lh), g = longe.getContext('2d'); g.drawImage(perto, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(12,6,20,.5)'; g.fillRect(0, 0, lw, lh);
+    return S.lado = { corpo, perto, longe, x0, yc, lw, lh };
+  }
+  const tem = k => k.boneco && folhas[k.boneco]?.ok;
+  const mistura = (a, b, p) => a + (b - a) * p, suave = p => p * p * (3 - 2 * p);
+  /* chamada com a origem nos pés, já virada e na escala do personagem; arma e escudo vêm de quem chama */
+  function desenha(c, o, k, arma, escudo) {
+    const S = folhas[k.boneco], m = M[k.boneco], lado = o.d === 'l' || o.d === 'r', q = o.anda ? Math.sin(o.t * 11) : 0, u = ALT / 300, i = S.i;
+    c.save(); c.imageSmoothingQuality = 'high'; if (o.dor) c.rotate(-.16 * o.dor);
+    const quadro = (n, sx = 1, sy = 1) => { const a = m[n], [x, y, w, h] = a.r; c.save(); c.scale(u * sx, u * sy); c.drawImage(i, x, y, w, h, -a.x, -h, w, h); c.restore(); };
+    const naMao = (px, py, f) => { c.save(); c.translate(px, py); f(); c.restore(); };
+    if (o.joelho) {
+      const n = lado ? 'kl' : 'kf'; if (m[n]) quadro(n, 1, 1 + Math.sin(o.t * 1.8) * .008);
+      else { const a = m[lado ? 'l' : 'f'], [x, y, w, h] = a.r, y1 = Math.round(h * .7), b = h - y1, z = .42; c.scale(u, u); c.drawImage(i, x, y + y1, w, b, -a.x - w * .04, -b * z, w * 1.08, b * z); c.drawImage(i, x, y, w, y1 + 3, -a.x, -b * z - y1, w, y1 + 3); }
+      c.restore(); return;
+    }
+    if (o.luta && m.p) {
+      const g = Math.min(1, o.golpe || 0), bate = g > .32 && m.g, a = bate ? m.g : m.p, [, , , h] = a.r, resp = Math.sin(o.t * 2.4), p = suave(g), mao = a.maos || [a.r[2] * (bate ? .94 : .66), h * (bate ? .32 : .5)];
+      const t = k.arma, longa = t === 'lanca' || t === 'forcado' || t === 'pa';
+      let ang = longa ? (g ? mistura(1.15, 1.62, p) : o.guarda ? .5 : 1.15 + resp * .02) : g ? mistura(-1.15, 1.95, p) : o.guarda ? -.12 : .62 + resp * .03; if (t === 'arco') ang = 0;
+      if (o.anda) c.rotate(.1); else if (o.guarda) c.rotate(-.05); if (g && !bate) c.rotate(-.08 * p);
+      const mx = (mao[0] - a.x) * u, my = (mao[1] - h) * u + (bate ? 0 : resp * .5);
+      if (t && !(t === 'arco')) naMao(mx, my, () => arma(c, t, 0, 0, ang)); quadro(bate ? 'g' : 'p', 1, bate ? 1 : 1 + resp * .008); if (t === 'arco') naMao(mx, my, () => arma(c, t, 0, 0, 0));
+      if (k.escudo) escudo(c, mx + (o.guarda ? 5 : bate ? -20 : -3), my - (o.guarda ? 6 : 1), k.escudo); c.restore(); return;
+    }
+    const n = lado || o.luta ? 'l' : o.d === 'c' ? 'c' : 'f', a = m[n], [x, y, w, h] = a.r, bob = o.anda ? Math.abs(Math.cos(o.t * 11)) * h * .02 : 0;
+    /* arma na mão, atrás do corpo */
+    if (k.arma && !k.costas && a.mao) { const comp = k.arma === 'lanca' || k.arma === 'forcado' || k.arma === 'pa', mx = (lado ? (a.mao[0] + a.mao[1]) / 2 : n === 'c' ? a.mao[0] + 9 : a.mao[1] - 9) - a.x; naMao(mx * u, (-h * .47 - bob) * u, () => arma(c, k.arma, 0, 0, comp ? .05 : Math.PI * (lado ? 1.12 : .94))); }
+    if (!o.anda) { quadro(n, 1, 1 + Math.sin(o.t * 2.1) * .007); c.restore(); return; }
+    c.scale(u, u);
+    if (n === 'l' && a.perna && !k.saia) {
+      const L = partes(S, a), hx = L.x0 + L.lw / 2 - a.x, hy = -h * .36, passo = (img, f) => { const s = Math.sin(o.t * 11 + f), v = Math.cos(o.t * 11 + f); c.save(); c.translate(hx, hy - bob - Math.max(0, v) * h * .03); c.rotate(-s * .4); c.drawImage(img, -L.lw / 2, L.yc - h - hy); c.restore(); };
+      passo(L.longe, Math.PI); passo(L.perto, 0); c.save(); c.translate(0, -bob); c.rotate(.035); c.drawImage(L.corpo, -a.x, -h); c.restore();
+    } else {
+      const y1 = Math.round(h * (k.saia ? .9 : .74)), meio = Math.round(a.perna ? (a.perna[0] + a.perna[1]) / 2 : a.x), sobe = h * .045;
+      if (n === 'l') c.rotate(q * .025); c.drawImage(i, x, y + y1 - 2, meio, h - y1 + 2, -a.x, y1 - 2 - h - Math.max(0, q) * sobe, meio, h - y1 + 2); c.drawImage(i, x + meio, y + y1 - 2, w - meio, h - y1 + 2, meio - a.x, y1 - 2 - h - Math.max(0, -q) * sobe, w - meio, h - y1 + 2);
+      c.save(); c.translate(0, -bob); c.rotate(q * .012); c.drawImage(i, x, y, w, y1 + 2, -a.x, -h, w, y1 + 2); c.restore();
+    }
+    c.restore();
+  }
+  return { carrega, tem, desenha, folhas };
+})();
