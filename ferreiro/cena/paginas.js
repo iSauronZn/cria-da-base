@@ -36,7 +36,7 @@ const PAGINAS = (() => {
       { id: 'silencio', h: 330, vao: 260, inc: [-35, 35], vem: 'esq', foco: [-160, 1.04], dura: 2.8, som: [[.9, 'S', 'golpe']], treme: [[.9, 8]], sfx: [[.9, 'TUM', 820, 40, 150, 8, VERMELHO]], cam: s => edr(s, { ...gelado, x: .515, y: .309, z: mis(1.75, 2, fx(s, 0, 3)), cara: rosto(s, [[0, 'serio'], [1.6, 'frio', .12]], { longa: [1.1, 1.8] }) }) },
 
       /* ---- o negócio ---- */
-      { id: 'estatua', h: 980, vao: 90, inc: [30, -30], vem: 'cima', papel: '#2a1210', falas: [['fala', 250, 110, 'Olha para trás. A estátua. A forja. O túmulo.'], ['fala', 255, 885, 'Vem gente do reino inteiro pagar para chorar por você.', null, .3]], cam: s => [{ img: 'estatua', x: .40, y: mis(.35, .62, fx(s, .5, 7)), z: mis(1.25, 1.04, fx(s, 0, 7)) }] },
+      { id: 'estatua', h: 980, vao: 90, inc: [30, -30], vem: 'cima', papel: '#2a1210', falas: [['fala', 250, 110, 'Olha para trás. A estátua. A forja. O túmulo.'], ['fala', 255, 885, 'Vem gente do reino inteiro pagar para chorar por você.', null, .3]], cam: s => [{ img: 'estatua', x: .51, y: mis(.35, .6, fx(s, .5, 7)), z: mis(1.25, 1.04, fx(s, 0, 7)) }] },
       { id: 'moedas', h: 900, inc: [-30, 30], vem: 'dir', som: [[.5, 'S', 'risco']], sfx: [[.5, 'CLINC', 780, 90, 150, 8, '#ffd76a'], [.95, 'CLINC', 200, 330, 110, -10, '#ffd76a']], primeira: 1.3, falas: [['fala', 270, 660, 'Vivo, você é só mais um soldado cansado.'], ['fala', 690, 850, 'Morto, você sustenta esta cidade inteira.', null, .4]], cauda: 1.2, cam: s => [{ img: 'moedas', x: .5, y: mis(.4, .55, fx(s, 0, 6)), z: mis(1.02, 1.16, fx(s, 0, 7)) }] },
 
       /* ---- ele só quer entrar ---- */
@@ -99,7 +99,7 @@ const PAGINAS = (() => {
   /* o juramento. antes da escolha: a pergunta do enviado */
   const enviado = (x, y, z, d) => ilu('enviado', [x, y, z], [x, y - .01, z * 1.1], d || 6, { cinza: .15 });
   const c1heranca = { quadros: () => [
-    { id: 'praca', h: 1250, vao: 0, inc: [0, -40], vem: 'sonho', papel: '#12151d', foco: [60, 1], som: [[0, 'C', 1], [.2, 'M', 'vazio'], [.4, 'S', 'vento']], primeira: 1.2, falas: [['caixa', 400, 1130, 'A terra tem um dono só. É a lei do reino.']], cam: ilu('heranca', [.5, .3, 1.3], [.5, .46, 1.02], 5) },
+    { id: 'praca', h: 1250, vao: 0, inc: [0, -40], vem: 'sonho', papel: '#12151d', foco: [60, 1], som: [[0, 'C', 1], [.2, 'M', 'vazio'], [.4, 'S', 'vento']], primeira: 1.2, falas: [['caixa', 400, 1130, 'A terra tem um dono só. É a lei do reino.']], cam: ilu('heranca', [.6, .36, 1.35], [.5, .45, 1.02], 5) },
     { id: 'lei', h: 880, inc: [-30, 25], vem: 'dir', falas: [['fala', 270, 110, 'Um filho fica.', [430, 330]], ['fala', 690, 770, 'Os outros saem até o amanhecer. E não voltam.', [560, 560], .2]], cam: enviado(.5, .36, 1.15) },
     { id: 'pergunta', h: 420, inc: [30, -30], vem: 'esq', foco: [120, 1], falas: [['fala', 500, 480, 'Barão. Qual é o seu primeiro filho?', [500, 340]]], cauda: 1, cam: enviado(.5, .22, 2.1) },
     { id: 'cala', h: 760, vao: 260, inc: [-30, 30], vem: 'dir', ...pancada(.8), sfx: [[.8, 'TUM', 820, 80, 160, 8, VERMELHO]], primeira: 1.3, falas: [['caixa', 420, 670, 'O barão abre a boca. Não sai nada.']], cam: s => gente('joaquim', 'chuva', s) },
@@ -160,8 +160,8 @@ const PAGINAS = (() => {
     { id: 'carta', h: 860, vao: 0, inc: [0, -35], vem: 'esq', papel: '#0f1626', foco: [110, 1], som: [[0, 'M', 'infancia2']], falas: [['fala', 290, 100, 'Quando a coroa chamar o seu nome, me escreve.', [440, 330]], ['fala', 700, 770, 'Para qualquer lugar. Eu acho a carta.', [560, 560], .2]], cam: s => gente('teo', 'cedo', s) },
     { id: 'perder', h: 680, inc: [-25, 25], vem: 'dir', falas: [['fala', 720, 590, 'E se ela se perder?', [560, 440]]], cam: s => gente('nino-triste', 'cedo', s) },
     { id: 'outra', h: 680, inc: [25, -25], vem: 'esq', primeira: 1, falas: [['fala', 270, 590, 'Escreve outra.', [430, 420]]], cauda: 1, cam: s => gente('teo-leve', 'cedo', s) },
-    { id: 'vai', h: 1500, vao: 160, inc: [-20, -20], vem: 'sonho', foco: [0, 1], som: [[.4, 'S', 'passos'], [3.2, 'S', 'passos']], primeira: 1.4, falas: [['caixa', 380, 120, 'Um martelo, uma ferradura torta e quarenta moedas.'], ['caixa', 600, 1400, 'Atrás dele, um menino contou os passos até não ver mais nada.', null, .6]], cauda: 1, cam: ilu('portao', [.5, .56, 1.3], [.5, .45, 1.02], 7) },
-    { id: 'conta', h: 460, vao: 130, sem: 1, vem: 'sonho', papel: '#060a14', foco: [150, 1], falas: [['baixo', 500, 580, 'Um… dois… três… cinco…']], cauda: 1.8, cam: ilu('portao', [.74, .56, 3], [.74, .55, 3.6], 6) },
+    { id: 'vai', h: 1500, vao: 160, inc: [-20, -20], vem: 'sonho', foco: [0, 1], som: [[.4, 'S', 'passos'], [3.2, 'S', 'passos']], primeira: 1.4, falas: [['caixa', 380, 120, 'Um martelo, uma ferradura torta e quarenta moedas.'], ['caixa', 600, 1400, 'Atrás dele, um menino contou os passos até não ver mais nada.', null, .6]], cauda: 1, cam: ilu('portao', [.5, .42, 1.35], [.5, .48, 1.02], 7) },
+    { id: 'conta', h: 460, vao: 130, sem: 1, vem: 'sonho', papel: '#060a14', foco: [150, 1], falas: [['baixo', 500, 580, 'Um… dois… três… cinco…']], cauda: 1.8, cam: s => gente('nino-triste', 'cedo', s, { z: 1.7 }) },
   ] };
 
   /* a mão que não é a dele */
@@ -191,7 +191,7 @@ const PAGINAS = (() => {
 
   /* o preço: agora quem assusta é ele */
   const c1medo = { quadros: () => [
-    { id: 'mao', h: 1350, vao: 0, inc: [0, -40], vem: 'sonho', papel: '#0b0609', foco: [40, 1], brasas: () => 14, dura: 3.2, som: [[0, 'C', 1], [.3, 'M', 'vazio']], cam: ilu('medo', [.62, .5, 1.25], [.5, .46, 1.02], 4) },
+    { id: 'mao', h: 1350, vao: 0, inc: [0, -40], vem: 'sonho', papel: '#0b0609', foco: [40, 1], brasas: () => 14, dura: 3.2, som: [[0, 'C', 1], [.3, 'M', 'vazio']], cam: ilu('medo', [.66, .66, 1.5], [.5, .48, 1.02], 4) },
     { id: 'olho', h: 640, inc: [-30, 30], vem: 'dir', dura: 2.2, ...pancada(.3), sfx: [[.3, 'TUM', 180, 70, 160, -8, VERMELHO]], cam: s => gente('nino-choque', 'noite', s, { z: 1.15 }) },
     { id: 'passo', h: 860, inc: [30, -30], vem: 'esq', som: [[.4, 'S', 'passos']], primeira: .9, falas: [['caixa', 320, 780, 'O Nino deu um passo para trás.']], cauda: 1, cam: ilu('recua', [.5, .4, 1.25], [.5, .46, 1.04], 5) },
     { id: 'voce', h: 760, vao: 200, inc: [-30, 30], vem: 'sonho', papel: '#141a26', primeira: 1.6, falas: [['caixa', 300, 670, 'De você.']], cauda: 1.8, cam: s => gente(s < 1.4 ? 'teo' : 'teo-triste', 'noite', s, { z: 1.05 }) },
