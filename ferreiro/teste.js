@@ -2,7 +2,7 @@
 const { chromium } = require('playwright'), [, , url, pasta, w = 390, h = 844, esc = 0, vel = 6, de = '', ate = ''] = process.argv;
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: +w, height: +h }, hasTouch: true }), erros = []; p.on('pageerror', e => erros.push(e.stack.slice(0, 400))); p.on('console', m => m.type() === 'error' && !/ERR_|Failed to load/.test(m.text()) && erros.push(m.text()));
-  if (de) await p.addInitScript(d => localStorage.getItem('ferreiro-prologo-1') || localStorage.setItem('ferreiro-prologo-1', JSON.stringify({ cena: d, F: {} })), de); await p.goto(url); await p.waitForTimeout(900); const foto = async n => p.screenshot({ path: `${pasta}/${n}.png` }); await foto('00-titulo'); await p.click(de ? '#cont' : '#novo'); await p.evaluate(v => JOGO.vel = v, +vel);
+  if (de) await p.addInitScript(d => localStorage.getItem('ferreiro-prologo-1') || localStorage.setItem('ferreiro-prologo-1', JSON.stringify({ cena: d.de, F: JSON.parse(d.F) })), { de, F: process.env.F || '{}' }); await p.goto(url); await p.waitForTimeout(900); const foto = async n => p.screenshot({ path: `${pasta}/${n}.png` }); await foto('00-titulo'); await p.click(de ? '#cont' : '#novo'); await p.evaluate(v => JOGO.vel = v, +vel);
   const ini = Date.now(), vistos = {}, log = []; let ult = '', parado = 0, turno = 0, k = 0;
   while (Date.now() - ini < 60000) {
     const s = await p.evaluate(({ esc, turno }) => {
@@ -11,6 +11,7 @@ const { chromium } = require('playwright'), [, , url, pasta, w = 390, h = 844, e
       if ($('acoes').dataset.dilema && v('acoes')) { const B = $('acoes').children; if (B.length > esc % 2) { fez = 'dilema ' + B[esc % 2].textContent; B[esc % 2].click(); } return { ...e, fez }; }
       if (v('carta')) { const B = $('carta').querySelectorAll('.ops button'), q = $('carta').querySelector('.papel'); if (B.length) { const n = B[Math.min(esc, B.length - 1)]; fez = 'carta ' + n.textContent; const r = { ...e, fez }; n.click(); return r; } q.click(); return { ...e, fez: 'escrevendo' }; }
       if (v('fim')) return { ...e, fez: 'FIM' };
+      if (v('lista')) { const B = [...$('lista').querySelectorAll('ul button')].find(b => !b.disabled && b.textContent === 'Aceitar') || $('lista').querySelector('.bt'); fez = 'lista ' + B.textContent; B.click(); return { ...e, fez }; }
       if (v('escolhas')) { const B = [...$('escolhas').children], q = $('texto').textContent; let i = Math.min(esc, B.length - 1); if (/Vamos subir|ensaiou/.test(q)) i = 0; if (/Vi você|prontos/.test(q)) i = 0; fez = 'escolha ' + B[i].textContent; const r = { ...e, fez, larg: document.documentElement.scrollWidth }; setTimeout(() => B[i].click(), 60); return r; }
       if (v('toca')) { $('toca').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, cancelable: true })); return { ...e, fez: 'fala ' + $('texto').textContent.slice(0, 50) }; }
       if ($('alvos').children.length) { $('alvos').children[0].click(); return { ...e, fez: 'alvo' }; }
