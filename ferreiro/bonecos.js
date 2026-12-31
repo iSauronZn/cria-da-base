@@ -1,6 +1,7 @@
 /* BONECOS: corpo inteiro desenhado uma vez por lado, animado por partes. Pernas inteiras giram no quadril, o resto só acompanha.
    Folhas em arte/<nome>.webp, medidas em MEDIDAS (feitas por cena/ferramentas/rostos/bonecos.py). Pés na origem, altura de 70 unidades.
-   Quadros: f frente, l lado (olhando para a direita), c costas, p pronto para a luta, g golpe, kf e kl de joelhos. */
+   Quadros: f frente, l lado (olhando para a direita), c costas, p pronto para a luta, g golpe, kf e kl de joelhos.
+   Folha <nome>-luta: p-<arma> e g-<arma>, com a arma desenhada nas mãos (feita por cena/ferramentas/rostos/armados.py). */
 const BONECOS = (() => {
   const ALT = 70, folhas = {}, tela = (w, h) => { const k = document.createElement('canvas'); k.width = w; k.height = h; return k; };
   let M = {};
@@ -40,7 +41,7 @@ const BONECOS = (() => {
   /* chamada com a origem nos pés, já virada e na escala do personagem; arma e escudo vêm de quem chama */
   /* o corpo; por cima dele, a mesma pose na folha de luz. o.lz: -1 (luz da esquerda) a 1 (da direita) */
   function desenha(c, o, k, arma, escudo) {
-    const S = folhas[nome(k)]; corpo(c, o, k, arma, escudo, S); let z = (o.lz || 0) * (o.d === 'l' ? -1 : 1); if (Math.abs(z) < .08) return; const L = relevo(S); if (!L) return;
+    const S = folhas[nome(k)]; corpo(c, o, k, arma, escudo, S); let z = (o.lz || 0) * (o.d === 'l' ? -1 : 1); if (Math.abs(z) < .08) return; const A = o.luta && !o.joelho && folhas[nome(k) + '-luta'], L = relevo(A?.ok && M[nome(k) + '-luta']['p-' + k.arma] ? A : S); if (!L) return;
     c.save(); c.globalAlpha *= Math.min(1, Math.abs(z)); corpo(c, o, k, () => { }, () => { }, z > 0 ? L.r : L.l, 1); c.restore();
   }
   function corpo(c, o, k, arma, escudo, S, soLuz) {
@@ -56,7 +57,15 @@ const BONECOS = (() => {
       c.restore(); return;
     }
     if (o.luta && m.p) {
-      const g = Math.min(1, o.golpe || 0), bate = g > .32 && m.g, a = bate ? m.g : m.p, [, , , h] = a.r, resp = Math.sin(o.t * 2.4), p = suave(g), mao = a.maos || [a.r[2] * (bate ? .94 : .66), h * (bate ? .32 : .5)];
+      const g = Math.min(1, o.golpe || 0);
+      /* pose com a arma já desenhada nas mãos (folha <nome>-luta): guarda ou golpe, sem colar nada por cima */
+      const A = folhas[nome(k) + '-luta'], ma = A?.ok && M[nome(k) + '-luta'];
+      if (ma && ma['p-' + k.arma]) {
+        const b = g > .32, n = (b ? 'g-' : 'p-') + k.arma, r = Math.sin(o.t * 2.4), F = soLuz ? S : A, a = ma[n], [x, y, w, h] = a.r;
+        if (o.anda) c.rotate(.1); else if (o.guarda) c.rotate(-.05); if (g && !b) c.rotate(-.12 * suave(g)); else if (b) c.rotate(mistura(-.1, k.arma === 'lanca' ? .16 : .02, Math.min(1, (g - .32) / .4)));
+        c.scale(u, u * (b ? 1 : 1 + r * .005)); c.drawImage(F.i, x, y, w, h, -a.x, -a.pe, w, h); c.restore(); return;
+      }
+      const bate = g > .32 && m.g, a = bate ? m.g : m.p, [, , , h] = a.r, resp = Math.sin(o.t * 2.4), p = suave(g), mao = a.maos || [a.r[2] * (bate ? .94 : .66), h * (bate ? .32 : .5)];
       const t = k.arma, longa = t === 'lanca' || t === 'forcado' || t === 'pa';
       let ang = longa ? (g ? mistura(1.15, 1.62, p) : o.guarda ? .5 : 1.15 + resp * .02) : g ? mistura(-1.15, 1.95, p) : o.guarda ? -.12 : .62 + resp * .03; if (t === 'arco') ang = 0;
       if (o.anda) c.rotate(.1); else if (o.guarda) c.rotate(-.05); if (g && !bate) c.rotate(-.08 * p);

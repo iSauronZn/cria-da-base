@@ -27,23 +27,20 @@ Leia isto antes de continuar o jogo em uma conversa nova. Complementa o `README.
 ## Pronto
 Prólogo e capítulo 1 jogáveis até a tela de fim. Bonecos no estilo novo: Téo, Nino, Garra, Dorran, saqueador, Joaquim, Marta, Otto, Tobias, Hilda e doze figurantes. O robô de teste passou sem erro nas últimas trocas.
 
+Arma nas mãos (feito): Téo (espada e curta), Tobias (curta), saqueador (curta e lança), Dorran (lança) e Garra (machado) têm folha própria, `arte/<nome>-luta.webp`, com a arma desenhada junto. `bonecos.js` usa a pose `p-<arma>` ou `g-<arma>`; arma sem pose cai no jeito antigo, com a arma por cima do punho. O saqueador com lança usa a mesma imagem na guarda e no golpe, só muda a inclinação.
+
 ## Falta, nesta ordem
-1. **Espada na mão (erro achado pela pessoa jogando).** As poses de luta de Téo, Tobias, Garra, Dorran e saqueador são de boxe, com a arma colada no punho.
-   - São as poses `p` (guarda) e `g` (golpe) das folhas de cinco. O desenho fica em `bonecos.js`, função `corpo`, trecho `o.luta && m.p`; a arma é desenhada por cima, no ponto `maos` de `arte/medidas.js`.
-   - Teste com FLUX.2 klein 4B no processador: `folhas/teste-teo-guarda-espada.webp` serve se limpar a guarda dobrada da espada; `folhas/teste-teo-golpe-ruim.webp` não serve, porque a mão segura a lâmina.
-   - Se a espada vier desenhada na imagem, não desenhar outra por cima. O saqueador também aparece com machado e o Téo troca de arma.
-   - O caminho mais garantido é pedir à pessoa uma imagem por lutador, com o texto abaixo.
+1. (feito) Arma nas mãos na luta: ver "Pronto".
 2. Três homens com desenho antigo em `cap1b.js`: o morador de Valdaço e os dois mineiros (`PL.h1`, `PL.h2`). O jovem da memória (`PL.jovem`) também é antigo.
 3. A pessoa jogar no celular, com som: desempenho, música e dificuldade ainda não foram avaliados por gente.
 4. Depois, só quando ela pedir: capítulo 2; outras cenas do prólogo em manhwa (sugestão: a morte de Bran); vídeo de anime no fim de cada capítulo.
 
 A preparação da placa de vídeo do PC (ComfyUI) segue em outra conversa. Na conversa do jogo, não pedir ligação com o PC: a chamada de voz parou logo depois dessa permissão (causa provável, não confirmada).
 
-### Texto para pedir as poses com espada (anexar a folha do personagem)
-> Mesmo personagem da imagem anexada, com o mesmo rosto, a mesma roupa e o mesmo estilo de manhwa sombrio e adulto, traço fino, cores fechadas. Duas poses de corpo inteiro, lado a lado, do mesmo tamanho e bem separadas, virado para a direita: 1) guarda de espadachim, as duas mãos juntas no cabo de uma espada medieval, na altura da barriga, lâmina apontando para cima e para a direita; 2) fim de um golpe de espada, as duas mãos no cabo, braços esticados para a direita, lâmina estendida para a frente. Nenhuma mão toca a lâmina. Só uma espada em cada pose. Espada e pés aparecendo inteiros. Fundo verde vivo e liso, sem sombra no chão. Imagem horizontal. Sem texto, sem botões e sem cruzes.
-
 ## Ferramentas
 - `cena/ferramentas/folhas/`: imagens originais dos bonecos (sem perda) e as de anexar no ChatGPT.
 - `cena/ferramentas/rostos/novos.py`: recorta as folhas e grava `arte/*.webp` e `arte/medidas.js`. Lê `teo.png`, `nino.png` etc. da pasta em que é rodado, então converter as folhas para PNG antes. Precisa de Python com OpenCV e NumPy. Figuras que se encostam: separar com uma linha verde na imagem.
+- `cena/ferramentas/rostos/armados.py`: monta as folhas de luta a partir de `folhas/armados/` (imagens feitas com FLUX.2 klein 4B no processador, pelo `gera.py`, cerca de 2 minutos cada; o modelo baixa do Hugging Face, 16 GB). Dá certo pedir "Change only the arms" com a pose antiga em 640 x 640 de referência, ou passar duas referências: o personagem e a pose de outro.
+- `cena/ferramentas/fotos/lutadores.js`: foto de qualquer lutador com qualquer arma, dentro da luta.
 - `teste.js`: robô que joga; a variável de ambiente `F` começa de um estado dado.
 - `cena/ferramentas/fotos/`: scripts de foto de mapas e lutas, com caminhos da máquina antiga; servem de exemplo.
