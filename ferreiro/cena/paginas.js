@@ -65,7 +65,7 @@ const PAGINAS = (() => {
   /* retratos recortados sobre um fundo. cada um recebe a luz da cena: brasa, chuva ou madrugada */
   const LUZ = { brasa: { claro: 1.15, luz: ['#ff7a2a', -1, .3] }, chuva: { cinza: .1, tom: '#e4e6ee', claro: 1.15 }, cedo: { cinza: .1, tom: '#c4d0ec', claro: 1.2 }, noite: { tom: '#e8dcea', claro: 1.15, luz: ['#ff6a24', 1, .3] }, sangue: { tom: '#ff7a68', claro: 1.15 } };
   const FUNDO = { brasa: { img: 'fundo-forja', y: .5, z: 1.6, claro: .75 }, chuva: { img: 'fundo-aldeia', y: .42, z: 1.5, cinza: .85, tom: '#8a90a4', claro: .8 }, cedo: { img: 'fundo-aldeia', y: .42, z: 1.5, cinza: .7, tom: '#6a86c0', claro: .75 }, noite: { img: 'fundo-aldeia', y: .42, z: 1.5, claro: .7 }, sangue: { img: 'fundo-aldeia', y: .42, z: 1.5, tom: '#c01010', claro: .6 } };
-  const ROSTOS = { teo: [.52, .43, 1.55], nino: [.52, .44, 1.55], joaquim: [.52, .41, 1.55], marta: [.51, .4, 1.55], garra: [.5, .3, 1.6] };
+  const ROSTOS = { teo: [.52, .43, 1.55], nino: [.52, .44, 1.55], joaquim: [.52, .41, 1.55], marta: [.51, .4, 1.55], garra: [.5, .43, 1.5] };
   /* gente('teo-triste', 'chuva', s, { z: 1.2 aproxima, dx e dy deslocam }) */
   const gente = (n, l, s, o = {}) => { const [x, y, z] = ROSTOS[n.split('-')[0]], k = (o.z || 1) * mis(1, 1.07, fx(s, 0, 5)); return [{ ...FUNDO[l], x: .5 + (o.fx || 0) }, { fig: 't-' + n, x: x + (o.dx || 0), y: y + (o.dy || 0), z: z * k, ...LUZ[l], ...o.luz }]; };
   const ilu = (img, a, b, d = 6, o = {}) => s => [{ img, x: mis(a[0], b[0], fx(s, 0, d)), y: mis(a[1], b[1], fx(s, 0, d)), z: mis(a[2], b[2], fx(s, 0, d)), ...o }];
@@ -146,7 +146,7 @@ const PAGINAS = (() => {
 
   /* a ferradura. o quadro do soldadinho é a mesma frase, dita pelo outro irmão */
   const c1ferradura = { quadros: () => [
-    { id: 'grito', h: 900, vao: 0, inc: [0, -40], vem: 'soco', papel: '#0f1626', foco: [130, 1], linhas: [.4, .5, '#060a14'], som: [[0, 'S', 'passos'], [.3, 'M', 'infancia2']], primeira: .4, falas: [['grito', 540, 100, 'TÉO!'], ['caixa', 420, 800, 'Ele correu descalço. Na mão, uma ferradura.', null, .3]], cam: ilu('correndo', [.5, .5, 1.02], [.5, .45, 1.25], 5) },
+    { id: 'grito', h: 1240, vao: 0, inc: [0, -40], vem: 'soco', papel: '#0f1626', foco: [130, 1], linhas: [.4, .5, '#060a14'], som: [[0, 'S', 'passos'], [.3, 'M', 'infancia2']], primeira: .4, falas: [['grito', 200, 190, 'TÉO!'], ['caixa', 620, 1140, 'Ele correu descalço. Na mão, uma ferradura.', null, .3]], cam: ilu('correndo', [.5, .5, 1.02], [.5, .28, 1.22], 5) },
     { id: 'ferradura', h: 860, inc: [-30, 30], vem: 'dir', som: [[.3, 'S', 'ferro']], falas: [['fala', 290, 100, 'Fiz para você.'], ['fala', 710, 780, 'Ficou meio torto.', null, .3]], cauda: 1, cam: ilu('ferradura', [.5, .5, 1.05], [.5, .5, 1.2], 6) },
     { id: 'para', h: 380, inc: [30, -30], vem: 'esq', dura: 1.8, ...pancada(.3), sfx: [[.3, 'TUM', 830, 40, 150, 8, VERMELHO]], cam: s => gente('teo-choque', 'cedo', s, { z: 2 }) },
     { id: 'eco', h: 820, vao: 130, m: 70, inc: [-15, -15], vem: 'sonho', claro: 1, papel: '#e9dcc3', som: [[0, 'S', 'vento']], primeira: 1, falas: [['sonho', 500, 760, 'Alguém já disse isso. Nesta terra. Com essas palavras.']], cauda: 1.2, cam: ilu('mao', [.5, .5, 1.5], [.5, .47, 1.25], 6, { cinza: .35, tom: '#ffeccc' }) },
