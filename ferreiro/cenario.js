@@ -11,7 +11,7 @@ const CENARIO = (() => {
     switch (o.t) {
       case 'casa': { const n = o.q ? 'casaq' : o.forja ? 'forja' : (o.teto ? parseInt(o.teto.slice(1), 16) >> 16 < 106 : o.x % 2) ? 'casa2' : 'casa1'; return [n, 0, (o.w || 150) * 1.32]; }
       case 'arvore': return [quente(o.cor) ? 'outono' : 'carvalho', 136]; case 'pinho': return ['pinho', 146];
-      case 'pedra': return ['pedra', 36]; case 'poco': return ['poco', 88]; case 'barril': return ['barril', 42]; case 'caixa': return ['caixa', 38]; case 'carroca': return ['carroca', 88]; case 'banca': return ['banca', 88]; case 'minerio': return ['minerio', 38]; case 'bigorna': return ['bigorna', 38]; case 'mural': return ['mural', 90]; case 'barraca': return ['barraca', 86];
+      case 'pedra': return ['pedra', 36]; case 'poco': return ['poco', 88]; case 'barril': return ['barril', 42]; case 'caixa': return ['caixa', 38]; case 'carroca': return ['carroca', 88]; case 'banca': return ['banca', 88]; case 'minerio': return ['minerio', 38]; case 'bigorna': return ['bigorna', 38]; case 'mural': return ['mural', 90]; case 'barraca': return ['barraca', 86]; case 'estatua': return o.q ? null : ['estatua', 158];
     }
     return null;
   }
