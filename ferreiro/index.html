@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Ferreiro das Cinzas: prólogo</title>
-<meta name="claude:search" content="Jogo de RPG medieval sombrio em português, com história, visto de cima. A pessoa joga o prólogo: anda por acampamento, estrada e aldeia tocando na tela, conversa, faz escolhas, martela uma espada no ritmo e luta por turnos. Desenho em vetor, tons escuros e brasas.">
+<title>Ferreiro das Cinzas</title>
+<meta name="claude:search" content="Jogo de RPG medieval sombrio em português, com história, visto de cima. A pessoa joga o prólogo e o capítulo 1: anda por aldeia, estrada, bosque, mina e cidade tocando na tela, conversa, faz escolhas, junta material, fabrica armas no ritmo do martelo e luta por turnos. Desenho em vetor, tons escuros e brasas.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800;900&family=Grenze+Gotisch:wght@500;700;800;900&display=swap">
 <link rel="stylesheet" href="cena/cenas.css">
 <style>
@@ -48,6 +48,9 @@ body:not([data-modo=mapa]) #pausa{top:12px}@media(max-height:480px){#busto{heigh
 #carta .ops{width:min(100%,460px);min-height:176px;display:grid;gap:8px;align-content:start}#carta .ops button{min-height:52px;padding:9px 18px;background:#4a2228;border:2px solid #b0603f;border-radius:10px;font-weight:700;font-size:18px;line-height:1.2;text-align:left}#carta .ops button:only-child{text-align:center}#carta .ops button:hover{background:#63292c}
 @media(max-width:300px){#carta .papel{padding:18px 18px 20px;min-height:0}#carta .tx p{font-size:18px}#carta .ops button{font-size:16px}}
 @media(max-height:480px) and (min-width:500px){#carta{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:14px 74px 14px 14px}#carta .papel{padding:16px 22px;min-height:0}#carta .tx p{font-size:18px;margin-bottom:5px}#carta .ops{min-height:0;align-content:center}}
+#ficha{position:absolute;right:12px;top:72px;min-height:44px;padding:0 14px;background:#1d141ce0;border:2px solid var(--linha);border-radius:10px;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}#ficha b{color:var(--brasa)}body:not([data-modo=mapa]) #ficha{display:none}#ficha:not([hidden])~#dica{top:124px}
+#lista{position:absolute;inset:0;z-index:7;background:#0b070bd9;display:flex;align-items:center;justify-content:center;padding:14px}#lista>div{width:min(100%,460px);max-height:100%;display:flex;flex-direction:column;gap:10px;background:var(--ferro);border:2px solid var(--linha);border-radius:12px;padding:18px 16px}#lista h2{font-size:32px}#lista .sub{color:var(--sub);font-weight:700}#lista ul{flex:0 1 auto;min-height:0;list-style:none;margin:0;padding:0;overflow-y:auto;display:grid;gap:8px;align-content:start}#lista li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #4a3640}#lista li b{font-weight:800;font-size:18px}#lista li p{font-size:16px;color:var(--sub);line-height:1.25}#lista li button{min-height:46px;min-width:92px;padding:4px 12px;border-radius:10px;background:#8f3524;border:2px solid #e08a56;font-weight:800}#lista li button:disabled{background:#241a22;border-color:#43323a;color:#8d7b78}
+#acoes .aura{background:#a8441c;border-color:#ffd58a;color:#fff3da;box-shadow:0 0 18px #ff8a3a90}#acoes .tem:disabled{background:#4a2228;border-color:#b0603f;color:var(--osso)}#acoes .volta:disabled{color:#fff3da;background:#7a3020;border-color:#ffd58a;animation:nasce .7s both}@keyframes nasce{from{opacity:0;transform:scale(.86);box-shadow:0 0 40px #ffb454}}
 </style>
 </head>
 <body>
@@ -55,6 +58,7 @@ body:not([data-modo=mapa]) #pausa{top:12px}@media(max-height:480px){#busto{heigh
   <canvas id="tela" aria-label="Cena do jogo"></canvas>
   <div id="obj" role="status" hidden></div>
   <button id="agir" hidden></button>
+  <button id="ficha" aria-label="Abrir a mochila" hidden></button>
   <div id="alvos"></div>
   <div id="dica" role="status" hidden></div>
   <div id="luta">
@@ -69,13 +73,14 @@ body:not([data-modo=mapa]) #pausa{top:12px}@media(max-height:480px){#busto{heigh
   </div>
   <div id="carta" hidden><div class="papel"><div class="quando"></div><div class="tx"></div></div><div class="ops"></div></div>
   <div id="cartao" hidden><h2></h2><p></p></div>
+  <div id="lista" role="dialog" hidden><div><h2></h2><p class="sub"></p><ul></ul><button class="bt s"></button></div></div>
   <button id="pausa" aria-label="Pausar e ver opções" hidden></button>
-  <section id="titulo"><div><h1>Ferreiro<br>das Cinzas</h1><p>Prólogo: a volta para casa</p></div><div class="bts"><button id="cont" class="bt" hidden>Continuar</button><button id="novo" class="bt s">Começar</button></div></section>
-  <section id="fim" hidden><h2>Fim do prólogo</h2><p>Cem anos depois, em Olmeda, nasce o filho de um ferreiro. A história de Téo começa no capítulo 1.</p><div class="bts"><button id="seguir" class="bt" hidden>Começar o capítulo 1</button><button id="denovo" class="bt s">Jogar de novo</button><button id="aotitulo" class="bt s">Voltar ao início</button></div></section>
+  <section id="titulo"><div><h1>Ferreiro<br>das Cinzas</h1><p>Prólogo e capítulo 1</p></div><div class="bts"><button id="cont" class="bt" hidden>Continuar</button><button id="novo" class="bt s">Começar</button></div></section>
+  <section id="fim" hidden><h2>Fim do prólogo</h2><p></p><div class="bts"><button id="seguir" class="bt" hidden>Começar o capítulo 1</button><button id="denovo" class="bt s">Jogar de novo</button><button id="aotitulo" class="bt s">Voltar ao início</button></div></section>
   <section id="menu" role="dialog" aria-label="Pausa" hidden><div><h2>Pausa</h2>
     <div class="op"><span>Som</span><button id="osom"></button></div><div class="op"><span>Andar</span><button id="oanda"></button></div><div class="op"><span>Aparar golpes</span><button id="oapara"></button></div><div class="op"><span>Texto</span><button id="otexto"></button></div>
     <button id="volta" class="bt">Voltar ao jogo</button><button id="sair" class="bt s">Sair para o início</button></div></section>
 </main>
-<script src="cena/trilha.js"></script><script src="cena/rosto.js"></script><script src="cena/palco.js"></script><script src="cena/cenas.js"></script><script src="bonecos.js"></script><script src="arte/medidas.js"></script><script src="arte.js"></script><script src="som.js"></script><script src="jogo.js"></script><script src="cap1.js"></script><script src="prologo.js"></script>
+<script src="cena/trilha.js"></script><script src="cena/rosto.js"></script><script src="cena/palco.js"></script><script src="cena/cenas.js"></script><script src="bonecos.js"></script><script src="arte/medidas.js"></script><script src="cenario.js"></script><script src="arte/cenario.js"></script><script src="arte.js"></script><script src="som.js"></script><script src="jogo.js"></script><script src="cap1b.js"></script><script src="cap1.js"></script><script src="prologo.js"></script>
 </body>
 </html>

@@ -15,6 +15,12 @@ const BONECOS = (() => {
   }
   /* Bran sem a máscara tem a própria folha */
   const nome = k => k.boneco === 'bran' && k.mascara === 0 ? 'nu' : k.boneco, tem = k => k.boneco && folhas[nome(k)]?.ok;
+  /* bichos: folha com duas poses de lado (em pé e no bote), viradas para a direita */
+  function bicho(c, o, k) {
+    const F = bichos[k.bicho] ||= (() => { const i = new Image(), f = { i }; i.onload = () => f.ok = 1; i.src = 'arte/' + k.bicho + '.webp'; return f; })(), m = MB[k.bicho] || { p: [0, 0, 260, 180], g: [264, 0, 300, 180] }, g = o.golpe || 0, a = g > .25 ? m.g : m.p, [x, y, w, h] = a, u = (k.alt || 46) / m.p[3], q = o.anda ? Math.abs(Math.sin(o.t * 9)) : 0;
+    if (o.dor) c.rotate(-.16 * o.dor); if (o.anda) { c.translate(0, -q * 3); c.rotate((q - .5) * .06); } const r = 1 + Math.sin(o.t * 2.6) * .012; if (F.ok) { c.imageSmoothingQuality = 'high'; c.scale(u, u * r); c.drawImage(F.i, x, y, w, h, -w / 2, -h, w, h); } else { c.fillStyle = '#2a2328'; c.beginPath(); c.ellipse(0, -16, 24, 13, 0, 0, 7); c.ellipse(20, -26, 10, 8, 0, 0, 7); c.fill(); }
+  }
+  const bichos = {}; let MB = {};
   const mistura = (a, b, p) => a + (b - a) * p, suave = p => p * p * (3 - 2 * p);
   /* chamada com a origem nos pés, já virada e na escala do personagem; arma e escudo vêm de quem chama */
   function desenha(c, o, k, arma, escudo) {
@@ -55,5 +61,5 @@ const BONECOS = (() => {
   }
   /* arma ou escudo desenhado: o punho fica na origem, a lâmina para cima */
   function peca(c, n) { const S = folhas.armas, a = S?.ok && M.armas.armas[n]; if (!a) return false; const [x, y, w, h] = a.r, u = a.alt / h; c.scale(u, u); c.imageSmoothingQuality = 'high'; c.drawImage(S.i, x, y, w, h, -w / 2, -h * (1 - a.punho), w, h); return true; }
-  return { carrega, tem, desenha, peca, folhas };
+  return { carrega, tem, desenha, bicho, mede: m => { MB = m; }, peca, folhas };
 })();
