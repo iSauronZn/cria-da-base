@@ -42,6 +42,8 @@ luta5('saqueador',.60,(980,306),(1465,297),13)
 def anda3(k,t,q=1):   # folha de três poses
     R=cor(recorta(cv2.imread(k+'.png')),t); R=fecha(R,q) if q<1 else R; Q=partes(R,3); s=ALT/Q[0].shape[0]; J[k],F=grava(k,[(n,reduz(p,s)) for n,p in zip('flc',Q)]); cv2.imwrite(f'v-{k}.png',F); print(k,J[k])
 anda3('joaquim',.58,.75)
+anda3('marta',.78,.58)
+anda3('otto',.82,.62)
 I=cv2.imread('fig1.png'); R=cor(recorta(I)); V=[]
 N=[['lavrador','idosa','moca'],['lenhador','menina','velhinho']]
 for i,(a,b) in enumerate([(0,765),(765,1536)]):
