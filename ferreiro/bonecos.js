@@ -13,6 +13,21 @@ const BONECOS = (() => {
     const longe = tela(lw, lh), g = longe.getContext('2d'); g.drawImage(perto, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(12,6,20,.5)'; g.fillRect(0, 0, lw, lh);
     return S.lado = { corpo, perto, longe, x0, yc, lw, lh };
   }
+  /* Luz no corpo. A ideia (dar volume a um desenho chapado pela distância até a borda, mais o relevo do próprio traço) vem do sprite-gen,
+     de Alex Kim (Apache 2.0); a conta aqui é nossa: em vez de mapa de normais e shader, duas folhas prontas, acesa pela direita e pela esquerda. */
+  function relevo(S) {
+    if (S.luz !== undefined) return S.luz; S.luz = null;
+    try {
+      const W = S.i.naturalWidth, H = S.i.naturalHeight, w = W >> 1, h = H >> 1, n = w * h, t = tela(w, h), x = t.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(S.i, 0, 0, w, h); const P = x.getImageData(0, 0, w, h).data, R = 13, d = new Float32Array(n), v = new Float32Array(n);
+      for (let i = 0; i < n; i++) { d[i] = P[i * 4 + 3] > 128 ? 99 : 0; v[i] = (P[i * 4] * .3 + P[i * 4 + 1] * .59 + P[i * 4 + 2] * .11) / 255 * P[i * 4 + 3] / 255; }
+      for (let y = 1; y < h; y++) for (let X = 1; X < w - 1; X++) { const i = y * w + X; d[i] = Math.min(d[i], d[i - 1] + 1, d[i - w] + 1, d[i - w - 1] + 1.41, d[i - w + 1] + 1.41); } for (let y = h - 2; y >= 0; y--) for (let X = w - 2; X > 0; X--) { const i = y * w + X; d[i] = Math.min(d[i], d[i + 1] + 1, d[i + w] + 1, d[i + w + 1] + 1.41, d[i + w - 1] + 1.41); }
+      const borra = (a, q) => { const b = new Float32Array(n), o = new Float32Array(n), m = 2 * q + 1; for (let y = 0; y < h; y++) { let z = 0; for (let X = -q; X < w; X++) { if (X + q < w) z += a[y * w + X + q]; if (X - q - 1 >= 0) z -= a[y * w + X - q - 1]; if (X >= 0) b[y * w + X] = z / m; } } for (let X = 0; X < w; X++) { let z = 0; for (let y = -q; y < h; y++) { if (y + q < h) z += b[(y + q) * w + X]; if (y - q - 1 >= 0) z -= b[(y - q - 1) * w + X]; if (y >= 0) o[y * w + X] = z / m; } } return o; };
+      let A = new Float32Array(n); for (let i = 0; i < n; i++) { const k = Math.min(1, d[i] / R); A[i] = R * .8 * Math.sqrt(1 - (1 - k) * (1 - k)); } A = borra(borra(A, 1), 1); const v1 = borra(v, 1), v2 = borra(v, 4); for (let i = 0; i < n; i++) A[i] += Math.tanh((v1[i] - v2[i]) * 3) * 1.6 * Math.min(1, d[i] / 3);
+      const faz = lado => { const im = x.createImageData(w, h), D = im.data; for (let y = 1; y < h - 1; y++) for (let X = 1; X < w - 1; X++) { const i = y * w + X, j = i * 4, a = P[j + 3]; if (!a) continue; const gx = (A[i + 1] - A[i - 1]) / 2, gy = (A[i + w] - A[i - w]) / 2, q = Math.hypot(gx, gy, 1), z = (-gx * lado * .86 + gy * .4) / q; if (z > .06) { D[j] = 255; D[j + 1] = 206; D[j + 2] = 146; D[j + 3] = Math.min(1, (z - .06) * 1.25) * (.16 + .7 * Math.min(1, v1[i] * 1.7)) * a; } else if (z < -.04) { D[j] = 16; D[j + 1] = 6; D[j + 2] = 26; D[j + 3] = Math.min(1, (-z - .04) * 1.15) * .66 * a; } } x.putImageData(im, 0, 0); const g = tela(W, H), c = g.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(t, 0, 0, W, H); c.globalCompositeOperation = 'destination-in'; c.drawImage(S.i, 0, 0); return g; };
+      S.luz = { r: { i: faz(1) }, l: { i: faz(-1) } };
+    } catch (e) { S.luz = null; }
+    return S.luz;
+  }
   /* Bran sem a máscara tem a própria folha */
   const nome = k => k.boneco === 'bran' && k.mascara === 0 ? 'nu' : k.boneco, tem = k => k.boneco && folhas[nome(k)]?.ok;
   /* bichos: folha com duas poses de lado (em pé e no bote), viradas para a direita */
@@ -23,10 +38,17 @@ const BONECOS = (() => {
   const bichos = {}; let MB = {};
   const mistura = (a, b, p) => a + (b - a) * p, suave = p => p * p * (3 - 2 * p);
   /* chamada com a origem nos pés, já virada e na escala do personagem; arma e escudo vêm de quem chama */
+  /* o corpo; por cima dele, a mesma pose na folha de luz. o.lz: -1 (luz da esquerda) a 1 (da direita) */
   function desenha(c, o, k, arma, escudo) {
-    const S = folhas[nome(k)], m = M[nome(k)], lado = o.d === 'l' || o.d === 'r', q = o.anda ? Math.sin(o.t * 11) : 0, u = ALT / 300, i = S.i;
+    const S = folhas[nome(k)]; corpo(c, o, k, arma, escudo, S); let z = (o.lz || 0) * (o.d === 'l' ? -1 : 1); if (Math.abs(z) < .08) return; const L = relevo(S); if (!L) return;
+    c.save(); c.globalAlpha *= Math.min(1, Math.abs(z)); corpo(c, o, k, () => { }, () => { }, z > 0 ? L.r : L.l, 1); c.restore();
+  }
+  function corpo(c, o, k, arma, escudo, S, soLuz) {
+    const m = M[nome(k)], lado = o.d === 'l' || o.d === 'r', q = o.anda ? Math.sin(o.t * 11) : 0, u = ALT / 300, i = S.i;
     c.save(); c.imageSmoothingQuality = 'high'; if (o.dor) c.rotate(-.16 * o.dor);
     const quadro = (n, sx = 1, sy = 1) => { const a = m[n], [x, y, w, h] = a.r; c.save(); c.scale(u * sx, u * sy); c.drawImage(i, x, y, w, h, -a.x, -h, w, h); c.restore(); };
+    /* respirar: pés e cabeça não mudam de forma; o peito enche e a cabeça só acompanha */
+    const respira = (n, r) => { const a = m[n], [x, y, w, h] = a.r, N = 7, a0 = .25, a1 = .6, up = t => h * .011 * r * (t <= a0 ? 1 : t >= a1 ? 0 : suave((a1 - t) / (a1 - a0))), la = t => 1 + .02 * r * (t <= a0 || t >= a1 ? 0 : Math.sin((t - a0) / (a1 - a0) * Math.PI) ** 2); c.save(); c.scale(u, u); const F = [0]; for (let j = 0; j <= N; j++) F.push(a0 + (a1 - a0) * j / N); F.push(1); for (let j = F.length - 2; j >= 0; j--) { const p = Math.round(F[j] * h), q = Math.round(F[j + 1] * h), e = la((F[j] + F[j + 1]) / 2), ex = soLuz || j === F.length - 2 ? 0 : 1, d0 = p - h - up(F[j]), d1 = q - h - up(F[j + 1]); c.drawImage(i, x, y + p, w, q - p + ex, -a.x * e, d0, w * e, d1 - d0 + ex); } c.restore(); };
     const naMao = (px, py, f) => { c.save(); c.translate(px, py); f(); c.restore(); };
     if (o.joelho) {
       const n = lado ? 'kl' : 'kf'; if (m[n]) quadro(n, 1, 1 + Math.sin(o.t * 1.8) * .008);
@@ -38,16 +60,16 @@ const BONECOS = (() => {
       const t = k.arma, longa = t === 'lanca' || t === 'forcado' || t === 'pa';
       let ang = longa ? (g ? mistura(1.15, 1.62, p) : o.guarda ? .5 : 1.15 + resp * .02) : g ? mistura(-1.15, 1.95, p) : o.guarda ? -.12 : .62 + resp * .03; if (t === 'arco') ang = 0;
       if (o.anda) c.rotate(.1); else if (o.guarda) c.rotate(-.05); if (g && !bate) c.rotate(-.08 * p);
-      const mx = (mao[0] - a.x) * u, my = (mao[1] - h) * u + (bate ? 0 : resp * .5);
-      quadro(bate ? 'g' : 'p', 1, bate ? 1 : 1 + resp * .008); if (t) naMao(mx, my, () => arma(c, t, 0, 0, ang));
+      const mx = (mao[0] - a.x) * u, my = (mao[1] - h) * u - (bate ? 0 : resp * .5);
+      bate ? quadro('g') : respira('p', resp); if (t) naMao(mx, my, () => arma(c, t, 0, 0, ang));
       /* os punhos por cima do cabo, para a mão segurar de verdade */
-      if (t && a.maos) { const r = a.maos[2], [x, y, w] = a.r; c.save(); c.beginPath(); c.arc(mx, my, r * u, 0, 7); c.clip(); c.scale(u, u); c.drawImage(i, x, y, w, h, -a.x, -h + (bate ? 0 : resp * .5 / u), w, h); c.restore(); }
+      if (t && a.maos && !soLuz) { const r = a.maos[2], [x, y, w] = a.r; c.save(); c.beginPath(); c.arc(mx, my, r * u, 0, 7); c.clip(); c.scale(u, u); c.drawImage(i, x, y, w, h, -a.x, -h - (bate ? 0 : resp * .5 / u), w, h); c.restore(); }
       if (k.escudo) naMao(mx + (o.guarda ? 8 : bate ? -19 : 5), my + (o.guarda ? 5 : bate ? 13 : 13), () => { c.scale(.78, .78); escudo(c, 0, 0, k.escudo); }); c.restore(); return;
     }
     let n = lado || o.luta ? 'l' : o.d === 'c' ? 'c' : 'f'; if (!m[n]) n = m.f ? 'f' : 'p'; const a = m[n], [x, y, w, h] = a.r, bob = o.anda ? Math.abs(Math.cos(o.t * 11)) * h * .02 : 0;
     /* arma na mão, atrás do corpo */
     if (k.arma && !k.costas && a.mao) { const comp = k.arma === 'lanca' || k.arma === 'forcado' || k.arma === 'pa', mx = (lado ? (a.mao[0] + a.mao[1]) / 2 : n === 'c' ? a.mao[0] + 9 : a.mao[1] - 9) - a.x; naMao(mx * u, (-h * .47 - bob) * u, () => arma(c, k.arma, 0, 0, comp ? .05 : Math.PI * (lado ? 1.12 : .94))); }
-    if (!o.anda) { quadro(n, 1, 1 + Math.sin(o.t * 2.1) * .007); c.restore(); return; }
+    if (!o.anda) { respira(n, Math.sin(o.t * 2.1)); c.restore(); return; }
     c.scale(u, u);
     if (n === 'l' && a.perna) {
       const L = partes(S, a), hx = L.x0 + L.lw / 2 - a.x, hy = -h * .36, passo = (img, f) => { const s = Math.sin(o.t * 11 + f), v = Math.cos(o.t * 11 + f); c.save(); c.translate(hx, hy - bob - Math.max(0, v) * h * .03); c.rotate(-s * (a.corte > .9 ? .05 : a.corte > .8 ? .24 : .4)); c.drawImage(img, -L.lw / 2, L.yc - h - hy); c.restore(); };
