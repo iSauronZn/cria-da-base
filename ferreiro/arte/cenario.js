@@ -1,1 +1,2 @@
-/* sem pintura ainda */ CENARIO.carrega({}, []);
+/* feito por cenario.py */
+CENARIO.carrega({"estatua": [0, 0, 201, 460], "forja": [205, 0, 372, 420], "casa1": [581, 0, 436, 400], "casa2": [1021, 0, 414, 400], "casaq": [0, 464, 452, 400], "pinho": [456, 464, 234, 360], "carvalho": [694, 464, 253, 340], "outono": [951, 464, 235, 340], "banca": [1190, 464, 299, 270], "carroca": [0, 868, 312, 260], "mural": [316, 868, 247, 240], "barraca": [567, 868, 333, 240], "poco": [904, 868, 212, 230], "pedra": [1120, 868, 163, 130], "minerio": [1287, 868, 158, 130], "bigorna": [0, 1132, 157, 130], "barril": [161, 1132, 110, 120], "caixa": [275, 1132, 151, 120]},["grama", "mata", "terra", "pedra", "mina"]);

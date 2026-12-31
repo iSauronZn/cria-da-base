@@ -65,7 +65,17 @@ const ARTE = (() => {
     c.restore(); c.restore(); c.restore();
   }
 
-  function chama(c, x, y, s, t) { c.save(); c.translate(x, y); c.scale(s, s); [['#d8401c', 1, 0], ['#ff8a2c', .7, 1.3], ['#ffd96a', .4, 2.4]].forEach(([k, z, a]) => { const w = Math.sin(t * 7 + a + x) * 3 * z, h = (30 + Math.sin(t * 11 + a * 2 + x) * 5) * z; c.fillStyle = k; c.beginPath(); c.moveTo(-10 * z, 0); c.bezierCurveTo(-14 * z, -h * .4, -4 * z + w, -h * .5, w, -h); c.bezierCurveTo(5 * z + w, -h * .55, 14 * z, -h * .4, 10 * z, 0); c.quadraticCurveTo(0, 4 * z, -10 * z, 0); c.fill(); }); c.restore(); }
+  /* fogo: línguas que sobem em tempos diferentes, de fora (vermelho) para dentro (quase branco), e uma ou outra que se solta */
+  function chama(c, x, y, s, t) {
+    c.save(); c.translate(x, y); c.scale(s, s); const f = x * .37 + y * .11;
+    for (const [k, z, a] of [['#a82414', 1.12, 0], ['#e4531c', .92, .7], ['#ff9a34', .66, 1.5], ['#ffe08a', .38, 2.3]]) {
+      c.fillStyle = k; c.beginPath(); c.moveTo(-11 * z, 0); const L = [[-8, .52], [-3.4, .82], [1.6, 1.12], [6, .74], [9.4, .44]]; let px = -11 * z;
+      L.forEach(([lx, lh], i) => { const h = 31 * z * lh * (1 + .2 * Math.sin(t * (8 + i * 1.7) + f + i * 2.1 + a)), w = Math.sin(t * 5.3 + i * 1.3 + f + a) * 2.6 * z * lh, X = lx * z, n = L[i + 1] ? (lx + L[i + 1][0]) / 2 * z : 11 * z, v = L[i + 1] ? -31 * z * .24 : 0; c.bezierCurveTo(px - 1.5 * z, -h * .42, X - 2.6 * z + w, -h * .6, X + w, -h); c.bezierCurveTo(X + 1.2 * z + w, -h * .62, n + 1.6 * z, -h * .4, n, v); px = n; });
+      c.quadraticCurveTo(0, 5 * z, -11 * z, 0); c.fill();
+    }
+    for (let i = 0; i < 2; i++) { const p = (t * .9 + i * .5 + f) % 1, X = Math.sin(f + i * 3 + p * 5) * 6, Y = -26 - p * 22, r = 2.6 * (1 - p); c.globalAlpha = 1 - p; c.fillStyle = i ? '#ff9a34' : '#e4531c'; c.beginPath(); c.moveTo(X, Y - r * 2.4); c.quadraticCurveTo(X + r * 1.4, Y, X, Y + r); c.quadraticCurveTo(X - r * 1.4, Y, X, Y - r * 2.4); c.fill(); }
+    c.restore();
+  }
 
   const madeira = '#7a5638';
   const OBJ = {
