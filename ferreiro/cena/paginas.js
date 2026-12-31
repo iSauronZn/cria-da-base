@@ -83,7 +83,7 @@ const PAGINAS = (() => {
   /* a marca */
   const c1marca = { quadros: () => [
     { id: 'olha', h: 460, vao: 0, inc: [-30, 30], vem: 'esq', papel: '#0d1420', foco: [300, 1], dura: 2, som: [[.1, 'M', 'gelo']], cam: s => gente('teo', 'cedo', s, { z: 1.7 }) },
-    { id: 'marca', h: 1350, vao: 70, inc: [30, -20], vem: 'cima', som: [[.7, 'S', 'risco']], primeira: 1.4, falas: [['caixa', 640, 1230, 'Téo nasceu com isso.']], cauda: 1, cam: ilu('marca', [.5, .42, 1.15], [.52, .3, 1.75], 5) },
+    { id: 'marca', h: 1350, vao: 70, inc: [30, -20], vem: 'cima', som: [[.7, 'S', 'risco']], primeira: 1.4, falas: [['caixa', 640, 1230, 'Téo nasceu com isso.']], cauda: 1, cam: ilu('marca', [.5, .42, 1.12], [.5, .33, 1.55], 5) },
     { id: 'nino', h: 600, inc: [-25, 25], vem: 'dir', dura: 2.4, ...pancada(.3), sfx: [[.3, 'TUM', 180, 60, 150, -8, VERMELHO]], cam: s => gente('nino-choque', 'cedo', s, { z: 1.1 }) },
     { id: 'lenda', h: 820, inc: [30, -30], vem: 'esq', papel: '#2a0f0a', brasas: () => 40, falas: [['caixa', 400, 720, 'A lenda diz que um dia o Ferreiro renasce, com essa mesma marca.']], cauda: 1.4, cam: ilu('festa', [.5, .24, 2.1], [.51, .2, 2.5], 6) },
   ] };
@@ -118,7 +118,7 @@ const PAGINAS = (() => {
     ] : [
       { id: 'soueu', h: 860, vao: 0, inc: [0, -30], vem: 'esq', papel: '#12151d', foco: [120, 1], som: [[0, 'M', 'vazio']], falas: [['fala', 270, 100, 'Sou eu.', [430, 400]], ['fala', 700, 760, 'E eu não posso herdar nada.', [560, 560], .3]], cam: s => gente('teo-triste', 'chuva', s) },
     ]),
-    { id: 'marca', h: 1150, inc: [30, -30], vem: 'cima', som: [[.5, 'S', 'risco']], primeira: 1.2, falas: [['caixa', 440, 1050, calou ? 'Uma mão fria levanta a franja dele. A praça inteira prende a respiração.' : 'Ele levanta a franja. A praça inteira prende a respiração.']], cam: ilu('marca', [.5, .4, 1.15], [.52, .27, 1.7], 4, { cinza: .2 }) },
+    { id: 'marca', h: 1150, inc: [30, -30], vem: 'cima', som: [[.5, 'S', 'risco']], primeira: 1.2, falas: [['caixa', 440, 1050, calou ? 'Uma mão fria levanta a franja dele. A praça inteira prende a respiração.' : 'Ele levanta a franja. A praça inteira prende a respiração.']], cam: ilu('marca', [.5, .4, 1.12], [.5, .33, 1.6], 4, { cinza: .15 }) },
     { id: 'eseu', h: 700, inc: [-30, 30], vem: 'dir', falas: [['fala', 280, 610, 'Barão. Este rapaz é seu filho?', [430, 430]]], cauda: 1, cam: enviado(.48, .33, 1.8) },
     ...(calou ? [
       { id: 'olhapai', h: 640, inc: [30, -30], vem: 'esq', dura: 2.6, ...pancada(1.1), sfx: [[1.1, 'TUM', 820, 70, 150, 8, VERMELHO]], cam: s => gente('joaquim', 'chuva', s, { z: 1.2 }) },
