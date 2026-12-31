@@ -1,6 +1,6 @@
 # Ferreiro das Cinzas
 
-RPG de história, um jogador, visto de cima, com luta por turnos. Está pronto o prólogo.
+RPG de história, um jogador, visto de cima, com luta por turnos. Estão prontos o prólogo e o capítulo 1.
 
 - `index.html`: tela e botões
 - `prologo.js`: história do prólogo (mapas, falas, escolhas, lutas), uma função por cena
@@ -11,3 +11,8 @@ RPG de história, um jogador, visto de cima, com luta por turnos. Está pronto o
 
 O jogo salva no navegador no começo de cada cena (`ferreiro-prologo-1`). As escolhas ficam em `F`, para os próximos capítulos usarem.
 - `cena/`: cutscene da porta. `palco.js` anima ilustrações recortadas (câmera, vento, luz, brasa), `porta.js` é o roteiro da cena, `trilha.js` a música. `arte/originais` são as ilustrações de referência do Bran; `ferramentas/` recorta, amplia e troca o fundo delas
+- `cena/manhwa.js` toca cenas como página de manhwa animada; `cena/paginas.js` tem o roteiro de cada página (quadros, falas, sons). Cena que não tem página continua em `cena/cenas.js`. `CENA.toca(nome, { antiga: 1 })` força a versão antiga
+
+## Combinado para depois
+- Passar as outras cenas importantes para manhwa, uma por vez
+- Um vídeo curto em estilo anime no encerramento de cada capítulo (gerado no PC de quem dirige o jogo). Ainda não começou

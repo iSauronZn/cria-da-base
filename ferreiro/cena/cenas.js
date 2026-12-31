@@ -177,10 +177,12 @@ const CENA = (() => {
   function adianta() { if (!on || t < .5) return; const p = (R[i].falas || []).find(f => f[0] > t); p ? t = p[0] : vai(i + 1); }
   function roda(a) { if (!vivo) return; requestAnimationFrame(roda); const dt = Math.min(.05, (a - ult) / 1000 || 0); ult = a; if (!ativo) return; T += dt; if (on) { t += dt; const q = R[i]; while (q.som && somI < q.som.length && t >= q.som[somI][0]) { const [, m, n] = q.som[somI++]; m === 'M' ? TRILHA.musica(n) : m === 'C' ? TRILHA.cala(n) : TRILHA.som(n); } if (t >= q.d) vai(i + 1); if (i >= 0) falas(); } desenha(); }
   addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; });
+  /* cena que já virou página de manhwa toca por lá; se o aparelho não conseguir, cai na versão antiga */
+  const mh = () => window.MANHWA?.on ? window.MANHWA : null;
   return {
-    carrega, solta, BASE,
-    async toca(nome, o = {}) { try { await carrega(nome); } catch (e) { solta(); return false; } capa = false; R = R_[nome](o.frase || 'Você cresceu.', o); TRILHA.liga(); TRILHA.mudo(!!o.mudo); TRILHA.cala(.3); $.hud.hidden = false; on = true; liga(); vai(0); $.toque.focus({ preventScroll: true }); await new Promise(r => fim = r); if (!o.fica) solta(); return true; },
-    async capa() { await carrega('capa'); capa = true; i = -1; $.hud.hidden = true; liga(); }, pula: () => acaba(), adianta,
-    async congela(nome, k, s, frase = 'Você cresceu.') { ativo = false; if (R.n !== nome) { await carrega(nome); R = R_[nome](frase, {}); R.n = nome; i = -1; } $.raiz.hidden = false; mede(); if (i !== k) vai(k); t = s; T = 3 + s; falas(); desenha(); }, get estado() { return { i, t, on, total: R.reduce((a, q) => a + q.d, 0), n: R.length }; }
+    Q, carrega, solta, BASE,
+    async toca(nome, o = {}) { if (!o.antiga && window.MANHWA?.tem(nome) && await MANHWA.toca(nome, o)) return true; try { await carrega(nome); } catch (e) { solta(); return false; } capa = false; R = R_[nome](o.frase || 'Você cresceu.', o); TRILHA.liga(); TRILHA.mudo(!!o.mudo); TRILHA.cala(.3); $.hud.hidden = false; on = true; liga(); vai(0); $.toque.focus({ preventScroll: true }); await new Promise(r => fim = r); if (!o.fica) solta(); return true; },
+    async capa() { await carrega('capa'); capa = true; i = -1; $.hud.hidden = true; liga(); }, pula: () => mh() ? mh().pula() : acaba(), adianta: () => mh() ? mh().adianta() : adianta(),
+    async congela(nome, k, s, frase = 'Você cresceu.') { ativo = false; if (R.n !== nome) { await carrega(nome); R = R_[nome](frase, {}); R.n = nome; i = -1; } $.raiz.hidden = false; mede(); if (i !== k) vai(k); t = s; T = 3 + s; falas(); desenha(); }, get estado() { return mh()?.estado || { i, t, on, total: R.reduce((a, q) => a + q.d, 0), n: R.length }; }
   };
 })();
