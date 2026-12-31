@@ -85,13 +85,13 @@ const PAGINAS = (() => {
     { id: 'olha', h: 460, vao: 0, inc: [-30, 30], vem: 'esq', papel: '#0d1420', foco: [300, 1], dura: 2, som: [[.1, 'M', 'gelo']], cam: s => gente('teo', 'cedo', s, { z: 1.7 }) },
     { id: 'marca', h: 1350, vao: 70, inc: [30, -20], vem: 'cima', som: [[.7, 'S', 'risco']], primeira: 1.4, falas: [['caixa', 640, 1230, 'Téo nasceu com isso.']], cauda: 1, cam: ilu('marca', [.5, .42, 1.12], [.5, .33, 1.55], 5) },
     { id: 'nino', h: 600, inc: [-25, 25], vem: 'dir', dura: 2.4, ...pancada(.3), sfx: [[.3, 'TUM', 180, 60, 150, -8, VERMELHO]], cam: s => gente('nino-choque', 'cedo', s, { z: 1.1 }) },
-    { id: 'lenda', h: 820, inc: [30, -30], vem: 'esq', papel: '#2a0f0a', brasas: () => 40, falas: [['caixa', 400, 720, 'A lenda diz que um dia o Ferreiro renasce, com essa mesma marca.']], cauda: 1.4, cam: ilu('festa', [.5, .24, 2.1], [.51, .2, 2.5], 6) },
+    { id: 'lenda', h: 820, inc: [30, -30], vem: 'esq', papel: '#2a0f0a', brasas: () => 40, falas: [['caixa', 400, 720, 'A lenda diz que um dia o Ferreiro renasce, com essa mesma marca.']], cauda: 1.4, cam: ilu('festa', [.5, .2, 2], [.505, .16, 2.7], 6) },
   ] };
 
   /* a Festa das Cinzas: o que Cinzal conta para as crianças */
   const c1festa = { quadros: () => [
-    { id: 'criancas', h: 820, vao: 0, inc: [0, -40], vem: 'sonho', papel: '#1c0d0a', foco: [130, 1], brasas: () => 50, som: [[0, 'M', 'espera'], [.3, 'S', 'risco']], falas: [['caixa', 400, 90, 'Toda criança de Cinzal conhece a história.']], cam: ilu('festa', [.5, .84, 1.5], [.5, .76, 1.3], 5) },
-    { id: 'boneco', h: 1380, vao: 80, inc: [-35, 30], vem: 'cima', brasas: () => 70, dura: 3.4, som: [[.4, 'S', 'risco']], cam: ilu('festa', [.5, .62, 1.3], [.5, .4, 1.04], 3.4) },
+    { id: 'criancas', h: 820, vao: 0, inc: [0, -40], vem: 'sonho', papel: '#1c0d0a', foco: [130, 1], brasas: () => 50, som: [[0, 'M', 'espera'], [.3, 'S', 'risco']], falas: [['caixa', 400, 90, 'Toda criança de Cinzal conhece a história.']], cam: ilu('festa', [.5, .62, 1.35], [.5, .58, 1.15], 5) },
+    { id: 'boneco', h: 1380, vao: 80, inc: [-35, 30], vem: 'cima', brasas: () => 70, dura: 3.4, som: [[.4, 'S', 'risco']], cam: ilu('festa', [.5, .5, 1.5], [.5, .4, 1.04], 3.4) },
     { id: 'monstro', h: 1000, vao: 110, inc: [30, -30], vem: 'soco', papel: '#3d0509', linhas: [.8, .42, '#0a0204'], brasas: () => 90, som: [[0, 'S', 'golpe']], treme: [[0, 22]], clarao: [0], primeira: 1, falas: [['caixa', 500, 900, 'O Ferreiro voltou da guerra e queimou a própria aldeia.']], cauda: 1, cam: s => [{ q: 'masc', x: .515, y: .37, z: mis(1.35, 1.55, fx(s, 0, 5)), tinta: [1.15, .4, .3], pulso: 1 + .4 * Math.sin(s * 5), vento: 1.4 }] },
     { id: 'teo', h: 720, vao: 110, inc: [-30, 30], vem: 'esq', papel: '#1c0d0a', brasas: () => 40, primeira: 1.2, falas: [['caixa', 620, 620, 'E um dia ele volta, para terminar o serviço.']], cauda: 1.6, cam: s => gente('teo-triste', 'noite', s, { z: 1.05, dx: .06 }) },
   ] };
