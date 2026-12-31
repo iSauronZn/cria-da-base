@@ -199,7 +199,7 @@ const PAGINAS = (() => {
 
   /* a capital */
   const c1capital = { quadros: () => [
-    { id: 'estrada', h: 820, vao: 0, inc: [0, -40], vem: 'sonho', papel: '#0f1626', foco: [120, 1], som: [[0, 'M', 'tema'], [.3, 'S', 'vento'], [1, 'S', 'passos']], falas: [['caixa', 420, 100, 'O ferro puxa para um lado, como se chamasse os outros pedaços.']], brasas: () => 24, cam: ilu('medo', [.42, .95, 2.2], [.38, .9, 1.7], 5) },
+    { id: 'estrada', h: 820, vao: 0, inc: [0, -40], vem: 'sonho', papel: '#0f1626', foco: [120, 1], som: [[0, 'M', 'tema'], [.3, 'S', 'vento'], [1, 'S', 'passos']], falas: [['caixa', 420, 100, 'O ferro puxa para um lado, como se chamasse os outros pedaços.']], brasas: () => 24, cam: ilu('ferro', [.3, .72, 1.9], [.42, .68, 1.5], 5) },
     { id: 'olhar', h: 420, inc: [-35, 35], vem: 'dir', dura: 2, papel: '#5a4420', cam: s => gente('teo', 'brasa', s, { z: 1.7 }) },
     { id: 'capital', h: 1550, vao: 110, inc: [-20, -20], vem: 'cima', som: [[.2, 'S', 'vento']], primeira: 1.2, falas: [['caixa', 400, 120, 'No terceiro dia, apareceu a capital.']], cauda: 2.4, cam: ilu('capital', [.5, .66, 1.35], [.5, .45, 1.02], 5) },
     { id: 'justo', h: 900, vao: 130, inc: [-30, 30], vem: 'esq', papel: '#141a26', ...pancada(.2), falas: [['caixa', 440, 800, 'Em cada praça, uma estátua de Edric, o Justo.']], cauda: 2, cam: s => [{ img: 'capital', x: .5, y: .2, z: 2, cinza: .5, claro: .8 }, { fig: 'edric-frente', x: .5, y: mis(.44, .36, fx(s, 0, 5)), z: mis(1.75, 1.6, fx(s, 0, 5)), cinza: 1, tom: '#b4bac4' }] },
