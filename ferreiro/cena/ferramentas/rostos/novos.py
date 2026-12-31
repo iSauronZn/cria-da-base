@@ -3,8 +3,8 @@ import sys,json,re,cv2,numpy as np
 R0='/home/user/cria-da-base/ferreiro/'; sys.path.insert(0,R0+'cena/ferramentas/rostos')
 from bonecos import recorta,partes,pes,corte
 ALT=300; GAMA=.56
-def cor(P):
-    P=P.copy(); c=P[...,:3].clip(0,255)/255; c=((c-.045)/.70).clip(0,1); L=c.mean(2,keepdims=True); s=c.max(2,keepdims=True)-c.min(2,keepdims=True)
+def cor(P,t=.70):
+    P=P.copy(); c=P[...,:3].clip(0,255)/255; c=((c-.045)/t).clip(0,1); L=c.mean(2,keepdims=True); s=c.max(2,keepdims=True)-c.min(2,keepdims=True)
     c=L+(c-L)*(1.35+.5*np.clip(s*4,0,1)); P[...,:3]=255*c.clip(0,1)**.92; return P
 def reduz(P,s,larg=1.08):
     pre=P.copy(); pre[...,:3]*=pre[...,3:]/255; w,h=max(1,round(P.shape[1]*s*larg)),max(1,round(P.shape[0]*s)); q=cv2.resize(pre,(w,h),interpolation=cv2.INTER_AREA); q[...,:3]/=np.maximum(q[...,3:]/255,1e-3)
@@ -24,6 +24,7 @@ J={}
 R=cor(recorta(cv2.imread('teo.png'))); Q=partes(R,5); s=ALT/Q[0].shape[0]; print([q.shape for q in Q])
 J['teo'],F=grava('teo',[(n,reduz(q,s)) for n,q in zip('flcpg',Q)],{'p':[round((1063-808)*s*1.08),round((235-98)*s),10],'g':[round((1503-1156)*s*1.08),round((238-108)*s),10]})
 cv2.imwrite('v-teo.png',F)
+R=cor(recorta(cv2.imread('nino.png')),.54); Q=partes(R,3); s=ALT/Q[0].shape[0]; J['nino'],F=grava('nino',[(n,reduz(q,s)) for n,q in zip('flc',Q)]); cv2.imwrite('v-nino.png',F); print('nino',J['nino'])
 I=cv2.imread('fig1.png'); R=cor(recorta(I)); V=[]
 N=[['lavrador','idosa','moca'],['lenhador','menina','velhinho']]
 for i,(a,b) in enumerate([(0,765),(765,1536)]):
