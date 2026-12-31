@@ -63,7 +63,7 @@ const PAGINAS = (() => {
   };
   /* ================= CAPÍTULO 1 ================= */
   /* retratos recortados sobre um fundo. cada um recebe a luz da cena: brasa, chuva ou madrugada */
-  const LUZ = { brasa: { claro: 1.12, luz: ['#ff7a2a', -1, .5] }, chuva: { cinza: .3, tom: '#ccd2e2', claro: 1.3 }, cedo: { cinza: .2, tom: '#b0c2ea', claro: 1.3 }, noite: { cinza: .05, tom: '#d2c0dc', claro: 1.25, luz: ['#ff6a24', 1, .45] }, sangue: { tom: '#ff6a58', claro: 1.15 } };
+  const LUZ = { brasa: { claro: 1.15, luz: ['#ff7a2a', -1, .3] }, chuva: { cinza: .1, tom: '#e4e6ee', claro: 1.15 }, cedo: { cinza: .1, tom: '#c4d0ec', claro: 1.2 }, noite: { tom: '#e8dcea', claro: 1.15, luz: ['#ff6a24', 1, .3] }, sangue: { tom: '#ff7a68', claro: 1.15 } };
   const FUNDO = { brasa: { img: 'fundo-forja', y: .5, z: 1.6, claro: .75 }, chuva: { img: 'fundo-aldeia', y: .42, z: 1.5, cinza: .85, tom: '#8a90a4', claro: .8 }, cedo: { img: 'fundo-aldeia', y: .42, z: 1.5, cinza: .7, tom: '#6a86c0', claro: .75 }, noite: { img: 'fundo-aldeia', y: .42, z: 1.5, claro: .7 }, sangue: { img: 'fundo-aldeia', y: .42, z: 1.5, tom: '#c01010', claro: .6 } };
   const ROSTOS = { teo: [.52, .43, 1.55], nino: [.52, .44, 1.55], joaquim: [.52, .41, 1.55], marta: [.51, .4, 1.55], garra: [.5, .3, 1.6] };
   /* gente('teo-triste', 'chuva', s, { z: 1.2 aproxima, dx e dy deslocam }) */
