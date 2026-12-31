@@ -37,7 +37,7 @@ const PAGINAS = (() => {
       { id: 'silencio', h: 330, vao: 260, inc: [-35, 35], vem: 'esq', foco: [-160, 1.04], dura: 2.8, som: [[.9, 'S', 'golpe']], treme: [[.9, 8]], sfx: [[.9, 'TUM', 820, 40, 150, 8, VERMELHO]], cam: s => edr(s, { ...gelado, x: .515, y: .309, z: mis(1.75, 2, fx(s, 0, 3)), cara: rosto(s, [[0, 'serio'], [1.6, 'frio', .12]], { longa: [1.1, 1.8] }) }) },
 
       /* ---- o negócio ---- */
-      { id: 'estatua', h: 980, vao: 90, inc: [30, -30], vem: 'cima', papel: '#2a1210', falas: [['fala', 250, 110, 'Olha para trás. A estátua. A forja. O túmulo.'], ['fala', 690, 860, 'Vem gente do reino inteiro pagar para chorar por você.', null, .3]], cam: s => [{ img: 'estatua', x: .40, y: mis(.35, .62, fx(s, .5, 7)), z: mis(1.25, 1.04, fx(s, 0, 7)) }] },
+      { id: 'estatua', h: 980, vao: 90, inc: [30, -30], vem: 'cima', papel: '#2a1210', falas: [['fala', 250, 110, 'Olha para trás. A estátua. A forja. O túmulo.'], ['fala', 255, 885, 'Vem gente do reino inteiro pagar para chorar por você.', null, .3]], cam: s => [{ img: 'estatua', x: .40, y: mis(.35, .62, fx(s, .5, 7)), z: mis(1.25, 1.04, fx(s, 0, 7)) }] },
       { id: 'moedas', h: 900, inc: [-30, 30], vem: 'dir', som: [[.5, 'S', 'risco']], sfx: [[.5, 'CLINC', 780, 90, 150, 8, '#ffd76a'], [.95, 'CLINC', 200, 330, 110, -10, '#ffd76a']], primeira: 1.3, falas: [['fala', 270, 660, 'Vivo, você é só mais um soldado cansado.'], ['fala', 690, 850, 'Morto, você sustenta esta cidade inteira.', null, .4]], cauda: 1.2, cam: s => [{ img: 'moedas', x: .5, y: mis(.4, .55, fx(s, 0, 6)), z: mis(1.02, 1.16, fx(s, 0, 7)) }] },
 
       /* ---- ele só quer entrar ---- */
