@@ -117,12 +117,6 @@ const CENA = (() => {
   R_.c1festa = () => [
     { q: 'festa', d: 15.6, som: [[0, 'M', 'espera'], [.3, 'S', 'risco']], falas: [[1, 5, null, 'Toda criança de Cinzal conhece a história.'], [5.6, 10, null, 'O Ferreiro voltou da guerra e queimou a própria aldeia.'], [10.6, 15, null, 'E um dia ele volta, para terminar o serviço.']], cam: (t, p) => ({ x: .5, y: mis(.62, .32, sv(p)), z: mis(1.15, 1.75, sv(p)), claro: fx(t, 0, 1.2) * (1 - fx(t, 14.9, 15.6)), luz: ouro(.1 + .05 * Math.sin(t * 7)) }), brasas: () => 60 },
   ];
-  R_.c1heranca = () => [
-    { q: 'heranca', d: 9.6, som: [[0, 'C', 1.2], [.2, 'M', 'vazio'], [.4, 'S', 'vento']], falas: [[1, 4.6, null, 'Se ele disser que sim, trezentas famílias perdem a casa.'], [5.2, 9, null, 'Se disser que não, perde você.']], cam: (t, p) => ({ x: .5, y: mis(.34, .56, sv(p)), z: mis(1.5, 1.08, sv(p)), claro: fx(t, 0, 1), cinza: .3 }), brasas: () => 0 },
-  ];
-  R_.c1portao = () => [
-    { q: 'portao', d: 15.8, som: [[0, 'M', 'infancia2'], [.4, 'S', 'passos'], [3, 'S', 'passos']], falas: [[1.2, 5.4, null, 'Um martelo, uma ferradura torta e quarenta moedas.'], [6.2, 10.8, null, 'Atrás dele, um menino contou os passos até não ver mais nada.'], [11.6, 15, 'Nino', 'Um… dois… três… cinco…', 'longe']], cam: (t, p) => ({ x: .5, y: mis(.6, .4, sv(p)), z: mis(1.45, 1.1, sv(p)), claro: fx(t, 0, 1.4) * (1 - fx(t, 14.6, 15.8)) }), brasas: () => 0 },
-  ];
   R_.c1sonho = () => [
     { q: 'sonho', d: 9.4, som: [[0, 'M', 'espera'], [.6, 'S', 'martelo'], [2, 'S', 'martelo'], [3.4, 'S', 'martelo'], [6.2, 'S', 'martelo']], falas: [[1, 4.4, null, 'Fogo. Um martelo. Uma mão que não é a dele.'], [5.2, 8.8, null, 'A mão não erra nunca.']], cam: (t, p) => ({ x: .5, y: mis(.56, .46, sv(p)), z: mis(1.7, 1.15, sv(p)), claro: fx(t, 0, 1.4) * (1 - fx(t, 8.6, 9.4)), luz: fogo(t), pulso: .3 }), brasas: () => 60 },
   ];
@@ -140,7 +134,7 @@ const CENA = (() => {
   R_.c1capital = () => [
     { q: 'capital', d: 14.6, som: [[0, 'M', 'tema'], [.3, 'S', 'vento'], [1, 'S', 'passos']], falas: [[1.2, 5, null, 'O ferro puxa para um lado, como se chamasse os outros pedaços.'], [5.8, 9, null, 'No terceiro dia, apareceu a capital.'], [9.8, 13.8, null, 'Em cada praça, uma estátua de Edric, o Justo.']], cam: (t, p) => ({ x: .5, y: mis(.66, .36, sv(p)), z: mis(1.5, 1.08, sv(p)), claro: fx(t, 0, 1.4) * (1 - fx(t, 13.6, 14.6)), luz: ouro(.1) }), brasas: () => 0 },
   ];
-  const NOMES = { c1sonho: ['sonho'], c1memoria: ['memoria'], c1aura: ['menino', 'nu', 'aura'], c1medo: ['medo'], c1capital: ['capital'], c1forja: ['forja1'], c1marca: ['marca'], c1festa: ['festa'], c1heranca: ['heranca'], c1portao: ['portao'], arauto: ['praca'], despedida: ['jovem', 'menino', 'mao', 'partida'], inverno: ['carta1'], ponte: ['guerra', 'carta3'], mascara: ['nu', 'masc'], devolvida: ['devolvida', 'nu'], verdade: ['queima', 'edr', 'enterro', 'menino', 'nu'], morte: ['velhom', 'velho', 'menino', 'forja'], promessa: ['orfaos', 'forja'], porta: ['porta', 'perfil', 'masc', 'nu', 'edr', 'jovem', 'menino'], capa: ['masc'] };
+  const NOMES = { c1sonho: ['sonho'], c1memoria: ['memoria'], c1aura: ['menino', 'nu', 'aura'], c1medo: ['medo'], c1capital: ['capital'], c1forja: ['forja1'], c1marca: ['marca'], c1festa: ['festa'], arauto: ['praca'], despedida: ['jovem', 'menino', 'mao', 'partida'], inverno: ['carta1'], ponte: ['guerra', 'carta3'], mascara: ['nu', 'masc'], devolvida: ['devolvida', 'nu'], verdade: ['queima', 'edr', 'enterro', 'menino', 'nu'], morte: ['velhom', 'velho', 'menino', 'forja'], promessa: ['orfaos', 'forja'], porta: ['porta', 'perfil', 'masc', 'nu', 'edr', 'jovem', 'menino'], capa: ['masc'] };
   let telas = {}, R = [], i = -1, t = 0, T = 0, on = false, ult = 0, somI = 0, fala = -1, fim = null, W = 1, H = 1, ativo = true, ax = 0, ay = 0, mx = 0, my = 0, c, X, capa = false, vivo = 0;
   function tela() {
     if ($.raiz) return; const d = document.createElement('div'); d.className = 'cena'; d.hidden = true;
