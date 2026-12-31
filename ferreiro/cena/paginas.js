@@ -186,7 +186,7 @@ const PAGINAS = (() => {
     { id: 'promete', h: 700, vao: 110, inc: [-30, 30], vem: 'dir', papel: '#2a160e', falas: [['fala', 280, 610, 'Eu volto. Eu prometo.', [440, 460]]], cauda: 1, cam: (s, f) => bran(s, { ...morno, z: mis(1.4, 1.6, fx(s, 0, 5)), pulso: .3 * fx(s, 1, 4), cara: rosto(s, 'triste', { boca: [[0, 'triste']], pisca: [1.9], fala: [[f[0], 'Eu volto. Eu prometo.']] }) }) },
     { id: 'fecha', h: 360, inc: [35, -35], vem: 'esq', dura: 1.6, som: [[.7, 'S', 'ferro']], treme: [[.7, 16]], cam: ilu('ferro', [.5, .55, 2], [.5, .55, 2.5], 2) },
     { id: 'aura', h: 2500, vao: 420, vem: 'nada', sem: 1, tudo: 1, papel: '#000000', brasas: () => 130, som: [[0, 'S', 'golpe'], [.1, 'M', 'tema']], treme: [[0, 40], [.5, 18]], clarao: [0], dura: 7.4, cam: s => [{ img: 'aura', x: .5, y: mis(.28, .46, fx(s, 1.2, 5)), z: mis(2.1, 1.04, fx(s, 1.2, 5)) }] },
-    { id: 'tempo', h: 700, vao: 300, inc: [-30, 30], vem: 'soco', papel: '#3a1408', brasas: () => 100, linhas: [.5, .46, '#1a0602'], falas: [['fala', 690, 610, 'Hoje eu cheguei a tempo.', [560, 440]]], cauda: 1.4, cam: ilu('aura', [.52, .27, 2.1], [.52, .27, 2.5], 4) },
+    { id: 'tempo', h: 860, vao: 300, inc: [-30, 30], vem: 'soco', papel: '#3a1408', brasas: () => 100, linhas: [.5, .46, '#1a0602'], falas: [['fala', 730, 790, 'Hoje eu cheguei a tempo.', [560, 560]]], cauda: 1.4, cam: ilu('aura', [.5, .3, 1.9], [.5, .295, 2.2], 4) },
   ] };
 
   /* o preço: agora quem assusta é ele */
