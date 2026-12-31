@@ -49,5 +49,8 @@ N=[['lavrador','idosa','moca'],['lenhador','menina','velhinho']]
 for i,(a,b) in enumerate([(0,765),(765,1536)]):
     T=R[a:b]; Q=partes(T,3); 
     for n,q in zip(N[i],Q): J['p-'+n],F=grava('p-'+n,[('f',reduz(q,ALT/742))]); V.append(cv2.copyMakeBorder(F,310-F.shape[0],0,0,6,cv2.BORDER_CONSTANT)); print(n,q.shape)
-cv2.imwrite('v-fig.png',np.hstack(V))
+cv2.imwrite('v-fig.png',np.hstack(V)); V=[]
+R=fecha(cor(recorta(cv2.imread('fig2.png')),.70),.72)   # soldados e o povo de Valdaço
+for n,q in zip(['sold','enviado','padeiro','guarda','mulher','ruivo'],partes(R,6)): J['p-'+n],F=grava('p-'+n,[('f',reduz(q,ALT/800))]); V.append(cv2.copyMakeBorder(F,320-F.shape[0],0,0,6,cv2.BORDER_CONSTANT)); print(n,q.shape)
+cv2.imwrite('v-fig2.png',np.hstack(V))
 p=R0+'arte/medidas.js'; t=open(p).read(); i=t.index('{"'); D,f=json.JSONDecoder().raw_decode(t[i:]); D.update(J); open(p,'w').write(t[:i]+json.dumps(D,separators=(',',':'))+t[i+f:]); print(json.dumps(J['teo']))
