@@ -105,7 +105,7 @@ const PAGINAS = (() => {
     { id: 'cala', h: 760, vao: 260, inc: [-30, 30], vem: 'dir', ...pancada(.8), sfx: [[.8, 'TUM', 820, 80, 160, 8, VERMELHO]], primeira: 1.3, falas: [['caixa', 420, 670, 'O barão abre a boca. Não sai nada.']], cam: s => gente('joaquim', 'chuva', s) },
     { id: 'mae', h: 640, inc: [25, -25], vem: 'esq', falas: [['cochicho', 730, 540, 'Joaquim…', [570, 420]]], cam: s => gente(s < 1 ? 'marta' : 'marta-triste', 'chuva', s, { dx: .05 }) },
     { id: 'pena', h: 800, inc: [-25, 30], vem: 'dir', falas: [['fala', 290, 110, 'Terra que dá herança a um marcado é punida.', [430, 330]], ['fala', 700, 720, 'São trezentas famílias. E eu perguntei uma coisa simples.', [560, 520], .2]], cam: enviado(.4, .34, 1.5) },
-    { id: 'povo', h: 860, inc: [30, -30], vem: 'esq', falas: [['caixa', 450, 760, 'Se ele disser que sim, trezentas famílias perdem a casa.']], cauda: 1, cam: ilu('povo', [.4, .5, 1.25], [.6, .5, 1.1], 5, { cinza: .2 }) },
+    { id: 'povo', h: 860, inc: [30, -30], vem: 'esq', falas: [['caixa', 450, 760, 'Se ele disser que sim, trezentas famílias perdem a casa.']], cauda: 1, cam: ilu('povo', [.38, .42, 1.3], [.58, .45, 1.12], 5) },
     { id: 'pai', h: 420, inc: [-35, 35], vem: 'dir', dura: 2.2, cam: s => gente('joaquim-triste', 'chuva', s, { z: 1.8, dy: -.03 }) },
     { id: 'filho', h: 780, inc: [30, -30], vem: 'esq', ...pancada(.5), primeira: 1, falas: [['caixa', 560, 690, 'Se disser que não, perde você.']], cauda: 1.4, cam: s => gente('teo', 'chuva', s, { z: 1.1, dx: -.03 }) },
   ] };
@@ -132,7 +132,7 @@ const PAGINAS = (() => {
     { id: 'nunca', h: 330, inc: [-30, 30], vem: 'dir', foco: [120, 1], falas: [['caixa', 500, 400, 'A frase veio de lugar nenhum. Téo nunca ouviu isso na vida.']], cauda: 1, cam: s => gente('teo-choque', 'chuva', s, { z: 2.1, dy: -.02 }) },
     { id: 'mentira', h: 1180, vao: 260, inc: [-35, 40], vem: 'soco', papel: '#1a2030', linhas: [.5, .5, '#05060c'], som: [[0, 'S', 'golpe'], [.2, 'M', 'infancia2']], treme: [[0, 26]], primeira: .2, falas: [['grito', 290, 70, 'É mentira!'], ['fala', 700, 1090, 'Ele é meu irmão!', [540, 640]]], cam: ilu('empurra', [.5, .42, 1.25], [.5, .5, 1.02], 4) },
     { id: 'pense', h: 860, inc: [30, -30], vem: 'dir', falas: [['fala', 270, 100, 'Menino. Pense bem.', [430, 330]], ['fala', 700, 770, 'Você tem um irmão?', [560, 540], .5]], cauda: 1, cam: enviado(.5, .35, 1.35) },
-    { id: 'casas', h: 820, inc: [-30, 30], vem: 'esq', som: [[.2, 'M', 'vazio']], falas: [['caixa', 460, 720, 'Os soldados olham para as casas. O Nino olha para o Téo.']], cauda: 1.4, cam: ilu('povo', [.65, .5, 1.2], [.35, .5, 1.35], 5, { cinza: .3 }) },
+    { id: 'casas', h: 820, inc: [-30, 30], vem: 'esq', som: [[.2, 'M', 'vazio']], falas: [['caixa', 460, 720, 'Os soldados olham para as casas. O Nino olha para o Téo.']], cauda: 1.4, cam: ilu('povo', [.68, .42, 1.4], [.35, .42, 1.55], 5) },
   ] };
 
   /* o menino mente para salvar a vila */
@@ -186,7 +186,7 @@ const PAGINAS = (() => {
     { id: 'promete', h: 700, vao: 110, inc: [-30, 30], vem: 'dir', papel: '#2a160e', falas: [['fala', 280, 610, 'Eu volto. Eu prometo.', [440, 460]]], cauda: 1, cam: (s, f) => bran(s, { ...morno, z: mis(1.4, 1.6, fx(s, 0, 5)), pulso: .3 * fx(s, 1, 4), cara: rosto(s, 'triste', { boca: [[0, 'triste']], pisca: [1.9], fala: [[f[0], 'Eu volto. Eu prometo.']] }) }) },
     { id: 'fecha', h: 360, inc: [35, -35], vem: 'esq', dura: 1.6, som: [[.7, 'S', 'ferro']], treme: [[.7, 16]], cam: ilu('ferro', [.5, .55, 2], [.5, .55, 2.5], 2) },
     { id: 'aura', h: 2500, vao: 420, vem: 'nada', sem: 1, tudo: 1, papel: '#000000', brasas: () => 130, som: [[0, 'S', 'golpe'], [.1, 'M', 'tema']], treme: [[0, 40], [.5, 18]], clarao: [0], dura: 7.4, cam: s => [{ img: 'aura', x: .5, y: mis(.28, .46, fx(s, 1.2, 5)), z: mis(2.1, 1.04, fx(s, 1.2, 5)) }] },
-    { id: 'tempo', h: 860, vao: 300, inc: [-30, 30], vem: 'soco', papel: '#3a1408', brasas: () => 100, linhas: [.5, .46, '#1a0602'], falas: [['fala', 730, 790, 'Hoje eu cheguei a tempo.', [560, 560]]], cauda: 1.4, cam: ilu('aura', [.5, .3, 1.9], [.5, .295, 2.2], 4) },
+    { id: 'tempo', h: 860, vao: 300, inc: [-30, 30], vem: 'soco', papel: '#3a1408', brasas: () => 100, linhas: [.5, .46, '#1a0602'], falas: [['fala', 730, 790, 'Hoje eu cheguei a tempo.', [560, 560]]], cauda: 1.4, cam: ilu('aura', [.5, .345, 1.45], [.5, .325, 1.7], 4) },
   ] };
 
   /* o preço: agora quem assusta é ele */
