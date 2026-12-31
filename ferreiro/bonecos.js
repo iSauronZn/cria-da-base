@@ -7,9 +7,9 @@ const BONECOS = (() => {
   function carrega(medidas) { M = medidas; for (const n in M) { const i = new Image(); folhas[n] = { i, ok: 0 }; i.onload = () => { folhas[n].ok = 1; }; i.src = 'arte/' + n + '.webp'; } }
   /* o quadro de lado sem as pernas, e a perna sozinha: clara (perto) e escura (longe) */
   function partes(S, m) {
-    if (S.lado) return S.lado; const [x, y, w, h] = m.r, [a, b] = m.perna, x0 = Math.max(0, a - 3), lw = Math.min(w, b + 3) - x0, barra = m.corte > .8 ? m.corte : 0, yc = Math.round(h * (barra ? barra - .05 : .66)), lh = h - yc;
-    const corpo = tela(w, h), k = corpo.getContext('2d'); k.drawImage(S.i, x, y, w, h, 0, 0, w, h); k.clearRect(x0, Math.round(h * (barra || .735)), lw, h);
-    const perto = tela(lw, lh), p = perto.getContext('2d'); p.drawImage(S.i, x + x0, y + yc, lw, lh, 0, 0, lw, lh);
+    if (S.lado) return S.lado; const [x, y, w, h] = m.r, [a, b] = m.perna, x0 = Math.max(0, a - 3), lw = Math.min(w, b + 3) - x0, barra = m.corte > .76 ? m.corte : 0, yc = Math.round(h * (barra ? barra - .05 : .66)), lh = h - yc;
+    const corpo = tela(w, h), k = corpo.getContext('2d'); k.drawImage(S.i, x, y, w, h, 0, 0, w, h); k.clearRect(x0, Math.round(h * (barra ? barra + .016 : .735)), lw, h);
+    const perto = tela(lw, lh), p = perto.getContext('2d'); p.drawImage(S.i, x + x0, y + yc, lw, lh, 0, 0, lw, lh); /* com roupa comprida, o pedaço de barra que veio junto vira perna: senão a barra anda com o pé */ if (S.soLuz) p.clearRect(0, 0, lw, Math.round(h * (barra ? barra + .016 : .735)) - yc); else if (barra) { const b = Math.round(h * (barra + .018)) - yc; p.clearRect(0, 0, lw, b); p.drawImage(S.i, x + x0, y + yc + b, lw, 4, 0, 0, lw, b); }
     const longe = tela(lw, lh), g = longe.getContext('2d'); g.drawImage(perto, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(12,6,20,.5)'; g.fillRect(0, 0, lw, lh);
     return S.lado = { corpo, perto, longe, x0, yc, lw, lh };
   }
@@ -24,7 +24,7 @@ const BONECOS = (() => {
       const borra = (a, q) => { const b = new Float32Array(n), o = new Float32Array(n), m = 2 * q + 1; for (let y = 0; y < h; y++) { let z = 0; for (let X = -q; X < w; X++) { if (X + q < w) z += a[y * w + X + q]; if (X - q - 1 >= 0) z -= a[y * w + X - q - 1]; if (X >= 0) b[y * w + X] = z / m; } } for (let X = 0; X < w; X++) { let z = 0; for (let y = -q; y < h; y++) { if (y + q < h) z += b[(y + q) * w + X]; if (y - q - 1 >= 0) z -= b[(y - q - 1) * w + X]; if (y >= 0) o[y * w + X] = z / m; } } return o; };
       let A = new Float32Array(n); for (let i = 0; i < n; i++) { const k = Math.min(1, d[i] / R); A[i] = R * .8 * Math.sqrt(1 - (1 - k) * (1 - k)); } A = borra(borra(A, 1), 1); const v1 = borra(v, 1), v2 = borra(v, 4); for (let i = 0; i < n; i++) A[i] += Math.tanh((v1[i] - v2[i]) * 3) * 1.6 * Math.min(1, d[i] / 3);
       const faz = lado => { const im = x.createImageData(w, h), D = im.data; for (let y = 1; y < h - 1; y++) for (let X = 1; X < w - 1; X++) { const i = y * w + X, j = i * 4, a = P[j + 3]; if (!a) continue; const gx = (A[i + 1] - A[i - 1]) / 2, gy = (A[i + w] - A[i - w]) / 2, q = Math.hypot(gx, gy, 1), z = (-gx * lado * .86 + gy * .4) / q; if (z > .06) { D[j] = 255; D[j + 1] = 206; D[j + 2] = 146; D[j + 3] = Math.min(1, (z - .06) * 1.25) * (.16 + .7 * Math.min(1, v1[i] * 1.7)) * a; } else if (z < -.04) { D[j] = 16; D[j + 1] = 6; D[j + 2] = 26; D[j + 3] = Math.min(1, (-z - .04) * 1.15) * .66 * a; } } x.putImageData(im, 0, 0); const g = tela(W, H), c = g.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(t, 0, 0, W, H); c.globalCompositeOperation = 'destination-in'; c.drawImage(S.i, 0, 0); return g; };
-      S.luz = { r: { i: faz(1) }, l: { i: faz(-1) } };
+      S.luz = { r: { i: faz(1), soLuz: 1 }, l: { i: faz(-1), soLuz: 1 } };
     } catch (e) { S.luz = null; }
     return S.luz;
   }
