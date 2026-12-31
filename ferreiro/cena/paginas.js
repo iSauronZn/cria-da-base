@@ -76,7 +76,7 @@ const PAGINAS = (() => {
     { id: 'lenda', h: 760, vao: 0, inc: [0, -40], vem: 'sonho', papel: '#0b0609', foco: [120, 1], brasas: () => 24, primeira: 1.3, som: [[.2, 'S', 'vento']], falas: [['caixa', 420, 700, 'Cem anos depois, ninguém em Cinzal gosta de dizer o nome do Ferreiro.']], cauda: 1, cam: s => [{ q: 'masc', x: .515, y: .37, z: mis(1.7, 1.5, fx(s, 0, 6)), claro: .42, cinza: .5, pulso: .25 + .15 * Math.sin(s * 2), vento: .5 }] },
     { id: 'sonho', h: 900, vao: 120, inc: [-40, 30], vem: 'dir', papel: '#24100c', brasas: () => 50, ...bate(.5, 1.9, 3.3), sfx: [[.5, 'TLAM', 230, 150, 190, -10, '#ffcf87'], [1.9, 'TLAM', 780, 90, 230, 8, VERMELHO]], primeira: 2.3, falas: [['caixa', 560, 800, 'Téo, o filho mais velho do barão, sonha toda noite que está martelando.']], cam: s => ilu('sonho', [.5, .5, 1.35], [.5, .44, 1.05])(s) },
     { id: 'acorda', h: 420, vao: 90, inc: [35, -35], vem: 'esq', papel: '#141a26', dura: 2.6, ...pancada(.4), sfx: [[.4, 'TUM', 830, 40, 150, 8, VERMELHO]], cam: s => gente('teo-triste', 'cedo', s, { z: 1.9, dy: -.02 }) },
-    { id: 'desce', h: 1300, vao: 100, inc: [-30, -30], vem: 'cima', papel: '#3a1c12', foco: [60, 1], brasas: () => 40, som: [[.2, 'M', 'infancia'], [1, 'S', 'martelo'], [3.2, 'S', 'martelo']], treme: [[1, 9], [3.2, 9]], sfx: [[1, 'TLAM', 200, 1010, 170, -9, '#ffcf87']], primeira: 1.7, falas: [['caixa', 560, 1230, 'Então ele desce, acende o fogo e martela.']], cauda: 1, cam: s => ilu('forja1', [.5, .3, 1.35], [.5, .46, 1.02], 5)(s) },
+    { id: 'desce', h: 1300, vao: 100, inc: [-30, -30], vem: 'cima', papel: '#3a1c12', foco: [60, 1], brasas: () => 40, som: [[.2, 'M', 'infancia'], [1, 'S', 'martelo'], [3.2, 'S', 'martelo']], treme: [[1, 9], [3.2, 9]], sfx: [[1, 'TLAM', 200, 1010, 170, -9, '#ffcf87']], primeira: 1.7, falas: [['caixa', 560, 1230, 'Então ele desce, acende o fogo e martela.']], cauda: 1, cam: s => ilu('forja1', [.42, .3, 1.5], [.5, .5, 1.02], 5)(s) },
     { id: 'menino', h: 620, inc: [30, 30], vem: 'dir', dura: 2.8, som: [[.8, 'S', 'martelo']], cam: s => gente(s < 1.3 ? 'nino' : 'nino-leve', 'brasa', s, { dx: .03 }) },
   ] };
 
@@ -193,7 +193,7 @@ const PAGINAS = (() => {
   const c1medo = { quadros: () => [
     { id: 'mao', h: 1350, vao: 0, inc: [0, -40], vem: 'sonho', papel: '#0b0609', foco: [40, 1], brasas: () => 14, dura: 3.2, som: [[0, 'C', 1], [.3, 'M', 'vazio']], cam: ilu('medo', [.62, .5, 1.25], [.5, .46, 1.02], 4) },
     { id: 'olho', h: 640, inc: [-30, 30], vem: 'dir', dura: 2.2, ...pancada(.3), sfx: [[.3, 'TUM', 180, 70, 160, -8, VERMELHO]], cam: s => gente('nino-choque', 'noite', s, { z: 1.15 }) },
-    { id: 'passo', h: 860, inc: [30, -30], vem: 'esq', som: [[.4, 'S', 'passos']], primeira: .9, falas: [['caixa', 560, 770, 'O Nino deu um passo para trás.']], cauda: 1, cam: ilu('medo', [.36, .5, 1.9], [.33, .52, 2.1], 5) },
+    { id: 'passo', h: 860, inc: [30, -30], vem: 'esq', som: [[.4, 'S', 'passos']], primeira: .9, falas: [['caixa', 320, 780, 'O Nino deu um passo para trás.']], cauda: 1, cam: ilu('recua', [.5, .4, 1.25], [.5, .46, 1.04], 5) },
     { id: 'voce', h: 760, vao: 200, inc: [-30, 30], vem: 'sonho', papel: '#141a26', primeira: 1.6, falas: [['caixa', 300, 670, 'De você.']], cauda: 1.8, cam: s => gente(s < 1.4 ? 'teo' : 'teo-triste', 'noite', s, { z: 1.05 }) },
   ] };
 
