@@ -1,0 +1,1 @@
+BONECOS.mede({});
