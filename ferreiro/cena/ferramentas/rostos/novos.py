@@ -31,7 +31,7 @@ def vinho(P):   # pano vermelho volta ao vinho fechado do desenho
 def fecha(P,q):   # tira o excesso de cor do pano
     c=P[...,:3].astype('float32'); L=c.mean(2,keepdims=True); P=P.copy(); P[...,:3]=((L+(c-L)*q)*.93).clip(0,255); return P
 def luta5(k,t,pp,gg,r):   # folha de cinco poses; pp e gg: punho da frente na folha inteira
-    R=cor(recorta(cv2.imread(k+'.png')),t); R=vinho(R) if k=='dorran' else R; R=fecha(R,.55) if k=='saqueador' else R; Q=partes(R,5); s=ALT/Q[0].shape[0]; A=(R[...,3]>90).astype('uint8'); _,_,B,_=cv2.connectedComponentsWithStats(A,connectivity=8)
+    R=cor(recorta(cv2.imread(k+'.png')),t); R=vinho(R) if k=='dorran' else R; R=fecha(R,.55) if k in ('saqueador','tobias') else R; Q=partes(R,5); s=ALT/Q[0].shape[0]; A=(R[...,3]>90).astype('uint8'); _,_,B,_=cv2.connectedComponentsWithStats(A,connectivity=8)
     def org(p,q): return min(((abs(b[2]-q.shape[1])+abs(b[3]-q.shape[0]),b[0],b[1]) for b in B[1:] if b[0]<=p[0]<=b[0]+b[2] and b[1]<=p[1]<=b[1]+b[3]))[1:]
     m={}
     for x,p,q in (('p',pp,Q[3]),('g',gg,Q[4])): a=org(p,q); m[x]=[round(float((p[0]-a[0])*s*1.08)),round(float((p[1]-a[1])*s)),r]
@@ -39,11 +39,13 @@ def luta5(k,t,pp,gg,r):   # folha de cinco poses; pp e gg: punho da frente na fo
 luta5('garra',.58,(1120,322),(1508,248),13)
 luta5('dorran',.62,(1130,256),(1508,244),13)
 luta5('saqueador',.60,(980,306),(1465,297),13)
+luta5('tobias',.62,(1142,262),(1642,258),13)
 def anda3(k,t,q=1):   # folha de três poses
     R=cor(recorta(cv2.imread(k+'.png')),t); R=fecha(R,q) if q<1 else R; Q=partes(R,3); s=ALT/Q[0].shape[0]; J[k],F=grava(k,[(n,reduz(p,s)) for n,p in zip('flc',Q)]); cv2.imwrite(f'v-{k}.png',F); print(k,J[k])
 anda3('joaquim',.58,.75)
 anda3('marta',.78,.58)
 anda3('otto',.82,.62)
+anda3('hilda',.66,.8)
 I=cv2.imread('fig1.png'); R=cor(recorta(I)); V=[]
 N=[['lavrador','idosa','moca'],['lenhador','menina','velhinho']]
 for i,(a,b) in enumerate([(0,765),(765,1536)]):
