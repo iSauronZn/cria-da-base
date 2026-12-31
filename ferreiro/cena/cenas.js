@@ -16,6 +16,7 @@ const CENA = (() => {
     velhom: { fig: A + 'bran-velho-mascara.webp', fundo: A + 'fundo-aldeia.webp', brasa: [.52, .4, .2], cabelo: [[.8, [.05, .1], [.3, .06], [.3, .2], [.24, .34], [.26, .5], [.06, .46]], [.8, [.74, .1], [.94, .24], [.92, .46], [.78, .46], [.76, .24]], [.35, [.32, .03], [.66, .06], [.66, .13], [.34, .13]]] },
     velho: { fig: A + 'bran-velho.webp', fundo: A + 'fundo-aldeia.webp', caras: { arq: A + 'bran-velho-expressoes.webp', area: [.33, .2548, .7099, .4548] }, cabelo: [[.95, [.02, .08], [.32, .06], [.34, .18], [.3, .3], [.26, .48], [.04, .44]], [.95, [.68, .1], [.92, .22], [.92, .38], [.74, .4], [.7, .24]], [.4, [.32, .03], [.66, .06], [.66, .13], [.34, .13]]], pano: [[.85, [.6, .7], [1.05, .6], [1.05, 1.05], [.66, 1.05]], [.8, [-.05, .72], [.45, .7], [.2, 1.05], [-.05, 1.05]]] },
     orfaos: { fig: A + 'orfaos.webp', fundo: A + 'fundo-aldeia.webp' }, praca: { fig: A + 'praca.webp', fundo: A + 'fundo-aldeia.webp' }, carta1: { fig: A + 'carta1.webp', fundo: A + 'fundo-forja.webp' }, carta3: { fig: A + 'carta3.webp', fundo: A + 'fundo-aldeia.webp' }, guerra: { fig: A + 'guerra.webp', fundo: A + 'fundo-aldeia.webp' }, devolvida: { fig: A + 'devolvida.webp', fundo: A + 'fundo-aldeia.webp' }, queima: { fig: A + 'queima.webp', fundo: A + 'fundo-casa.webp' }, enterro: { fig: A + 'enterro.webp', fundo: A + 'fundo-aldeia.webp' }, partida: { fig: A + 'partida.webp', fundo: A + 'fundo-aldeia.webp' },
+    forja1: { fig: A + 'forja1.webp', fundo: A + 'fundo-forja.webp' }, marca: { fig: A + 'marca.webp', fundo: A + 'fundo-aldeia.webp' }, festa: { fig: A + 'festa.webp', fundo: A + 'fundo-aldeia.webp' }, heranca: { fig: A + 'heranca.webp', fundo: A + 'fundo-aldeia.webp' }, portao: { fig: A + 'portao.webp', fundo: A + 'fundo-aldeia.webp' },
     mao: { fig: A + 'mao.webp', fundo: A + 'fundo-forja.webp', brasa: [.02, .37, .2] },
   };
   const OURO = [1, .66, .32], ouro = k => OURO.map(v => v * k), treme = (t, k) => PALCO.calmo ? 0 : Math.sin(t) * k;
@@ -104,7 +105,24 @@ const CENA = (() => {
     { q: 'forja', d: 5.6, som: [[.2, 'S', 'passos'], [2.4, 'S', 'martelo'], [3.6, 'S', 'martelo'], [4.8, 'S', 'martelo']], cam: (t, p) => ({ x: mis(.84, .5, sv(p)), y: mis(.42, .52, sv(p)), z: mis(1.9, 1.1, sv(p)), claro: mis(1.6, 1.05, fx(t, 0, 1.6)), pulso: .3 + .2 * Math.sin(t * 5) }) },
     { q: 'velho', d: 9, falas: [[1.4, 5, 'Bran', frase]], cam: (t, p) => ({ x: .515, y: mis(.335, .4, sv(p)), z: mis(2.2, 1.12, sv(p)), cinza: mis(.3, .85, p), claro: .92 * (1 - fx(t, 6.6, 8.8)), vento: .3, luz: ouro(.35 * (1 - fx(t, 3, 7))), cara: ROSTO.em(t, { olhos: [[0, 'triste'], [2.4, 'choro', .8]], boca: [[0, 'triste'],[4.2, 'fecha',.8]], pisca: [.7], fala: [[1.5,frase]], fica: 4.4, lento: .9 }) }), brasas: () => 8 },
   ];
-  const NOMES = { arauto: ['praca'], despedida: ['jovem', 'menino', 'mao', 'partida'], inverno: ['carta1'], ponte: ['guerra', 'carta3'], mascara: ['nu', 'masc'], devolvida: ['devolvida', 'nu'], verdade: ['queima', 'edr', 'enterro', 'menino', 'nu'], morte: ['velhom', 'velho', 'menino', 'forja'], promessa: ['orfaos', 'forja'], porta: ['porta', 'perfil', 'masc', 'nu', 'edr', 'jovem', 'menino'], capa: ['masc'] };
+  /* ---------- capítulo 1 ---------- */
+  R_.c1forja = () => [
+    { q: 'forja1', d: 5.4, som: [[.2, 'S', 'vento']], falas: [[.8, 5, null, 'Cem anos depois, ninguém em Cinzal gosta de dizer o nome do Ferreiro.', 'limpo']], cam: () => ({ x: .5, y: .5, z: 1.1, claro: 0 }), brasas: () => 0 },
+    { q: 'forja1', d: 10.6, som: [[0, 'M', 'infancia'], [1, 'S', 'martelo'], [2.3, 'S', 'martelo'], [3.6, 'S', 'martelo'], [7, 'S', 'martelo'], [8.3, 'S', 'martelo']], falas: [[1.2, 5.2, null, 'Téo, o filho mais velho do barão, sonha toda noite que está martelando.'], [5.8, 10, null, 'Então ele desce, acende o fogo e martela.']], cam: (t, p) => ({ x: .5, y: mis(.6, .42, sv(p)), z: mis(1.6, 1.12, sv(p)), claro: fx(t, 0, 1.6) * (1 - fx(t, 9.8, 10.6)), luz: fogo(t), pulso: .2 }), brasas: () => 40 },
+  ];
+  R_.c1marca = () => [
+    { q: 'marca', d: 11.4, som: [[0, 'M', 'gelo']], falas: [[1, 4.4, null, 'Téo nasceu com isso.'], [5, 10.6, null, 'A lenda diz que um dia o Ferreiro renasce, com essa mesma marca.']], cam: (t, p) => ({ x: .5, y: mis(.5, .36, sv(p)), z: mis(1.1, 1.7, sv(p)), claro: fx(t, 0, 1.2) * (1 - fx(t, 10.7, 11.4)), pulso: .1 }), brasas: () => 0 },
+  ];
+  R_.c1festa = () => [
+    { q: 'festa', d: 15.6, som: [[0, 'M', 'espera'], [.3, 'S', 'risco']], falas: [[1, 5, null, 'Toda criança de Cinzal conhece a história.'], [5.6, 10, null, 'O Ferreiro voltou da guerra e queimou a própria aldeia.'], [10.6, 15, null, 'E um dia ele volta, para terminar o serviço.']], cam: (t, p) => ({ x: .5, y: mis(.62, .32, sv(p)), z: mis(1.15, 1.75, sv(p)), claro: fx(t, 0, 1.2) * (1 - fx(t, 14.9, 15.6)), luz: ouro(.1 + .05 * Math.sin(t * 7)) }), brasas: () => 60 },
+  ];
+  R_.c1heranca = () => [
+    { q: 'heranca', d: 9.6, som: [[0, 'C', 1.2], [.2, 'M', 'vazio'], [.4, 'S', 'vento']], falas: [[1, 4.6, null, 'Se ele disser que sim, trezentas famílias perdem a casa.'], [5.2, 9, null, 'Se disser que não, perde você.']], cam: (t, p) => ({ x: .5, y: mis(.34, .56, sv(p)), z: mis(1.5, 1.08, sv(p)), claro: fx(t, 0, 1), cinza: .3 }), brasas: () => 0 },
+  ];
+  R_.c1portao = () => [
+    { q: 'portao', d: 15.8, som: [[0, 'M', 'infancia2'], [.4, 'S', 'passos'], [3, 'S', 'passos']], falas: [[1.2, 5.4, null, 'Um martelo, uma ferradura torta e quarenta moedas.'], [6.2, 10.8, null, 'Atrás dele, um menino contou os passos até não ver mais nada.'], [11.6, 15, 'Nino', 'Um… dois… três… cinco…', 'longe']], cam: (t, p) => ({ x: .5, y: mis(.6, .4, sv(p)), z: mis(1.45, 1.1, sv(p)), claro: fx(t, 0, 1.4) * (1 - fx(t, 14.6, 15.8)) }), brasas: () => 0 },
+  ];
+  const NOMES = { c1forja: ['forja1'], c1marca: ['marca'], c1festa: ['festa'], c1heranca: ['heranca'], c1portao: ['portao'], arauto: ['praca'], despedida: ['jovem', 'menino', 'mao', 'partida'], inverno: ['carta1'], ponte: ['guerra', 'carta3'], mascara: ['nu', 'masc'], devolvida: ['devolvida', 'nu'], verdade: ['queima', 'edr', 'enterro', 'menino', 'nu'], morte: ['velhom', 'velho', 'menino', 'forja'], promessa: ['orfaos', 'forja'], porta: ['porta', 'perfil', 'masc', 'nu', 'edr', 'jovem', 'menino'], capa: ['masc'] };
   let telas = {}, R = [], i = -1, t = 0, T = 0, on = false, ult = 0, somI = 0, fala = -1, fim = null, W = 1, H = 1, ativo = true, ax = 0, ay = 0, mx = 0, my = 0, c, X, capa = false, vivo = 0;
   function tela() {
     if ($.raiz) return; const d = document.createElement('div'); d.className = 'cena'; d.hidden = true;
