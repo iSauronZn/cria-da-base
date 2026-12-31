@@ -15,4 +15,4 @@ O jogo salva no navegador no começo de cada cena (`ferreiro-prologo-1`). As esc
 
 ## Combinado para depois
 - Passar as outras cenas importantes para manhwa, uma por vez
-- Um vídeo curto em estilo anime no encerramento de cada capítulo (gerado no PC de quem dirige o jogo). Ainda não começou
+- Um vídeo curto em estilo anime no encerramento de cada capítulo (gerado no PC de quem dirige o jogo). O do capítulo 1 está pronto: `cena/video/`, tocado por `cena/filme.js`

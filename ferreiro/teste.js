@@ -7,6 +7,7 @@ const { chromium } = require('playwright'), [, , url, pasta, w = 390, h = 844, e
   while (Date.now() - ini < 60000) {
     const s = await p.evaluate(({ esc, turno }) => {
       const $ = i => document.getElementById(i), v = i => !$(i).hidden, e = JOGO.estado; let fez = '';
+      if (FILME.on) { if (FILME.t > 1) FILME.pula(); return { ...e, modo: 'filme', fez: 'filme' }; }
       if (CENA.estado.on) { const x = CENA.estado; if (x.t > .6) CENA.pula(); return { ...e, modo: 'cena', fez: 'cena de ' + x.n }; }
       if ($('acoes').dataset.dilema && v('acoes')) { const B = $('acoes').children; if (B.length > esc % 2) { fez = 'dilema ' + B[esc % 2].textContent; B[esc % 2].click(); } return { ...e, fez }; }
       if (v('carta')) { const B = $('carta').querySelectorAll('.ops button'), q = $('carta').querySelector('.papel'); if (B.length) { const n = B[Math.min(esc, B.length - 1)]; fez = 'carta ' + n.textContent; const r = { ...e, fez }; n.click(); return r; } q.click(); return { ...e, fez: 'escrevendo' }; }
