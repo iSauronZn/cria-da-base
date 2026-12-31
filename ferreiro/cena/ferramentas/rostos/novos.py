@@ -1,0 +1,33 @@
+"""Bonecos a partir das folhas novas: python novos.py  (usa o recorte de bonecos.py)"""
+import sys,json,re,cv2,numpy as np
+R0='/home/user/cria-da-base/ferreiro/'; sys.path.insert(0,R0+'cena/ferramentas/rostos')
+from bonecos import recorta,partes,pes,corte
+ALT=300; GAMA=.56
+def cor(P):
+    P=P.copy(); c=P[...,:3].clip(0,255)/255; c=((c-.045)/.70).clip(0,1); L=c.mean(2,keepdims=True); s=c.max(2,keepdims=True)-c.min(2,keepdims=True)
+    c=L+(c-L)*(1.35+.5*np.clip(s*4,0,1)); P[...,:3]=255*c.clip(0,1)**.92; return P
+def reduz(P,s,larg=1.08):
+    pre=P.copy(); pre[...,:3]*=pre[...,3:]/255; w,h=max(1,round(P.shape[1]*s*larg)),max(1,round(P.shape[0]*s)); q=cv2.resize(pre,(w,h),interpolation=cv2.INTER_AREA); q[...,:3]/=np.maximum(q[...,3:]/255,1e-3)
+    b=cv2.GaussianBlur(q[...,:3],(0,0),1); q[...,:3]+= (q[...,:3]-b)*.5; return q.clip(0,255).astype('uint8')
+def grava(k,cel,maos={}):
+    W=sum(q.shape[1]+4 for _,q in cel); H=max(q.shape[0] for _,q in cel); F=np.zeros((H,W,4),'uint8'); x=0; M={}
+    for n,q in cel:
+        h,w=q.shape[:2]; F[:h,x:x+w]=q; m={'r':[x,0,w,h],'x':round(float(pes(q)),1)}
+        if n in 'flc':
+            m['corte']=corte(q) if n!='l' else 0; A=q[...,3]>120; r=np.where(A[int(h*.9):int(h*.965)].any(0))[0]; m['perna']=[int(r.min()),int(r.max())]; v=np.where(A[int(h*.49):int(h*.56)].any(0))[0]; m['mao']=[int(v.min()),int(v.max())]
+        if n in maos: m['maos']=maos[n]
+        if n=='g': m['x']=M['p']['x']
+        M[n]=m; x+=w+4
+    if 'l' in M: M['l']['corte']=max(M['f']['corte'],M['c']['corte'])
+    cv2.imwrite(R0+f'arte/{k}.webp',F,[cv2.IMWRITE_WEBP_QUALITY,90]); return M,F
+J={}
+R=cor(recorta(cv2.imread('teo.png'))); Q=partes(R,5); s=ALT/Q[0].shape[0]; print([q.shape for q in Q])
+J['teo'],F=grava('teo',[(n,reduz(q,s)) for n,q in zip('flcpg',Q)],{'p':[round((1063-808)*s*1.08),round((235-98)*s),10],'g':[round((1503-1156)*s*1.08),round((238-108)*s),10]})
+cv2.imwrite('v-teo.png',F)
+I=cv2.imread('fig1.png'); R=cor(recorta(I)); V=[]
+N=[['lavrador','idosa','moca'],['lenhador','menina','velhinho']]
+for i,(a,b) in enumerate([(0,765),(765,1536)]):
+    T=R[a:b]; Q=partes(T,3); 
+    for n,q in zip(N[i],Q): J['p-'+n],F=grava('p-'+n,[('f',reduz(q,ALT/742))]); V.append(cv2.copyMakeBorder(F,310-F.shape[0],0,0,6,cv2.BORDER_CONSTANT)); print(n,q.shape)
+cv2.imwrite('v-fig.png',np.hstack(V))
+p=R0+'arte/medidas.js'; t=open(p).read(); i=t.index('{"'); D,f=json.JSONDecoder().raw_decode(t[i:]); D.update(J); open(p,'w').write(t[:i]+json.dumps(D,separators=(',',':'))+t[i+f:]); print(json.dumps(J['teo']))
