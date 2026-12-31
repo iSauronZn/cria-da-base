@@ -34,7 +34,10 @@ Arma nas mãos (feito): Téo (espada e curta), Tobias (curta), saqueador (curta 
 2. (feito) Morador de Valdaço, dois mineiros e o Bran jovem da memória no estilo novo (`p-morador`, `p-mina1`, `p-mina2`, `jovem2`), montados por `cena/ferramentas/rostos/povo2.py`. O prólogo continua com os desenhos antigos `h1`, `h2` e `jovem`.
 3. A pessoa jogar no celular, com som: desempenho, música e dificuldade ainda não foram avaliados por gente.
 4. Combinado: fechar o capítulo 1 primeiro (falta só ela jogar no celular), depois o vídeo do fim do capítulo.
-5. Depois, só quando ela pedir: capítulo 2; outras cenas do prólogo em manhwa (sugestão: a morte de Bran); vídeo de anime no fim de cada capítulo.
+   - Vídeo aprovado: cinco cenas em pé (ferro, aura, Nino recua, mão, capital), cerca de 20 s, antes da tela de fim; sem o Garra, porque ele pode viver ou morrer.
+   - PC dela: Linux, RX 9070 XT (16 GB), ComfyUI abrindo em `127.0.0.1:8188`. Ela roda `cena/ferramentas/video/filmar.py` (Wan 2.2 14B, cerca de 38 GB de modelos) e manda os vídeos da pasta `prontos`. Ainda não rodou na placa dela.
+   - Depois de receber: montar, pôr som e música, e tocar antes de `c1fim`.
+5. Depois, só quando ela pedir: capítulo 2; outras cenas do prólogo em manhwa (sugestão: a morte de Bran).
 
 A preparação da placa de vídeo do PC (ComfyUI) segue em outra conversa. Na conversa do jogo, não pedir ligação com o PC: a chamada de voz parou logo depois dessa permissão (causa provável, não confirmada).
 
