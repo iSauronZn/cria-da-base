@@ -33,6 +33,8 @@ Mapa e viagem (feito, só no `c1mundo`): `viagem.js` tem os lugares (`LUG`), os 
 
 Combinado para o capítulo 2: Corvária dividida em bairros (portão e mercado, guilda, rua dos ferreiros, bairro baixo, bairro alto e castelo), umas 40 casas e 30 a 40 pessoas, figurantes variados, alguns com nome e história, e missões secundárias. Como a viagem rápida funciona dentro da capital ainda não foi decidido. Áreas de farm novas, só ideia: Pedreira Real (10+), Charco (20+), Mata Funda (30+), Campo dos Ossos (50+).
 
+Jogo salvo (corrigido): janela esquecida que recarregava depois de publicar gravava o progresso velho por cima do novo. Agora cada gravação leva a hora (`q`), a janela velha fica na tela inicial, e o que seria perdido vai para `-ant` e aparece no botão Recuperar. Teste: `cena/ferramentas/fotos/teste-salvo.js`. Guardar também na conta do Claude (capacidade `db`) foi oferecido e espera resposta.
+
 ## Falta, nesta ordem
 1. (feito) Arma nas mãos na luta: ver "Pronto".
 2. (feito) Morador de Valdaço, dois mineiros e o Bran jovem da memória no estilo novo (`p-morador`, `p-mina1`, `p-mina2`, `jovem2`), montados por `cena/ferramentas/rostos/povo2.py`. O prólogo continua com os desenhos antigos `h1`, `h2` e `jovem`.
