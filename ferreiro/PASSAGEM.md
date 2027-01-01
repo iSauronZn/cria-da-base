@@ -88,6 +88,7 @@ Luta em grupo: `cfg.aliados` em `jogo.js` (agem depois do jogador, apanham metad
 1. (feito) Arma nas mãos na luta: ver "Pronto".
 2. (feito) Morador de Valdaço, dois mineiros e o Bran jovem da memória no estilo novo (`p-morador`, `p-mina1`, `p-mina2`, `jovem2`), montados por `cena/ferramentas/rostos/povo2.py`. O prólogo continua com os desenhos antigos `h1`, `h2` e `jovem`.
 3. A pessoa jogar no celular, com som: desempenho, música e dificuldade ainda não foram avaliados por gente.
+   Cena do Garra que repetia (pedido da pessoa, publicado): acontecia quando o jogo recarregava no meio, porque `c1garra` e `c1preco` só salvavam no começo. Agora `T.meio` guarda o ponto (`aura`, `medo`, `dez`) e some no fim. Missão longa nova precisa de ponto de salvamento depois de cada cena. Aura (pedido da pessoa): uma vez por luta, 130 em todos (era 170 a cada dois turnos); no golpe pesado do Garra, corta o golpe e deixa tonto. Quando a aura voltar em outro capítulo, manter essa regra. Teste: `fotos/teste-garra.js URL cena opcao [cena depois da qual recarrega | certo]`.
 4. (feito) Vídeo do fim do capítulo 1: `cena/video/capitulo-1.mp4`, 19 s, tocado por `cena/filme.js` (`J.filme`) antes de `c1fim`, com botão de pular. A pessoa gerou e sonorizou no PC dela (Linux, RX 9070 XT, ComfyUI, Wan 2.2) com `cena/ferramentas/video/filmar.py`; o original está ao lado dele. Um vídeo por capítulo, do mesmo jeito.
 5. Depois, só quando ela pedir: capítulo 2; outras cenas do prólogo em manhwa (sugestão: a morte de Bran).
 
