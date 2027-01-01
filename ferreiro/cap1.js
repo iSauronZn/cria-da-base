@@ -127,5 +127,5 @@ window.CAP1 = (J, H) => {
   }
 
   const B2 = window.CAP1B(J, H, { L, GENTE, A, PL, ponto, vila, retrato });
-  return { L, GENTE, CENAS: [{ id: 'c1forja', roda: forja }, { id: 'c1treino', roda: treino }, { id: 'c1festa', roda: festa }, { id: 'c1heranca', roda: heranca }, { id: 'c1partida', roda: partida }, ...B2] };
+  return { L, GENTE, CENAS: [{ id: 'c1forja', roda: forja }, { id: 'c1treino', roda: treino }, { id: 'c1festa', roda: festa }, { id: 'c1heranca', roda: heranca }, { id: 'c1partida', roda: partida }, ...B2, ...window.CAP2(J, H, { L, GENTE, PL, ponto, retrato })] };
 };

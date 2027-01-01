@@ -17,15 +17,30 @@ window.VIAGEM = (() => {
     { a: 'estrada', b: 'bosque', d: 'M330 575 C270 560 220 580 185 575', dias: .5 }, { a: 'estrada', b: 'mina', d: 'M330 575 C420 560 500 560 575 545', dias: .5 },
     { a: 'cidade', b: 'corvaria', d: 'M405 765 C480 775 490 900 540 935', dias: 3 },
   ];
-  const rota = (de, para) => { const veio = { [de]: null }, fila = [de]; while (fila.length) { const x = fila.shift(); if (x === para) break; for (const k of CAM) { const o = k.a === x ? k.b : k.b === x ? k.a : 0; if (o && !(o in veio)) { veio[o] = { k, x }; fila.push(o); } } } if (!(para in veio)) return null; const p = []; for (let x = para; veio[x]; x = veio[x].x) p.unshift({ ...veio[x], para: x }); return { passos: p, dias: p.reduce((s, q) => s + q.k.dias, 0), de: p.length ? p[p.length - 1].x : de }; };
+  /* a capital por dentro: cada bairro é um mapa. Mesmo desenho de tela, outro papel (arte/mapa-cidade.webp) */
+  const BAI = {
+    entrada: { nome: 'O portão', x: 400, y: 1010, n: [400, 1076], tx: 'A fila, os guardas e a estrada.' },
+    mercado: { nome: 'Mercado', x: 400, y: 745, n: [400, 820], tx: 'Hospedaria, loja grande e boato.' },
+    guilda: { nome: 'Guilda', x: 185, y: 570, n: [185, 690], tx: 'O salão da guilda e o pátio de treino.' },
+    ferreiros: { nome: 'Rua dos ferreiros', curto: 'Ferreiros', x: 625, y: 560, n: [625, 690], tx: 'Fumaça, bigorna e a forja de Hadrik.' },
+    alto: { nome: 'Bairro alto', x: 400, y: 330, n: [400, 405], tx: 'Nobres, jardins e o portão do castelo.' },
+    baixo: { nome: 'Bairro baixo', x: 560, y: 830, n: [565, 925], tx: 'Casa torta, canal e gente que não faz pergunta.' },
+  };
+  const RUA = [
+    { a: 'entrada', b: 'mercado', d: 'M400 1010 L400 745', dias: .3 }, { a: 'mercado', b: 'guilda', d: 'M400 745 L400 580 L185 580', dias: .3 }, { a: 'mercado', b: 'ferreiros', d: 'M400 745 L400 580 L625 580', dias: .3 }, { a: 'mercado', b: 'alto', d: 'M400 745 L400 330', dias: .3 },
+    { a: 'guilda', b: 'alto', d: 'M185 580 L230 400 L400 330', dias: .3 }, { a: 'ferreiros', b: 'alto', d: 'M625 580 L600 420 L400 330', dias: .3 }, { a: 'ferreiros', b: 'baixo', d: 'M625 580 L560 830', dias: .3 },
+  ];
+  const rota = (de, para) => { const veio = { [de]: null }, fila = [de]; while (fila.length) { const x = fila.shift(); if (x === para) break; for (const k of de in BAI ? RUA : CAM) { const o = k.a === x ? k.b : k.b === x ? k.a : 0; if (o && !(o in veio)) { veio[o] = { k, x }; fila.push(o); } } } if (!(para in veio)) return null; const p = []; for (let x = para; veio[x]; x = veio[x].x) p.unshift({ ...veio[x], para: x }); return { passos: p, dias: p.reduce((s, q) => s + q.k.dias, 0), de: p.length ? p[p.length - 1].x : de }; };
   /* pedaço do desenho que aparece (x y largura altura, sempre 5:7). Nos próximos capítulos, abrir até 0 0 1000 1400 */
-  const VER = [0, 200, 800, 1120], px = x => (x - VER[0]) / VER[2] * 100 + '%', py = y => (y - VER[1]) / VER[3] * 100 + '%';
+  const MUNDO = { LUG, CAM, VER: [0, 200, 800, 1120], img: 'mapa.webp', w: 1000, h: 1400, nevoa: 1 }, CIDADE = { LUG: BAI, CAM: RUA, VER: [0, 0, 800, 1120], img: 'mapa-cidade.webp', w: 800, h: 1120 };
+  let P = MUNDO, VER = P.VER; const px = x => (x - VER[0]) / VER[2] * 100 + '%', py = y => (y - VER[1]) / VER[3] * 100 + '%';
   const el = (n, a, pai) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); pai?.append(e); return e; };
   let pino, folha, fecha = null, svg;
   const poe = (x, y) => { pino.style.left = px(x); pino.style.top = py(y); };
   function monta(o) {
+    P = o.cidade ? CIDADE : MUNDO; VER = P.VER; const { LUG, CAM } = P; $('mundo').querySelector('h2').textContent = o.cidade ? 'Corvária' : 'Mapa'; $('mundo').querySelector('.mm-ir').textContent = o.cidade ? 'Ir para lá' : 'Viajar';
     folha = $('mundo').querySelector('.mm-folha'); folha.replaceChildren(); svg = el('svg', { viewBox: VER.join(' '), 'aria-hidden': 'true' }, folha);
-    svg.innerHTML = '<defs><radialGradient id="mmF"><stop offset=".55" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><mask id="mmM"><rect width="1000" height="1400" fill="#fff"/><g></g></mask></defs><image href="arte/mapa.webp" width="1000" height="1400"/><image href="arte/mapa-nevoa.webp" width="1000" height="1400" mask="url(#mmM)"/>';
+    svg.innerHTML = '<defs><radialGradient id="mmF"><stop offset=".55" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><mask id="mmM"><rect width="1000" height="1400" fill="#fff"/><g></g></mask></defs><image href="arte/' + P.img + '" width="' + P.w + '" height="' + P.h + '"/>' + (P.nevoa ? '<image href="arte/mapa-nevoa.webp" width="1000" height="1400" mask="url(#mmM)"/>' : '');
     const furos = svg.querySelector('mask g'); for (const k in LUG) if (o.vistos[k]) el('circle', { cx: LUG[k].x, cy: LUG[k].y + 12, r: LUG[k].r * 1.25, fill: 'url(#mmF)' }, furos);
     for (const k of CAM) if (o.vistos[k.a] && o.vistos[k.b]) el('path', { d: k.d, fill: 'none', stroke: '#000', 'stroke-width': 90, 'stroke-linecap': 'round' }, furos);
     svg.append(el('path', { id: 'mmR', class: 'mm-rota', d: 'M0 0' }));
@@ -35,7 +50,7 @@ window.VIAGEM = (() => {
   }
   /* devolve o lugar escolhido, ou null. o: aqui, vistos, sabe, missao, foco, trava(k) → motivo ou '' */
   function abre(o) {
-    const k0 = $('mundo'); monta(o); k0.hidden = false; k0.classList.remove('mm-anda'); let sel = null; const ir = k0.querySelector('.mm-ir'), h = k0.querySelector('.mm-pe b'), p = k0.querySelector('.mm-pe p');
+    const k0 = $('mundo'); monta(o); const { LUG } = P; k0.hidden = false; k0.classList.remove('mm-anda'); let sel = null; const ir = k0.querySelector('.mm-ir'), h = k0.querySelector('.mm-pe b'), p = k0.querySelector('.mm-pe p');
     const marca = k => { sel = k; const l = LUG[k], v = o.vistos[k], t = o.trava(k), R = rota(o.aqui, k); folha.querySelectorAll('.mm-lug').forEach(b => b.classList.toggle('mm-sel', b.dataset.k === k)); h.textContent = l.nome + (k === o.aqui ? ' · você está aqui' : ''); p.textContent = (t || (v ? l.tx + (l.nv ? ` Nível ${l.nv} ou mais.` : '') : 'Você só ouviu falar. Da primeira vez, tem que ir andando.')) + (o.missao === k ? ' Sua missão está aqui.' : ''); ir.hidden = k === o.aqui || !v || !!t; $('mmR').setAttribute('d', ir.hidden ? 'M0 0' : R.passos.map(q => q.k.d).join(' ')); };
     folha.querySelectorAll('.mm-lug').forEach(b => b.onclick = () => { SOM.toca('tique'); marca(b.dataset.k); }); marca(o.foco || o.aqui); SOM.toca('papel'); (ir.hidden ? k0.querySelector('.mm-sai') : ir).focus({ preventScroll: true });
     const rola = k0.querySelector('.mm-rola'), y = (LUG[o.aqui].y - VER[1]) / VER[3] * folha.offsetHeight; rola.scrollTop = y - rola.clientHeight / 2;
@@ -44,5 +59,5 @@ window.VIAGEM = (() => {
   /* o pino anda pela estrada */
   const caminha = R => new Promise(ok => { const k0 = $('mundo'); k0.classList.add('mm-anda'); const P = R.passos.map(q => { const e = el('path', { d: q.k.d }), t = e.getTotalLength(); return { e, t, volta: q.k.b !== q.para, s: .55 + q.k.dias * .5 }; }); let i = 0, t0 = performance.now(), passo = 0; const q = ag => { if (k0.hidden) return ok(); const a = P[i]; if (!a) return ok(); const p = Math.min(1, (ag - t0) / 1000 / a.s), z = a.e.getPointAtLength(a.t * (a.volta ? 1 - p : p)); poe(z.x, z.y); if (ag - passo > 230) { passo = ag; SOM.toca('passo'); } if (p >= 1) { i++; t0 = ag; } requestAnimationFrame(q); }; requestAnimationFrame(q); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && fecha) { e.stopImmediatePropagation(); fecha(null); } }, true);
-  return { LUG, rota, abre, caminha, some: () => { $('mundo').hidden = true; }, get on() { return !!fecha; } };
+  return { LUG, BAI, rota, abre, caminha, some: () => { $('mundo').hidden = true; }, get on() { return !!fecha; } };
 })();

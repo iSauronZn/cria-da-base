@@ -12,6 +12,8 @@ window.INTERIOR = (() => {
       frente: [[330, [[[416, 262], [490, 226], [728, 290], [728, 440], [690, 445], [672, 395], [465, 352], [446, 352]]]], mesa(197, 500), mesa(515, 618)],
       fogo: [[272, 236, 1]], luzes: [[272, 220, 330, 'rgba(255,140,60,.42)'], [186, 455, 120, 'rgba(255,190,100,.3)'], [504, 573, 120, 'rgba(255,190,100,.3)'], [410, 80, 90, 'rgba(255,220,150,.22)']],
     },
+    guilda: { img: 'arte/int-guilda.webp' },
+    estalagem: { img: 'arte/int-estalagem.webp' },
   };
   const fotos = {}, carrega = n => fotos[n] || (fotos[n] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => { delete fotos[n]; r(null); }; i.src = SALAS[n].img; }));
   const em = (P, x, y) => { let d = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[i], [c, e] = P[j]; if (b > y !== e > y && x < (c - a) * (y - b) / (e - b) + a) d = !d; } return d; };
@@ -20,7 +22,7 @@ window.INTERIOR = (() => {
     const s = SALAS[n], img = await carrega(n); if (!img) return null; const k = s.k, p = ([x, y]) => [x * k, y * k];
     const livre = (x, y) => em(s.piso, x, y) && !s.mesas.some(([a, b, c, d]) => ((x - a) / c) ** 2 + ((y - b) / d) ** 2 < 1) && !s.tapa.some(([a, b, c, d]) => x > a && x < c && y > b && y < d);
     const objs = s.frente.map(([y, C]) => ({ t: 'recorte', x: s.w * k / 2, y: y * k, P: C.map(q => q.map(p)) })); const [zx, zy, zw, zh] = s.sai;
-    return { w: s.w * k, h: s.h * k, objs, gente: [], p, entra: p(s.entra), am: s.am, tm: s.tm, tom: s.tom, clima: 'poeira', nevoa: .08, grao: .04, fora: '#0b0709', fundo: 'vila', anda: (x, y) => livre(x / k, y / k), chao: (c, w, h) => { c.imageSmoothingQuality = 'high'; c.drawImage(img, 0, 0, w, h); },
+    return { w: s.w * k, h: s.h * k, objs, gente: [], p, entra: p(s.entra), lugar: s.lugar, am: s.am, tm: s.tm, tom: s.tom, clima: 'poeira', nevoa: .08, grao: .04, fora: '#0b0709', fundo: 'vila', anda: (x, y) => livre(x / k, y / k), chao: (c, w, h) => { c.imageSmoothingQuality = 'high'; c.drawImage(img, 0, 0, w, h); },
       brilho: (c, T) => { for (const [x, y, t] of s.fogo) ARTE.chama(c, x * k, y * k, t, T); }, luzes: s.luzes.map(([x, y, r, c]) => ({ x: x * k, y: y * k, r: r * k, c })), zona: { x: zx * k, y: zy * k, w: zw * k, h: zh * k, sempre: 1 } };
   }
   /* lugar sem figura própria (porta, lareira): só o ponto de tocar */
