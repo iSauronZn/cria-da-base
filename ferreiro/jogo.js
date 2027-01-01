@@ -157,7 +157,7 @@ const JOGO = (() => {
   /* ---------- luta por turnos ---------- */
   let B = null, fundoC = null, fundoK = '';
   const NOME_OP = { atacar: 'Atacar', golpes: 'Golpes', defender: 'Defender', falar: 'Falar', fugir: 'Fugir', lembrar: 'Lembrar', pocao: 'Beber poção', ferro: 'Segurar o ferro', aura: 'Aura' };
-  const GOLPES = [{ id: 'amplo', n: 'Corte amplo', c: 2, d: 'acerta todos' }, { id: 'quebra', n: 'Quebra-guarda', c: 2, d: 'fura o escudo e atordoa' }, { id: 'junto', n: 'Todos juntos', c: 3, d: 'o grupo inteiro em um só' }, { id: 'fio', n: 'Fio da morte', c: 4, d: 'um golpe só, quase sempre o último' }];
+  const GOLPES = [{ id: 'amplo', n: 'Corte amplo', c: 2, d: 'acerta todos' }, { id: 'quebra', n: 'Quebra-guarda', c: 2, d: 'fura o escudo e atordoa' }, { id: 'muro', n: 'Ninguém passa', c: 3, d: 'segura todos e devolve cada golpe' }, { id: 'junto', n: 'Todos juntos', c: 3, d: 'o grupo inteiro em um só' }, { id: 'fio', n: 'Fio da morte', c: 4, d: 'um golpe só, quase sempre o último' }];
   const VAGA = { 1: [[.75, 0]], 2: [[.62, -.045], [.86, .045]], 3: [[.57, -.075], [.87, -.045], [.72, .1]] };
   /* quem luta ao lado do herói: cfg.aliados = [{ nome, look, hp, f, fura, fraco }]. Age sozinho depois do jogador, apanha no lugar dele às vezes, e quem cai só levanta no fim */
   const LADO = [[.1, -.07], [.115, .075]], amigos = () => B.al.filter(a => a.hp > 0);
@@ -173,7 +173,7 @@ const JOGO = (() => {
   async function menu() {
     for (; ;) { const L = B.op.filter(o => B.tem.has(o)).map(o => ({ n: B.cfg.nomes?.[o] || NOME_OP[o], v: o, off: B.off?.has(o), aura: o === 'aura' })); if (L.length === 1) L[0].largo = 1; const a = await botoes(L);
       if (a === 'atacar') { const e = await escolheAlvo(); if (e) return { a, e }; continue; }
-      if (a === 'golpes') { const g = await botoes([...GOLPES.filter(g => g.id === 'junto' ? amigos().length : !B.cfg.golpes || B.cfg.golpes.includes(g.id)).map(g => ({ n: g.n, d: g.d + ' · ' + g.c + ' de fôlego', v: g, off: B.h.fol < g.c })), { n: 'Voltar', v: null }]); if (!g) continue; if (g.id === 'amplo') return { a: g.id, g }; const e = await escolheAlvo(); if (e) return { a: g.id, g, e }; continue; } return { a }; }
+      if (a === 'golpes') { const g = await botoes([...GOLPES.filter(g => g.id === 'junto' ? amigos().length : !B.cfg.golpes || B.cfg.golpes.includes(g.id)).map(g => ({ n: g.n, d: g.d + ' · ' + g.c + ' de fôlego', v: g, off: B.h.fol < g.c })), { n: 'Voltar', v: null }]); if (!g) continue; if (g.id === 'amplo' || g.id === 'muro') return { a: g.id, g }; const e = await escolheAlvo(); if (e) return { a: g.id, g, e }; continue; } return { a }; }
   }
   /* some uma opção do menu, na frente do jogador */
   async function someOpcao(k) { if (!B.tem.has(k)) return; B.tem.delete(k); const m = $('acoes'); m.hidden = false; m.replaceChildren(...B.op.filter(o => o === k || B.tem.has(o)).map(o => { const b = document.createElement('button'); b.disabled = true; b.innerHTML = '<span></span>'; b.firstChild.textContent = NOME_OP[o]; if (o === k) b.className = 'some'; return b; })); SOM.toca('golpe'); await espera(1.25); m.hidden = true; }
@@ -196,12 +196,14 @@ const JOGO = (() => {
     if (A.a === 'quebra') { await golpeia(A.e, B.forca * .9, { fura: 1 }); if (A.e.hp > 0) { A.e.i = 'tonto'; const [x, y] = pos(A.e); sobe(x, y - 84 * esc(), 'Tonto', '#e8d38a', 20); } }
     if (A.a === 'junto') { const L = amigos(); await golpeia(A.e, B.forca, { fura: 1 }); for (const a of L) if (A.e.hp > 0) await golpeia(A.e, a.f * 1.7, { fura: 1, q: a }); if (A.e.hp > 0) { A.e.i = 'tonto'; const [x, y] = pos(A.e); sobe(x, y - 84 * esc(), 'Tonto', '#e8d38a', 20); } }
     if (A.a === 'fio') { veuCor = '#0b070b'; await tween(.35, p => B.escuro = p * .7); await golpeia(A.e, B.forca * 3.2, { fura: 1 }); treme = 14; await tween(.3, p => B.escuro = .7 * (1 - p)); }
+    /* ninguém passa (lembrança da ponte): até a próxima vez, todos batem no herói, ele quase não sente e devolve cada golpe */
+    if (A.a === 'muro') { h.guarda = h.muro = 1; const [x, y] = pos(h); SOM.toca('escudo'); treme = 7; faisca(x + 20 * esc(), y - 38 * esc(), '#fff0c0', 26, 1.2); sobe(x, y - 84 * esc(), 'Ninguém passa', '#ffe08a', 24); await espera(.3); }
     if (A.a === 'defender') { h.guarda = 1; h.fol = Math.min(6, h.fol + 1); }
     painel(); await espera(.25);
   }
   /* a vez do grupo. fraco: prefere quem está mais ferido; os outros batem em quem o jogador bateu */
   async function ajudam(A) { if (A.a === 'junto') return; for (const a of amigos()) { const v = vivos(); if (!v.length) return; const e = a.fraco ? v.reduce((m, x) => x.hp < m.hp ? x : m) : v.includes(A.e) ? A.e : v.find(x => x.i !== 'guarda') || v[0]; await golpeia(e, a.f, { q: a, fura: a.fura }); } }
-  const quemApanha = () => { const L = amigos(); return L.length && Math.random() < .5 ? L[Math.random() * L.length | 0] : B.h; };
+  const quemApanha = () => { const L = amigos(); return !B.h.muro && L.length && Math.random() < .5 ? L[Math.random() * L.length | 0] : B.h; };
   async function noAmigo(e, a) {
     const s = esc(), i = e.i; if (['guarda', 'mira', 'tonto', 'parado', 'medo'].includes(i) || e.hp <= 0) return; const [ex, ey] = pos(e), [ax, ay] = pos(a), longe = i === 'tiro', dx = longe ? 0 : ax - ex + 46 * s, dy = longe ? 0 : ay - ey;
     await tween(.55, p => { e.ox = dx * suave(p); e.oy = dy * suave(p); }); e.golpe = 1; const d = Math.round((e.f || 14) * (i === 'pesado' ? 2 : longe ? 1.6 : .9)); SOM.toca('golpe'); treme = 6; a.hp -= d; a.dor = 1; tween(.35, p => a.dor = 1 - p); faisca(ax, ay - 38 * s, '#c0392b', 10); sobe(ax, ay - 70 * s, '−' + d, '#ffb08a', 22);
@@ -213,7 +215,7 @@ const JOGO = (() => {
     await tween(D, p => { e.ox = dx * suave(Math.min(1, p * 1.25)); e.oy = dy * suave(Math.min(1, p * 1.25)); if (B.ap) B.ap.p = p; }); if (pode && op.apara === 'tempo' && B.ap.t == null) await tween(.1, p => B.ap.p = 1 + p * .13);
     if (pode) ok = op.apara !== 'tempo' || (B.ap.t != null && B.ap.t > .76); B.ap = null; e.golpe = 1; let d = (e.f || 14) * (pes ? 2.6 : longe ? 2 : 1);
     if (ok) { SOM.toca('aco'); faisca(hx + 24 * s, hy - 38 * s, '#fff0c0', 26, 1.2); treme = 7; congela(.08); sobe(hx, hy - 78 * s, 'Aparou', '#ffe08a', 26); h.fol = Math.min(6, h.fol + 1); B.aparou++; tween(.2, p => h.golpe = Math.sin(p * 3.1) * .6).then(() => h.golpe = 0); if (!longe) { e.hp > 0 && await espera(.1); await fere(e, B.forca * .3, { fura: 1 }); } d = 0; }
-    else if (h.guarda) { d *= pes ? .2 : .25; SOM.toca('escudo'); treme = 4; faisca(hx + 20 * s, hy - 38 * s, '#cfd8e2', 10); } else { SOM.toca('golpe'); treme = pes ? 14 : 8; congela(pes ? .13 : .06); h.dor = 1; tween(.35, p => h.dor = 1 - p); faisca(hx, hy - 38 * s, '#c0392b', 12); }
+    else if (h.guarda) { d *= pes ? .2 : .25; if (h.muro) { tween(.2, p => h.golpe = Math.sin(p * 3.1) * .6).then(() => h.golpe = 0); await fere(e, B.forca * .7, { fura: 1 }); } SOM.toca('escudo'); treme = 4; faisca(hx + 20 * s, hy - 38 * s, '#cfd8e2', 10); } else { SOM.toca('golpe'); treme = pes ? 14 : 8; congela(pes ? .13 : .06); h.dor = 1; tween(.35, p => h.dor = 1 - p); faisca(hx, hy - 38 * s, '#c0392b', 12); }
     d = Math.round(d); if (d) { h.hp = Math.max(B.cfg.imortal ? 1 : -99, h.hp - d); sobe(hx, hy - 70 * s, '−' + d, '#ff8a78', 26); } painel(); await espera(.16); await tween(.26, p => { e.ox = dx * (1 - p); e.oy = dy * (1 - p); e.golpe = 1 - p; }); e.golpe = 0; if (e.hp <= 0) e.ox = 0;
   }
   /* cfg: fundo, heroi{nome,look,hp}, ini[], op[], forca, turno(r), acao(a), fim(), ondas(r), cai */
@@ -224,7 +226,7 @@ const JOGO = (() => {
     for (; ;) {
       r++; if (cfg.ondas) await cfg.ondas(r, B, (L) => { B.ini = B.ini.filter(e => e.hp > 0 || e.cai < 1).concat(); B.ini = L.map(novoIni); B.max = L.length; for (const e of B.ini) { const v = 160; e.ox = v; tween(.45, p => e.ox = v * (1 - suave(p))); } }); vivos().forEach(intento); recado(''); if (cfg.turno) await cfg.turno(r, B); if (cfg.fim && cfg.fim(r, B)) break;
       const A = await menu(); recado(''); if (['falar', 'fugir', 'lembrar', 'pocao', 'ferro', 'aura'].includes(A.a)) { await cfg.acao(A.a, r, B); painel(); if (B.fugiu) break; } else await executa(A); if (B.al.length && vivos().length) await ajudam(A); if (!vivos().length && !cfg.ondas) { venceu = true; break; } if (cfg.fim && cfg.fim(r, B, 1)) break;
-      for (const e of vivos()) { const z = quemApanha(); if (z !== B.h) { await noAmigo(e, z); continue; } if (e.i === 'pesado' && !B.h.guarda) { recado('Golpe pesado. Esse não dá para aparar.'); } await ataca(e); if (B.h.hp <= 0) break; } recado(''); B.h.guarda = 0; if (!vivos().length && !cfg.ondas) { venceu = true; break; }
+      for (const e of vivos()) { const z = quemApanha(); if (z !== B.h) { await noAmigo(e, z); continue; } if (e.i === 'pesado' && !B.h.guarda) { recado('Golpe pesado. Esse não dá para aparar.'); } await ataca(e); if (B.h.hp <= 0) break; } recado(''); B.h.guarda = B.h.muro = 0; if (!vivos().length && !cfg.ondas) { venceu = true; break; }
       if (B.h.hp <= 0) { if (cfg.cai) break; await tween(.6, p => B.h.cai = suave(p)); await espera(.5); const q = await escolha(null, cfg.queda || 'Bran cai. Mas não é aqui que a história dele termina.', ['Tentar de novo', 'Tentar com a defesa automática']); if (q) { op.apara = 'sozinho'; guardaOp(); } if (cfg.cheio) cfg.heroi.hp = cfg.heroi.max; await escurece(.3); inicia(); painel(); r = 0; await clareia(.3); continue; } B.h.fol = Math.min(6, B.h.fol + 1); painel();
     }
     const hpFim = B.h.hp; if (venceu) { await espera(.7); } if (!cfg.fica) { await escurece(.4); fechaLuta(volta); $('obj').hidden = objs; clima = cl; parts = []; SOM.clima(...somAntes); await clareia(.4); } return { venceu, r, hp: hpFim };

@@ -1,7 +1,7 @@
 /* Capítulo 1, parte 1: a casa. Cinzal, cem anos depois de Bran. J é o motor; H traz o que o prólogo já tem (mapa, gente, chão). */
 window.CAP1 = (J, H) => {
   const { diz, narra, escolha, cartao, escurece, clareia, espera, tween, objetiva, anda, vira, olha, quem, luta, recado } = J, A = 'cena/arte/', PL = H.L;
-  const L = {
+  const L = { inim: H.L.inim, inEsc: H.L.inEsc, /* soldados do prólogo, voltam na lembrança da ponte */
     teo: { boneco: 'teo', cab: '#7a4028', roupa: '#dccdb2', calca: '#4a3a30', esc: 1 }, nino: { boneco: 'nino', cab: '#2e211f', roupa: '#41618f', calca: '#33303c', esc: .78 },
     joaquim: { boneco: 'joaquim', cab: '#5b463a', barba: '#5b463a', roupa: '#39513f', calca: '#33302e', esc: 1.05 }, marta: { boneco: 'marta', cab: '#8d4a2c', longo: 1, roupa: '#6e2434', saia: '#571c2a' },
     tobias: { boneco: 'tobias', corte: 'careca', barba: '#e6e0da', roupa: '#6a4a34', calca: '#4a3a30' }, dorran: { boneco: 'dorran', corte: 'careca', roupa: '#7a2630', ombro: '#59616d', calca: '#2e2a30', esc: 1.06 },

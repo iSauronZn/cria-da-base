@@ -44,9 +44,11 @@ window.CAP1B = (J, H, { L, GENTE, A, PL, ponto, vila, retrato }) => {
      Moeda, material e receita não mudam; luta da história e missão não passam `faixa` e pagam inteiro */
   const FAIXA = { estrada: { faixa: 3, sub: 'Nível 1 a 3' }, bosque: { faixa: 6, sub: 'Nível 2 a 6' }, mina: { faixa: 8, sub: 'Nível 4 a 8' } };
   const rende = f => f ? [1, .5, .25][Math.max(0, t().nv - f)] ?? 0 : 1;
+  /* o que Téo herdou de Bran até agora */
+  const golpesDe = () => ['quebra', ...(t().m9 ? ['amplo'] : []), ...(t().m15 ? ['muro'] : [])];
   async function briga(tipos, nv, o = {}) {
     const T = t(), B0 = tipos.map(k => INI[k](nv)), op = ['atacar', ...(T.nv >= 5 ? ['golpes'] : []), 'defender', ...(T.pocao ? ['pocao'] : []), ...(o.serio ? [] : ['fugir'])]; let fugiu = 0; ficha();
-    const R = await luta({ fundo: o.fundo || 'bosque', tm: 'tenso', clima: o.clima ?? 'folha', forca: forca(), op, golpes: T.m9 ? ['quebra', 'amplo'] : ['quebra'], cheio: 1, queda: o.queda || 'Téo cai. A estrada é assim com quem anda sozinho.', nomes: { pocao: `Beber poção (${T.pocao})` }, heroi: HEROI(), ini: B0, aliados: o.aliados,
+    const R = await luta({ fundo: o.fundo || 'bosque', tm: 'tenso', clima: o.clima ?? 'folha', forca: forca(), op, golpes: golpesDe(), cheio: 1, queda: o.queda || 'Téo cai. A estrada é assim com quem anda sozinho.', nomes: { pocao: `Beber poção (${T.pocao})` }, heroi: HEROI(), ini: B0, aliados: o.aliados,
       acao: async (a, n, B) => { if (a === 'fugir') { fugiu = 1; B.fugiu = 1; SOM.toca('passo'); await tween(.4, p => B.h.ox = -160 * p); return; } T.pocao--; B.h.hp = Math.min(B.h.max, B.h.hp + Math.round(B.h.max * .5)); SOM.toca('ok'); B.cfg.nomes.pocao = `Beber poção (${T.pocao})`; if (!T.pocao) B.tem.delete('pocao'); await espera(.4); }, ...o.cfg });
     T.hp = Math.min(maxHp(), Math.max(1, R.hp) + (fugiu ? 0 : maxHp() * .2)); ficha(); if (fugiu) return false; const mat = {}; let xp = 0, m = 0; for (const e of B0) { xp += e.xp + nv * 2; m += e.m; for (const k in e.mat) mat[k] = (mat[k] || 0) + e.mat[k]; } const k = rende(o.faixa); xp = Math.round(xp * k); J.F.c2 && J.ferr.matou?.(tipos); contaLobos(tipos.filter(k => k === 'lobo').length); if (k < 1 && T.nv < TETO()) T.avisa = [T.avisa, k ? 'Lugar fácil, ensina pouco.' : 'Este lugar não ensina mais nada a Téo.'].filter(Boolean).join(' '); if (!o.semGanho) { await ganha(xp, m, mat); await larga(tipos, o.serio); } return true;
   }
@@ -400,6 +402,6 @@ window.CAP1B = (J, H, { L, GENTE, A, PL, ponto, vila, retrato }) => {
     const g = J.F.pai === 'cobrou'; await diz('teo', g ? 'É a segunda vez que você me manda embora.' : 'Eu sei, pai. Eu sei.', 'triste'); await diz('joaquim', g ? 'E as duas vezes eu queria que fosse eu.' : 'Eu nunca vou saber viver com isso.', 'triste'); await narra('Ninguém comemora. Alguém começa a jogar água no fogo.'); await escurece(1.2); T.nv = 10; T.xp = 0; T.meio = 'dez'; J.salva(); } J.veu = 1; await cartao('Nível 10', 'Você segura um pedaço da espada de Bran. Faltam seis.', 2.6);
     if (!await J.cena('c1capital')) { await narra('Na estrada, o ferro puxa para um lado, como se chamasse os outros pedaços.'); await narra('No terceiro dia, aparece a capital.'); } delete T.meio; J.vai('c1fim');
   }
-  J.ferr = { INI, CAI, solta, colhe, caixa, briga, terra, ondeEstava, peca, forja, REC, t, maxHp, forca, HEROI, lista, ficha, ganha, mochila, aprende, rio, ponte, brilha, noRio, saida, enfeita };   /* o que o capítulo 2 aproveita */
+  J.ferr = { golpesDe, INI, CAI, solta, colhe, caixa, briga, terra, ondeEstava, peca, forja, REC, t, maxHp, forca, HEROI, lista, ficha, ganha, mochila, aprende, rio, ponte, brilha, noRio, saida, enfeita };   /* o que o capítulo 2 aproveita */
   return [{ id: 'c1mundo', roda: mundo }, { id: 'c1memoria', roda: memoria }, { id: 'c1volta', roda: volta }, { id: 'c1garra', roda: garra }, { id: 'c1preco', roda: preco }, { id: 'c1fim', roda: async () => { await J.filme('cena/video/capitulo-1.mp4'); J.fim('Fim do capítulo 1', 'Téo tem um pedaço da espada e um irmão que não sabe mais quem ele é. A capital já abre as portas. O resto do capítulo 2 está sendo feito.', 'c2mundo'); } }];
 };
