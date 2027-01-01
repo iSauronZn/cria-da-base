@@ -47,9 +47,11 @@ Regra de itens por capítulo e por área (pedido da pessoa, vale do capítulo 2 
 - Como fazer (confirmado pela pessoa): cada área tem faixa de nível e lista própria de receitas e materiais; quem passou muito da faixa ganha menos experiência e não acha receita nova ali; material de área antiga continua servindo; a melhor receita da área fica com chefe ou masmorra, não com bicho comum; cada capítulo tem um nível máximo (`TETO`), para a caça não quebrar a história.
 - Hoje, no capítulo 1, a receita depende do bicho (`CAI`), não da área. O teto de nível 9 já segura a caça.
 
-Lendário (pedido da pessoa: tem que existir e ser muito difícil; como, ainda em aberto). Proposta nossa: poucos no jogo inteiro, do capítulo 3 em diante, nunca de bicho comum. Receita rasgada em partes guardadas por chefes de masmorra de capítulos diferentes, material único de missão de posto alto da guilda, e martelada perfeita na forja; errar não perde o material único. A espada de Bran é da história, todo mundo monta, e não conta como lendário de caça.
+Lendário (fechado com a pessoa: tem que existir e ser muito difícil): poucos no jogo inteiro, do capítulo 3 em diante, nunca de bicho comum. Receita rasgada em partes guardadas por chefes de masmorra de capítulos diferentes, material único de missão de posto alto da guilda, e martelada perfeita na forja; errar não perde o material único. A espada de Bran é da história, todo mundo monta, e não conta como lendário de caça.
 
 Guilda em todos os capítulos (pedido da pessoa): abre no capítulo 2 e continua ativa até o fim; quem está lá na frente precisa ter motivo para voltar à capital e às áreas antigas. Todas as missões do resto do jogo devem ser pensadas com isso. Proposta nossa: são 7 postos (F a S) para os capítulos 2 a 7, então sobe um por capítulo, mais ou menos; a prova de posto é só na sede; contratos mandam para áreas antigas com inimigo e prêmio do nível atual (a regra de ganhar menos experiência em área antiga vale para a caça solta, não para contrato). Ponto a resolver no roteiro: depois do capítulo 4 a coroa sabe quem é Téo, então é preciso um motivo para a guilda continuar aberta para ele.
+
+Esquema do capítulo 2: seção “Capítulo 2 em detalhe (proposta)” do roteiro (Claude Doc), com partes, bairros, interiores, missões, postos, áreas de caça e o que falta decidir. Espera a aprovação da pessoa; nada foi montado no jogo.
 
 ## Falta, nesta ordem
 1. (feito) Arma nas mãos na luta: ver "Pronto".
