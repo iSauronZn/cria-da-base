@@ -182,7 +182,7 @@ window.CAP2 = (J, H, { L, GENTE, PL, ponto, retrato }) => {
     await VIAGEM.caminha(VIAGEM.rota(aqui, k)); await escurece(.3); VIAGEM.some(); c2.b = k === 'pedreira' ? 'pedreira' : 'entrada'; c2.de = 'sul'; await entra();
   }
   async function mapa() {
-    if (s().b === 'pedreira') return mundoFora(); if (['esgoto', 'gal1', 'gal2'].includes(s().b)) { recado('Daqui de baixo não dá para ver nada. A saída fica ao sul.'); return espera(2.6).then(() => recado('')); } const c2 = s(), a = alvoDe(); J.heroi.rota = null; J.heroi.anda = false; const sabe = Object.fromEntries(Object.keys(VIAGEM.BAI).map(k => [k, 1])); const k = await VIAGEM.abre({ cidade: 1, aqui: c2.b, vistos: c2.vistos, sabe, missao: ['pedreira', 'gal1', 'gal2'].includes(a?.[0]) ? 'entrada' : a?.[0] === 'esgoto' ? 'baixo' : a?.[0], trava: k => c2.p === 0 && k !== 'entrada' ? 'Primeiro, a fila do portão.' : '' }); if (!k) return;
+    if (s().b === 'pedreira') return mundoFora(); if (['esgoto', 'gal1', 'gal2'].includes(s().b)) { recado('Dentro de masmorra não dá para viajar. Volte até a saída.'); return espera(2.6).then(() => recado('')); } const c2 = s(), a = alvoDe(); J.heroi.rota = null; J.heroi.anda = false; const sabe = Object.fromEntries(Object.keys(VIAGEM.BAI).map(k => [k, 1])); const k = await VIAGEM.abre({ cidade: 1, aqui: c2.b, vistos: c2.vistos, sabe, missao: ['pedreira', 'gal1', 'gal2'].includes(a?.[0]) ? 'entrada' : a?.[0] === 'esgoto' ? 'baixo' : a?.[0], trava: k => c2.p === 0 && k !== 'entrada' ? 'Primeiro, a fila do portão.' : '' }); if (!k) return;
     const R = VIAGEM.rota(c2.b, k); await VIAGEM.caminha(R); await escurece(.3); VIAGEM.some(); c2.b = k; c2.de = DE[k][R.de] || DE[k]['*']; await entra();
   }
   $('mapab').addEventListener('click', () => { if (J.estado.livre && !J.estado.pausado && J.estado.cena === 'c2mundo') J.roda(mapa); });
@@ -191,18 +191,18 @@ window.CAP2 = (J, H, { L, GENTE, PL, ponto, retrato }) => {
      s().ct = { id, n } o contrato na mão; s().ctn quantos entregou; s().cf[id] quantas vezes fez cada um; s().ajuda[id] = 1 quem ficou devendo uma a Téo (volta no capítulo 4).
      mata: [tipo, quantos], junta: [material, quantos], leva: [nome da pessoa no bairro]. Prêmio: o nível de Téo soma na experiência */
   Object.assign(X.INI, {
-    ratao: n => ({ nome: 'Rato de pedreira', look: { ...L.rato, esc: (L.rato.esc || 1) * 1.25 }, hp: 84 + n * 12, f: 12 + n, at: ['corte', 'corte', 'pesado'], xp: 24, m: 3, mat: { couro: 1 } }),
-    lobo2: n => ({ nome: 'Lobo da serra', look: { ...L.lobo, esc: (L.lobo.esc || 1) * 1.12 }, hp: 92 + n * 12, f: 13 + n, at: ['corte', 'pesado', 'corte'], xp: 26, m: 0, mat: { couro: 2 } }),
-    ladrao: n => ({ nome: 'Ladrão de pedra', look: { ...L.saq, arma: 'curta' }, hp: 108 + n * 14, f: 14 + n, at: ['corte', 'guarda', 'pesado', 'corte'], xp: 32, m: 10, mat: { aco: 1 } }),
-      ratoe: n => ({ nome: 'Rato do canal', look: { ...L.rato, esc: (L.rato.esc || 1) * 1.18 }, hp: 118 + n * 14, f: 16 + n, at: ['corte', 'pesado', 'corte'], xp: 32, m: 4, mat: { couro: 2 } }),
-    canal: n => ({ nome: 'Homem do canal', look: { ...L.saq, arma: 'curta' }, hp: 146 + n * 16, f: 18 + n, at: ['guarda', 'corte', 'pesado', 'corte'], xp: 42, m: 14, mat: { aco: 1 } }),
+    ratao: n => ({ nome: 'Rato de pedreira', look: { ...L.rato, esc: (L.rato.esc || 1) * 1.25 }, hp: 84 + n * 12, f: 15 + n, at: ['corte', 'corte', 'pesado'], xp: 24, m: 3, mat: { couro: 1 } }),
+    lobo2: n => ({ nome: 'Lobo da serra', look: { ...L.lobo, esc: (L.lobo.esc || 1) * 1.12 }, hp: 92 + n * 12, f: 16 + n, at: ['corte', 'pesado', 'corte'], xp: 26, m: 0, mat: { couro: 2 } }),
+    ladrao: n => ({ nome: 'Ladrão de pedra', look: { ...L.saq, arma: 'curta' }, hp: 108 + n * 14, f: 18 + n, at: ['corte', 'guarda', 'pesado', 'corte'], xp: 32, m: 10, mat: { aco: 1 } }),
+      ratoe: n => ({ nome: 'Rato do canal', look: { ...L.rato, esc: (L.rato.esc || 1) * 1.18 }, hp: 118 + n * 14, f: 20 + n, at: ['corte', 'pesado', 'corte'], xp: 32, m: 4, mat: { couro: 2 } }),
+    canal: n => ({ nome: 'Homem do canal', look: { ...L.saq, arma: 'curta' }, hp: 146 + n * 16, f: 22 + n, at: ['guarda', 'corte', 'pesado', 'corte'], xp: 42, m: 14, mat: { aco: 1 } }),
   }); Object.assign(X.CAI, { ratao: 'grosso', lobo2: 'grosso', ladrao: 'pedreira', ratoe: 'canal', canal: 'canal' });
-  X.INI.mae = () => ({ nome: 'Rata branca', look: { bicho: 'rata', alt: 92, esc: 1 }, hp: Math.round(X.forca() * 15), f: 24, at: ['corte', 'pesado', 'guarda', 'corte'], xp: 180, m: 0, mat: { couro: 8 } });
-  X.INI.aranha = n => ({ nome: 'Aranha das galerias', look: { bicho: 'aranha', alt: 56, esc: 1 }, hp: 168 + n * 18, f: 20 + n, at: ['corte', 'pesado', 'corte'], xp: 52, m: 0, mat: { couro: 2 } });
-  X.INI.ladfe = n => ({ nome: 'Ladrão de ferro', look: { ...L.saq, arma: 'lanca' }, hp: 184 + n * 18, f: 21 + n, at: ['corte', 'guarda', 'corte', 'pesado'], xp: 58, m: 18, mat: { aco: 2 } }); Object.assign(X.CAI, { aranha: 'teia', ladfe: 'teia' });
-  X.INI.batedor = () => ({ nome: 'O Batedor', look: { bicho: 'batedor', alt: 112, esc: 1 }, hp: Math.round(X.forca() * 20), f: 27, at: ['corte', 'corte', 'pesado', 'guarda'], xp: 260, m: 0, mat: { aco: 6 } });
-  X.INI.cobra = () => ({ nome: 'O cobrador', look: { ...L.saq, arma: 'espada', esc: 1.12 }, hp: Math.round(X.forca() * 13), f: 25, at: ['corte', 'guarda', 'pesado', 'corte'], xp: 190, m: 60, mat: { aco: 3 } });
-  X.INI.alug = () => ({ nome: 'Homem de aluguel', look: { ...L.saq, arma: 'curta' }, hp: Math.round(X.forca() * 4), f: 17, at: ['corte', 'guarda', 'corte'], xp: 45, m: 15, mat: {} });
+  X.INI.mae = () => ({ nome: 'Rata branca', look: { bicho: 'rata', alt: 92, esc: 1 }, hp: Math.round(X.forca() * 15), f: 43, at: ['corte', 'pesado', 'guarda', 'corte'], xp: 180, m: 0, mat: { couro: 8 } });
+  X.INI.aranha = n => ({ nome: 'Aranha das galerias', look: { bicho: 'aranha', alt: 56, esc: 1 }, hp: 168 + n * 18, f: 25 + n, at: ['corte', 'pesado', 'corte'], xp: 52, m: 0, mat: { couro: 2 } });
+  X.INI.ladfe = n => ({ nome: 'Ladrão de ferro', look: { ...L.saq, arma: 'lanca' }, hp: 184 + n * 18, f: 26 + n, at: ['corte', 'guarda', 'corte', 'pesado'], xp: 58, m: 18, mat: { aco: 2 } }); Object.assign(X.CAI, { aranha: 'teia', ladfe: 'teia' });
+  X.INI.batedor = () => ({ nome: 'O Batedor', look: { bicho: 'batedor', alt: 112, esc: 1 }, hp: Math.round(X.forca() * 20), f: 48, at: ['corte', 'corte', 'pesado', 'guarda'], xp: 260, m: 0, mat: { aco: 6 } });
+  X.INI.cobra = () => ({ nome: 'O cobrador', look: { ...L.saq, arma: 'espada', esc: 1.12 }, hp: Math.round(X.forca() * 13), f: 34, at: ['corte', 'guarda', 'pesado', 'corte'], xp: 190, m: 60, mat: { aco: 3 } });
+  X.INI.alug = () => ({ nome: 'Homem de aluguel', look: { ...L.saq, arma: 'curta' }, hp: Math.round(X.forca() * 4), f: 23, at: ['corte', 'guarda', 'corte'], xp: 45, m: 15, mat: {} });
   const CT = {
     ratos: { n: 'Ratos na pedreira', de: 'o mestre da pedreira', h: 'Os ratos roem a corda do guindaste. Na semana passada uma pedra caiu a um palmo de um aprendiz.', d: 'Derrube os ratos da Pedreira Real.', mata: ['ratao', 6, 'Ratos'], xp: 95, m: 45, fim: 'O mestre mandou a corda roída de lembrança. Pendurei na porta.' },
     remedio: { n: 'Remédio para o bairro baixo', de: 'o boticário', h: 'Uma mulher do bairro baixo pediu remédio para febre. Nenhum entregador quis atravessar o canal.', d: 'Leve o vidro para a mulher, no bairro baixo.', leva: 'a mulher', xp: 80, m: 25, fim: 'O boticário achou que o vidro ia sumir no caminho. Ele me deve uma caneca.' },
