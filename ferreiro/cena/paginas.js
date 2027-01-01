@@ -204,5 +204,12 @@ const PAGINAS = (() => {
     { id: 'capital', h: 1550, vao: 110, inc: [-20, -20], vem: 'cima', som: [[.2, 'S', 'vento']], primeira: 1.2, falas: [['caixa', 400, 120, 'No terceiro dia, apareceu a capital.']], cauda: 2.4, cam: ilu('capital', [.5, .66, 1.35], [.5, .45, 1.02], 5) },
     { id: 'justo', h: 900, vao: 130, inc: [-30, 30], vem: 'esq', papel: '#141a26', ...pancada(.2), falas: [['caixa', 440, 800, 'Em cada praça, uma estátua de Edric, o Justo.']], cauda: 2, cam: s => [{ img: 'capital', x: .5, y: .2, z: 2, cinza: .5, claro: .8 }, { fig: 'edric-frente', x: .5, y: mis(.44, .36, fx(s, 0, 5)), z: mis(1.75, 1.6, fx(s, 0, 5)), cinza: 1, tom: '#b4bac4' }] },
   ] };
-  return { porta, c1forja, c1marca, c1festa, c1heranca, c1nega, c1jura, c1ferradura, c1portao, c1sonho, c1memoria, c1aura, c1medo, c1capital };
+  /* O nome riscado: a manhã em que o nome do Beno aparece no quadro */
+  const c2riscado = { quadros: () => [
+    { id: 'caneca', h: 800, vao: 0, inc: [0, -35], vem: 'sonho', papel: '#14161c', foco: [60, 1], primeira: 1.6, som: [[0, 'M', 'espera']], falas: [['caixa', 330, 110, 'De manhã, sobrou uma caneca na pia.']], cauda: 1.2, cam: ilu('risc-caneca', [.4, .45, 1.2], [.6, .55, 1.35], 6, { cinza: .2 }) },
+    { id: 'olho', h: 420, inc: [-35, 35], vem: 'dir', dura: 2.2, papel: '#1c1a20', cam: s => gente('teo', 'noite', s, { z: 1.7 }) },
+    { id: 'quadro', h: 1420, vao: 110, inc: [-20, -30], vem: 'cima', papel: '#0b0609', primeira: 1.9, som: [[.2, 'S', 'papel'], [1.5, 'S', 'risco']], treme: [[1.5, 9]], falas: [['caixa', 420, 120, 'Doze riscos no quadro.'], ['caixa', 620, 1290, 'O último ainda escorria.', , 1.2]], cauda: 1.8, cam: s => [{ img: 'risc-quadro', x: .5, y: mis(.34, .52, fx(s, 0, 5)), z: mis(1.1, 1.7, fx(s, .4, 6)) }] },
+    { id: 'beno', h: 780, vao: 150, inc: [-30, 30], vem: 'soco', papel: '#0b0609', ...pancada(.1), primeira: 1, falas: [['caixa', 500, 680, 'Beno.']], cauda: 2, cam: s => gente('teo-choque', 'noite', s, { z: 1.2 }) },
+  ] };
+  return { porta, c1forja, c1marca, c1festa, c1heranca, c1nega, c1jura, c1ferradura, c1portao, c1sonho, c1memoria, c1aura, c1medo, c1capital, c2riscado };
 })();
