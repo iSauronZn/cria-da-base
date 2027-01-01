@@ -63,6 +63,12 @@ A capital já está no link público (versão 1798816821-c763): chegada, mercado
 
 **Prova da guilda pronta** (`brask()` e `prova()` em `cap2.js`, `c2.p` 3 → 4): conversa no salão, pátio do bairro da guilda como palco, luta contra o Corin no fundo `patio` (`cidade/patio.py`), pose de espada do Corin (`cidade/corin_luta.py`, tirada da pose do Téo). Guarda `c2.licao` (`mao` ou `pressa`) para o que o Corin aprende, e `c2.espera` (disse a Brask que tem alguém em casa). `TETO()` é 19 no capítulo 2. Teste: `fotos/teste-prova.js URL mao|pressa`. Próximo: a cena do Hadrik (ele reconhece a dobra da arma), depois contratos e Corin como companheiro. Portas que ainda não abrem: Hadrik, oficina vazia, taverna, esgoto, castelo.
 
+**Cena do Hadrik pronta** (`hadrik()`, `mestre()`, `bigorna()` e `SALA.hadrik` em `cap2.js`; `c2.p` 4 → 5): ele reconhece a mão de Bran na emenda da arma, Téo bate contando e pula o quatro. Receitas novas `guilda` e `couraca` (`c2: 1` em `REC`, `cap1b.js`). `forja(o)` e `peca(p, voz)` agora servem a qualquer mestre. Pintura: `interiores/forja-hadrik.png` (FLUX.2 sobre a hospedaria de Valdaço, marcas de cruz dos escudos apagadas). Falta o desenho rasgado do lendário e a missão “O cabo do avô”. Teste: `fotos/teste-hadrik.js`. Próximo: contratos da guilda e Corin como companheiro.
+
+**Salvar (pedido da pessoa):** botão na pausa grava na hora e só diz “na sua conta” quando a nuvem confirma; três vagas (`-v1` a `-v3`, e `data/users/<id>/vagas` na nuvem); no mapa aberto guarda a posição (`F.pos`, usada uma vez por `ondeEstava`); no meio de cena vale o último ponto salvo. Quem é de fora da organização dona continua só com aparelho, vagas e código.
+
+**Menu de missões (pedido da pessoa):** botão Missões (tecla J), `missoes()` em `cap1b.js` e `MIS` em `cap2.js`. Toda missão nova precisa de nome, história (`h`), o que fazer (`d`) e contador (`c`: `[nome, quanto tem, de quanto]`) quando for de matar ou juntar. Teste dos dois: `fotos/teste-missoes.js`.
+
 ## Falta, nesta ordem
 1. (feito) Arma nas mãos na luta: ver "Pronto".
 2. (feito) Morador de Valdaço, dois mineiros e o Bran jovem da memória no estilo novo (`p-morador`, `p-mina1`, `p-mina2`, `jovem2`), montados por `cena/ferramentas/rostos/povo2.py`. O prólogo continua com os desenhos antigos `h1`, `h2` e `jovem`.
