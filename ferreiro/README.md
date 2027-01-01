@@ -17,4 +17,5 @@ O jogo salva no navegador no começo de cada cena (`ferreiro-prologo-1`). As esc
 - Passar as outras cenas importantes para manhwa, uma por vez
 - Um vídeo curto em estilo anime no encerramento de cada capítulo (gerado no PC de quem dirige o jogo). O do capítulo 1 está pronto: `cena/video/`, tocado por `cena/filme.js`
 - `viagem.js`: mapa do mundo e viagem rápida. Lugar novo: uma linha em `LUG` e outra em `CAM`
+- `interiores.js`: lugares fechados (hospedaria). Sala nova: uma pintura em `arte/` e uma entrada em `SALAS`
 - `nuvem.js`: jogo guardado na conta do Claude e código do jogo para copiar e colar
