@@ -5,6 +5,7 @@ def corta(n):
     I=cv2.imread(n).astype('float32'); h,w=I.shape[:2]; d=255-I.min(2); m=np.zeros((h+2,w+2),'uint8'); q=(d<26).astype('uint8')*255; b=cv2.copyMakeBorder(q,1,1,1,1,cv2.BORDER_CONSTANT,value=255); k=np.zeros((h+4,w+4),'uint8'); cv2.floodFill(b,k,(0,0),128); fora=(b[1:-1,1:-1]==128)
     dentro=(~fora).astype('uint8'); t,L,S,_=cv2.connectedComponentsWithStats(dentro); dentro=(L==1+np.argmax(S[1:,4])).astype('uint8'); borda=cv2.dilate(1-dentro,np.ones((3,3),'uint8'))*dentro
     a=dentro.astype('float32'); a[borda>0]=np.clip(d[borda>0]/170,.0,1); C=I.copy(); z=borda>0; C[z]=((I[z]-255*(1-a[z][:,None]))/np.maximum(a[z][:,None],.05)).clip(0,255)
+    if 'portao' in n: o=cv2.GaussianBlur(((d<60)&(dentro>0)).astype('float32'),(0,0),1.1)[...,None]; o=np.minimum(1,o*1.6); C=C*(1-o)+np.float32([26,20,24])*o   # branco atrás da grade
     C=C*np.float32([.97,.93,.92]); R=np.dstack([C,a*255]); y,x=np.where(a>.1); R=R[y.min():y.max()+1,x.min():x.max()+1]
     if 'muro' in n: R=R[:,int(R.shape[1]*.03):int(R.shape[1]*.97)]
     return R
