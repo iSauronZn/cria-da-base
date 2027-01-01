@@ -56,7 +56,7 @@ const BONECOS = (() => {
       else { const a = m[lado ? 'l' : 'f'], [x, y, w, h] = a.r, y1 = Math.round(h * .7), b = h - y1, z = .42; c.scale(u, u); c.drawImage(i, x, y + y1, w, b, -a.x - w * .04, -b * z, w * 1.08, b * z); c.drawImage(i, x, y, w, y1 + 3, -a.x, -b * z - y1, w, y1 + 3); }
       c.restore(); return;
     }
-    if (o.luta && m.p) {
+    if (o.luta && (m.p || folhas[nome(k) + '-luta']?.ok && M[nome(k) + '-luta']['p-' + k.arma])) {
       const g = Math.min(1, o.golpe || 0);
       /* pose com a arma já desenhada nas mãos (folha <nome>-luta): guarda ou golpe, sem colar nada por cima */
       const A = folhas[nome(k) + '-luta'], ma = A?.ok && M[nome(k) + '-luta'];

@@ -61,7 +61,7 @@ Bairros pintados pela pessoa e já no jogo: mercado, guilda, ferreiros, alto e b
 
 A capital já está no link público (versão 1798816821-c763): chegada, mercado pintado, salão da guilda, hospedaria.
 
-Próximo: a prova com Brask contra Corin, Hadrik, e destravar o nível (`TETO` em `cap1b.js` ainda é 9). Portas que ainda não abrem: Hadrik, oficina vazia, taverna, esgoto, castelo.
+**Prova da guilda pronta** (`brask()` e `prova()` em `cap2.js`, `c2.p` 3 → 4): conversa no salão, pátio do bairro da guilda como palco, luta contra o Corin no fundo `patio` (`cidade/patio.py`), pose de espada do Corin (`cidade/corin_luta.py`, tirada da pose do Téo). Guarda `c2.licao` (`mao` ou `pressa`) para o que o Corin aprende, e `c2.espera` (disse a Brask que tem alguém em casa). `TETO()` é 19 no capítulo 2. Teste: `fotos/teste-prova.js URL mao|pressa`. Próximo: a cena do Hadrik (ele reconhece a dobra da arma), depois contratos e Corin como companheiro. Portas que ainda não abrem: Hadrik, oficina vazia, taverna, esgoto, castelo.
 
 ## Falta, nesta ordem
 1. (feito) Arma nas mãos na luta: ver "Pronto".
