@@ -18,7 +18,8 @@ D['sela-luta']={n:{'r':[x,0,q.shape[1],q.shape[0]],'x':round((c-o)*k,1),'pe':q.s
 for n in ('sela','corin'):
     if not os.path.exists(G+n+'-l.png'): continue
     F=cv2.imread(R0+'arte/'+n+'.webp',-1).astype('float32'); w=D[n]['f']['r'][2]; F=F[:300,:w]; L=[F]
-    for z in 'lc': q=tira(n+'-'+z)[0][0]; L.append(muda(q,300/q.shape[0]))
+    for z in 'lc':
+        q=tira(n+'-'+z)[0][0]; q=muda(q,300/q.shape[0]); q[...,:3]*=.78 if n=='corin' else 1; L.append(q)   # o Corin saiu mais claro que o desenho de frente
     O,X=folha(L); grava(n,O)
     for z,x,q in zip('lc',X[1:],L[1:]):
         h,W=q.shape[:2]; pe=np.where(q[int(h*.93):,:,3].max(0)>120)[0]; perna=np.where(q[int(h*(.86 if n=='sela' else .76)):,:,3].max(0)>120)[0]; cen=float(np.average(np.arange(W),weights=q[:int(h*.5),:,3].sum(0))); ref=D[n]['f']
