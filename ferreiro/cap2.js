@@ -387,7 +387,7 @@ window.CAP2 = (J, H, { L, GENTE, PL, ponto, retrato }) => {
      c2.mem: 1 depois da primeira cena, 2 depois da primeira metade da luta; some no fim. T.m15 = 1 ensina "Ninguém passa" */
   const podeLembrar = () => { const c2 = s(); return !X.t().m15 && (c2.p >= 9 || X.t().nv >= 15 && c2.p === 8 && !c2.e); };
   const alvoM = () => s().p >= 9 && !X.t().m15 && !temCt() ? ['baixo', 0, 0, 'Olhe a ponte do canal, no bairro baixo', 'ponte'] : null;
-  const JOV = { bicho: 'bran-ponte', alt: 74, esc: 1 }, BRANP = (hp = 260) => ({ nome: 'Bran', look: JOV, hp, max: 260, fol: 5, olhos: 'cena/arte/bran-frente.webp', olhosY: .315 });
+  const JOV = { bicho: 'bran-ponte', alt: 88, esc: 1 }, BRANP = (hp = 260) => ({ nome: 'Bran', look: JOV, hp, max: 260, fol: 5, olhos: 'cena/arte/bran-frente.webp', olhosY: .315 });
   const sol = (at, o) => ({ nome: 'Soldado', look: L.inim, hp: 46, f: 12, at, ...o }), esc2 = o => ({ nome: 'Escudeiro', look: L.inEsc, hp: 70, f: 12, at: ['guarda', 'corte'], ...o });
   async function pontePisa() {
     J.heroi.rota = null; J.heroi.anda = false; objetiva(); J.prepara('guerra ponte-pe ponte-segura ponte-fim t-teo t-teo-choque t-teo-leve bran-frente bran-expressoes'); J.pega('arte/bran-ponte.webp'); J.pega('arte/luta-ponte.webp');
