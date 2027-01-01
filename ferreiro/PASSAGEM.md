@@ -29,6 +29,10 @@ Prólogo e capítulo 1 jogáveis até a tela de fim. Bonecos no estilo novo: Té
 
 Arma nas mãos (feito): Téo (espada e curta), Tobias (curta), saqueador (curta e lança), Dorran (lança) e Garra (machado) têm folha própria, `arte/<nome>-luta.webp`, com a arma desenhada junto. `bonecos.js` usa a pose `p-<arma>` ou `g-<arma>`; arma sem pose cai no jeito antigo, com a arma por cima do punho. O saqueador com lança usa a mesma imagem na guarda e no golpe, só muda a inclinação.
 
+Mapa e viagem (feito, só no `c1mundo`): `viagem.js` tem os lugares (`LUG`), os caminhos (`CAM`, com dias) e a tela; `cap1b.js` decide o que foi visto (`T.vistos`) e traz os encontros (`ENC`: emboscada, lobos, mercador, velha com o embrulho para o Otto). Regras combinadas: a primeira ida é a pé; depois viaja de qualquer lugar, a qualquer hora, pelo botão Mapa ou saindo pela borda; não viaja em luta nem em cena; viagem longa tem mais perigo; no máximo um encontro por viagem e nunca duas viagens seguidas. O desenho é `arte/mapa.webp` (mundo inteiro, 1000x1400), montado por `cena/ferramentas/mapa/mapa.py`; `VER` em `viagem.js` diz que pedaço aparece. Testes ao lado do desenho: `teste-mapa.js`, `teste-encontros.js`.
+
+Combinado para o capítulo 2: Corvária dividida em bairros (portão e mercado, guilda, rua dos ferreiros, bairro baixo, bairro alto e castelo), umas 40 casas e 30 a 40 pessoas, figurantes variados, alguns com nome e história, e missões secundárias. Como a viagem rápida funciona dentro da capital ainda não foi decidido. Áreas de farm novas, só ideia: Pedreira Real (10+), Charco (20+), Mata Funda (30+), Campo dos Ossos (50+).
+
 ## Falta, nesta ordem
 1. (feito) Arma nas mãos na luta: ver "Pronto".
 2. (feito) Morador de Valdaço, dois mineiros e o Bran jovem da memória no estilo novo (`p-morador`, `p-mina1`, `p-mina2`, `jovem2`), montados por `cena/ferramentas/rostos/povo2.py`. O prólogo continua com os desenhos antigos `h1`, `h2` e `jovem`.
