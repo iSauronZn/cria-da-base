@@ -127,7 +127,8 @@ window.CAP2 = (J, H, { L, GENTE, PL, ponto, retrato }) => {
     /* fora da cidade: a área de caça do começo do capítulo (nível 10 a 14). Lugares em SALAS.pedreira */
     async pedreiraP() {
       const m = await INTERIOR.abre('pedreira'); if (!m) return BAIRRO.pedreira(); const q = (x, y) => m.p([x, y]), R = m.lugar; m.gente = [];
-      X.colhe(m, 'veio', R.veio.map(p => m.p(p))); X.colhe(m, 'lenha', R.lenha.map(p => m.p(p))); X.caixa(m, 'pedreira', ...m.p(R.caixa), 'pedreira', 'Ferramenta com a marca da coroa raspada. Embaixo, um desenho de lâmina com a conta do aço anotada do lado.'); m.fundo = 'pedreira'; m.clima = 'poeira'; X.solta(m, R.bichos.map(([t, x, y, n, nv]) => [t, ...m.p([x, y]), n, nv]));
+      X.colhe(m, 'veio', R.veio.map(p => m.p(p))); X.colhe(m, 'lenha', R.lenha.map(p => m.p(p))); X.colhe(m, 'erva', R.erva.map(p => m.p(p))); X.caixa(m, 'pedreira', ...m.p(R.caixa), 'pedreira', 'Ferramenta com a marca da coroa raspada. Embaixo, um desenho de lâmina com a conta do aço anotada do lado.'); m.fundo = 'pedreira'; m.clima = 'poeira'; J.pega('arte/luta-pedreira.webp'); X.solta(m, R.bichos.map(([t, x, y, n, nv]) => [t, ...m.p([x, y]), n, nv]));
+      INTERIOR.ponto(m, ...R.galeria, 'Olhar a galeria', async () => { await narra('A boca da galeria respira um ar frio. Lá no fundo, alguma coisa bate na pedra. Para. Bate de novo.'); await narra('Uma placa da guilda: “Só com posto E. Assinado, Runa.”'); }, 72);
       const z = m.zona; Object.assign(m, { pintado: 1, faixa: 14, nomes: 'Pedreira Real', sub: 'Nível 10 a 14', ent: { sul: q(...R.entra) }, zonas: [X.saida(z.x, z.y, z.w, z.h, volta)] }); return m;
     },
     pedreira() {
@@ -271,6 +272,10 @@ window.CAP2 = (J, H, { L, GENTE, PL, ponto, retrato }) => {
   J.FUNDOS.patio = (c, W, HH, gy, s) => {
     const y = gy - 40 * s, i = J.pega('arte/luta-patio.webp'); H.ceu(c, W, y, ['#1c1620', '#2c2228', '#3a2a28']); H.chao(c, W, HH, y - 30, '#7a5a3c', '#33241c'); H.piso(c, W, HH, y - 4, s, 'terra');
     if (i.ok) { const e = Math.max(y / 650, W / 1920), w = 1920 * e, x = Math.min(0, Math.max(W - w, W / 2 - 1330 * e)); c.drawImage(i, x, y + 14 - 664 * e, w, 800 * e); }
+  };
+  J.FUNDOS.pedreira = (c, W, HH, gy, s) => {
+    const y = gy - 40 * s, i = J.pega('arte/luta-pedreira.webp'); H.ceu(c, W, y, ['#3a3a42', '#56525a', '#7a7068']); H.chao(c, W, HH, y - 30, '#a89c88', '#4a433c'); H.piso(c, W, HH, y - 4, s, 'terra');
+    if (i.ok) { const e = Math.max(y / 600, W / 1920), w = 1920 * e, x = Math.min(0, Math.max(W - w, W / 2 - 900 * e)); c.drawImage(i, x, y + 14 - 610 * e, w, 800 * e); }
   };
   async function brask() {
     const c2 = s(); if (c2.p < 3) return diz('brask', 'Cara nova! Passa no balcão antes, rapaz. Depois você é meu.');
