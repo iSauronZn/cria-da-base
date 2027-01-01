@@ -117,3 +117,5 @@ A preparação da placa de vídeo do PC (ComfyUI) segue em outra conversa. Na co
 - `J.mini(g, { antes, pronto })` em `jogo.js` é um palco genérico para outros minijogos.
 - Lendário: a ideia é exigir os três passos quase perfeitos. Ainda não existe.
 - Fundos: `arte/forja-{fogo,bigorna,agua}.webp`; o ponto principal de cada um fica em `FUNDO`. Teste: `fotos/teste-forja.js`.
+
+**Aura fora da luta do Garra** (decidido pela pessoa em 01/01/2027, ainda não feito): volta na escolha da ponte com o Brask e fica liberada para todas as batalhas **no fim do capítulo 2**, depois dessa luta. Uma vez por luta; dano que acompanha o nível (ajuda contra grupo, não derruba chefe sozinha); matar com ela pesa no carma e assusta quem está perto; cresce a cada pedaço da espada do Bran.
