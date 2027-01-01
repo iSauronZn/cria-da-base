@@ -33,7 +33,7 @@ Mapa e viagem (feito, só no `c1mundo`): `viagem.js` tem os lugares (`LUG`), os 
 
 Combinado para o capítulo 2: Corvária dividida em bairros (portão e mercado, guilda, rua dos ferreiros, bairro baixo, bairro alto e castelo), umas 40 casas e 30 a 40 pessoas, figurantes variados, alguns com nome e história, e missões secundárias. Como a viagem rápida funciona dentro da capital ainda não foi decidido. Áreas de farm novas, só ideia: Pedreira Real (10+), Charco (20+), Mata Funda (30+), Campo dos Ossos (50+).
 
-Jogo salvo (corrigido): janela esquecida que recarregava depois de publicar gravava o progresso velho por cima do novo. Agora cada gravação leva a hora (`q`), a janela velha fica na tela inicial, e o que seria perdido vai para `-ant` e aparece no botão Recuperar. Teste: `cena/ferramentas/fotos/teste-salvo.js`. Guardar também na conta do Claude (capacidade `db`) foi oferecido e espera resposta.
+Jogo salvo (corrigido): janela esquecida que recarregava depois de publicar gravava o progresso velho por cima do novo. Agora cada gravação leva a hora (`q`), a janela velha fica na tela inicial, e o que seria perdido vai para `-ant` e aparece no botão Recuperar. Teste: `cena/ferramentas/fotos/teste-salvo.js`. Nuvem (feito, pedido da pessoa): `nuvem.js` guarda em `data/users/<id>/jogo` na conta do Claude, como no Cria da Base (capacidades `db` e `user`). A plataforma só deixa gravar quem é da conta ou organização dona; por isso existe também o código do jogo (copiar e colar), para quem testa de fora. Teste: `cena/ferramentas/fotos/teste-nuvem.js` (nuvem de mentira).
 
 ## Falta, nesta ordem
 1. (feito) Arma nas mãos na luta: ver "Pronto".
