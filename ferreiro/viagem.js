@@ -10,12 +10,14 @@ window.VIAGEM = (() => {
     mina: { nome: 'Mina Velha', x: 602, y: 530, n: [625, 604], r: 125, tx: 'Ratazanas e saqueadores. Ferro.', nv: 4 },
     cidade: { nome: 'Valdaço', x: 330, y: 760, n: [330, 824], r: 135, tx: 'Loja, hospedaria, forja e mural.' },
     corvaria: { nome: 'Corvária', x: 661, y: 950, n: [661, 1040], r: 230, tx: 'A capital. Três dias de estrada. Ainda não.' },
+    pedreira: { nome: 'Pedreira Real', curto: 'Pedreira', x: 400, y: 925, n: [392, 992], r: 120, tx: 'Ratos grandes, lobos e ladrões de pedra. Aço bruto.', nv: 10 },
   };
   /* d vai de a para b. dias pesa no tempo e no perigo da viagem */
   const CAM = [
     { a: 'cinzal', b: 'estrada', d: 'M330 420 L330 575', dias: .5 }, { a: 'estrada', b: 'cidade', d: 'M330 575 L330 745', dias: .5 },
     { a: 'estrada', b: 'bosque', d: 'M330 575 C270 560 220 580 185 575', dias: .5 }, { a: 'estrada', b: 'mina', d: 'M330 575 C420 560 500 560 575 545', dias: .5 },
     { a: 'cidade', b: 'corvaria', d: 'M405 765 C480 775 490 900 540 935', dias: 3 },
+    { a: 'corvaria', b: 'pedreira', d: 'M590 955 C550 975 500 950 455 940', dias: .5 },
   ];
   /* a capital por dentro: cada bairro é um mapa. Mesmo desenho de tela, outro papel (arte/mapa-cidade.webp) */
   const BAI = {

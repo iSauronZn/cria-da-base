@@ -65,6 +65,10 @@ A capital já está no link público (versão 1798816821-c763): chegada, mercado
 
 **Cena do Hadrik pronta** (`hadrik()`, `mestre()`, `bigorna()` e `SALA.hadrik` em `cap2.js`; `c2.p` 4 → 5): ele reconhece a mão de Bran na emenda da arma, Téo bate contando e pula o quatro. Receitas novas `guilda` e `couraca` (`c2: 1` em `REC`, `cap1b.js`). `forja(o)` e `peca(p, voz)` agora servem a qualquer mestre. Pintura: `interiores/forja-hadrik.png` (FLUX.2 sobre a hospedaria de Valdaço, marcas de cruz dos escudos apagadas). Falta o desenho rasgado do lendário e a missão “O cabo do avô”. Teste: `fotos/teste-hadrik.js`. Próximo: contratos da guilda e Corin como companheiro.
 
+**Contratos da guilda (em andamento, ainda não publicado):** `CT`, `quadro()`, `fechaCt()`, `alvoCt()` em `cap2.js`; um por vez, cinco tipos que se renovam, três entregues levam `c2.p` 5 → 6 (missão do esgoto, ainda por fazer). `c2.ajuda` guarda quem foi ajudado, para a cena do capítulo 4. Área nova: Pedreira Real (nível 10 a 14), saindo pelo portão. Falta `SALAS.pedreira` em `interiores.js` (pintura sendo feita com FLUX.2), o fundo de luta `pedreira` e o desenho no `arte/mapa.webp`. Teste: `fotos/teste-contratos.js URL mata|leva`.
+
+**Andar dos personagens (pedido da pessoa, para depois do capítulo 2):** hoje a perna gira inteira no quadril e parece boneco de papel. Combinado: caminhada desenhada quadro a quadro para o Téo, e joelho, braços e passo ajustados para o resto.
+
 **Salvar (pedido da pessoa):** botão na pausa grava na hora e só diz “na sua conta” quando a nuvem confirma; três vagas (`-v1` a `-v3`, e `data/users/<id>/vagas` na nuvem); no mapa aberto guarda a posição (`F.pos`, usada uma vez por `ondeEstava`); no meio de cena vale o último ponto salvo. Quem é de fora da organização dona continua só com aparelho, vagas e código.
 
 **Menu de missões (pedido da pessoa):** botão Missões (tecla J), `missoes()` em `cap1b.js` e `MIS` em `cap2.js`. Toda missão nova precisa de nome, história (`h`), o que fazer (`d`) e contador (`c`: `[nome, quanto tem, de quanto]`) quando for de matar ou juntar. Teste dos dois: `fotos/teste-missoes.js`.
