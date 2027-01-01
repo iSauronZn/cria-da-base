@@ -12,7 +12,7 @@ def tira(I,n=1,limpa=False):   # fundo verde com sombra no chão, e roupa que ta
     d=(~fora).astype('uint8'); q,L3,S,_=cv2.connectedComponentsWithStats(d); g=np.sort(S[1:,4])[-n]; d=np.isin(L3,[i for i in range(1,q) if S[i,4]>=g]).astype('uint8'); d=cv2.morphologyEx(d,cv2.MORPH_OPEN,np.ones((3,3),'uint8')); a=cv2.GaussianBlur(cv2.erode(d,np.ones((3,3),'uint8')).astype('float32'),(0,0),.9)
     z=cv2.dilate(1-d,np.ones((7,7),'uint8'))>0; z|=(v>38)&(I.max(2)>70)&limpa; C=I.copy(); C[...,1]=np.where(z,np.minimum(C[...,1],np.maximum(C[...,0],C[...,2])+2),C[...,1]); return np.dstack([C,a*255])
 J={}
-for f,n,t,q in (('h-runa','runa',.92,.6),('h-merc','p-merc',.92,.5),('h-nobra','p-nobra',.95,.6),('h-corin','corin',.92,.55)):
+for f,n,t,q in (('h-runa','runa',.92,.6),('h-merc','p-merc',.92,.5),('h-nobra','p-nobra',.95,.6),('h-corin','corin',.92,.55),*((f'h-{n}',n,.95,.9) for n in ('brask','hadrik','sela','maeve','pipa','alda'))):   # os seis vieram de originais/seis.png (desenho da pessoa)
     if not os.path.exists('povo/'+f+'.png'): continue
     A=fecha(cor(partes(tira(cv2.imread('povo/'+f+'.png'),1,f!='h-merc'),1)[0],t),q); J[n],_=grava(n,[('f',reduz(A,ALT/A.shape[0]))])
 Q=partes(cor(tira(cv2.imread('povo/nobre.png'),3),.9),3); s=ALT/Q[0].shape[0]; J['nobre'],_=grava('nobre',[(n,reduz(q,s)) for n,q in zip('flc',Q)])
