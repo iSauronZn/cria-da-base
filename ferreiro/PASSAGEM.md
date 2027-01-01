@@ -109,3 +109,11 @@ A preparação da placa de vídeo do PC (ComfyUI) segue em outra conversa. Na co
 - Cores de raridade escolhidas pela pessoa: comum branco, **raro verde, épico roxo, lendário amarelo** (`LEND`). Incomum ficou azul, escolha minha.
 - Dificuldade do capítulo 2 aumentada com o aval da pessoa: bicho comum +25% de dano, cobrador e homens +35%, Rata branca e Batedor +80%. Capítulo 1 igual. Medição: `node cena/ferramentas/fotos/dificuldade.js` (simula as contas de `jogo.js`; mudou regra lá, mude aqui).
 - **Regra: dentro de masmorra não tem viagem rápida** (mina, esgoto, gal1, gal2). Só a saída a pé. Masmorra nova entra na lista em `mapa()`. Teste: `fotos/teste-viagem.js`.
+
+**Forja nova em três passos, com aula** (aprovada pela pessoa em 01/01/2027; `forja.js`):
+- `FORJA.faz(J, { nv, tp, aula, res })`: esquentar (segura e solta), martelar (toca no ponto quando o anel fecha, igual ao aparar da luta) e temperar (segura e solta). Nota = 25% fogo + 50% martelo + 25% água; os limites de raridade continuam em `RAR`. Peça de nível maior tem mais pontos e menos tempo (`dif`). Usada em `peca()` quando não há `voz`.
+- Aula na primeira peça (`T.aulaF`), devagar e com uma mão mostrando; no treino, errar não conta. Dá para repetir em "Aprender a forjar", na própria forja, sem gastar nada.
+- **Cenas de história continuam na forja antiga** (`J.forja`), porque a contagem que pula o quatro depende dela. A do prólogo com o Edric tem duas batidas de treino antes (3º argumento).
+- `J.mini(g, { antes, pronto })` em `jogo.js` é um palco genérico para outros minijogos.
+- Lendário: a ideia é exigir os três passos quase perfeitos. Ainda não existe.
+- Fundos: `arte/forja-{fogo,bigorna,agua}.webp`; o ponto principal de cada um fica em `FUNDO`. Teste: `fotos/teste-forja.js`.
