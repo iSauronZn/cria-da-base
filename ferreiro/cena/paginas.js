@@ -63,9 +63,9 @@ const PAGINAS = (() => {
   };
   /* ================= CAPÍTULO 1 ================= */
   /* retratos recortados sobre um fundo. cada um recebe a luz da cena: brasa, chuva ou madrugada */
-  const LUZ = { brasa: { claro: 1.15, luz: ['#ff7a2a', -1, .3] }, chuva: { cinza: .1, tom: '#e4e6ee', claro: 1.15 }, cedo: { cinza: .1, tom: '#c4d0ec', claro: 1.2 }, noite: { tom: '#e8dcea', claro: 1.15, luz: ['#ff6a24', 1, .3] }, sangue: { tom: '#ff7a68', claro: 1.15 } };
-  const FUNDO = { brasa: { img: 'fundo-forja', y: .5, z: 1.6, claro: .75 }, chuva: { img: 'fundo-aldeia', y: .42, z: 1.5, cinza: .85, tom: '#8a90a4', claro: .8 }, cedo: { img: 'fundo-aldeia', y: .42, z: 1.5, cinza: .7, tom: '#6a86c0', claro: .75 }, noite: { img: 'fundo-aldeia', y: .42, z: 1.5, claro: .7 }, sangue: { img: 'fundo-aldeia', y: .42, z: 1.5, tom: '#c01010', claro: .6 } };
-  const ROSTOS = { teo: [.52, .43, 1.55], nino: [.52, .44, 1.55], joaquim: [.52, .41, 1.55], marta: [.51, .4, 1.55], garra: [.5, .43, 1.5], beno: [.5, .43, 1.5], batedor: [.5, .4, 1.35] };
+  const LUZ = { brasa: { claro: 1.15, luz: ['#ff7a2a', -1, .3] }, chuva: { cinza: .1, tom: '#e4e6ee', claro: 1.15 }, cedo: { cinza: .1, tom: '#c4d0ec', claro: 1.2 }, noite: { tom: '#e8dcea', claro: 1.15, luz: ['#ff6a24', 1, .3] }, sangue: { tom: '#ff7a68', claro: 1.15 }, cova: { tom: '#dfe0ea', claro: 1.05, luz: ['#ff8a3a', -1, .3] } };
+  const FUNDO = { cova: { img: 'fundo-cova', y: .45, z: 1.15, claro: .85 }, brasa: { img: 'fundo-forja', y: .5, z: 1.6, claro: .75 }, chuva: { img: 'fundo-aldeia', y: .42, z: 1.5, cinza: .85, tom: '#8a90a4', claro: .8 }, cedo: { img: 'fundo-aldeia', y: .42, z: 1.5, cinza: .7, tom: '#6a86c0', claro: .75 }, noite: { img: 'fundo-aldeia', y: .42, z: 1.5, claro: .7 }, sangue: { img: 'fundo-aldeia', y: .42, z: 1.5, tom: '#c01010', claro: .6 } };
+  const ROSTOS = { teo: [.52, .43, 1.55], nino: [.52, .44, 1.55], joaquim: [.52, .41, 1.55], marta: [.51, .4, 1.55], garra: [.5, .43, 1.5], beno: [.5, .43, 1.5], batedor: [.5, .36, 1.35] };
   /* gente('teo-triste', 'chuva', s, { z: 1.2 aproxima, dx e dy deslocam }) */
   const gente = (n, l, s, o = {}) => { const [x, y, z] = ROSTOS[n.split('-')[0]], k = (o.z || 1) * mis(1, 1.07, fx(s, 0, 5)); return [{ ...FUNDO[l], x: .5 + (o.fx || 0) }, { fig: 't-' + n, x: x + (o.dx || 0), y: y + (o.dy || 0), z: z * k, ...LUZ[l], ...o.luz }]; };
   const ilu = (img, a, b, d = 6, o = {}) => s => [{ img, x: mis(a[0], b[0], fx(s, 0, d)), y: mis(a[1], b[1], fx(s, 0, d)), z: mis(a[2], b[2], fx(s, 0, d)), ...o }];
@@ -214,13 +214,13 @@ const PAGINAS = (() => {
   /* a cela do esgoto */
   const c2cela = { quadros: () => [
     { id: 'mao', h: 1250, vao: 0, inc: [0, -35], vem: 'sonho', papel: '#08080c', foco: [40, 1], primeira: 1.5, som: [[0, 'M', 'espera'], [.3, 'S', 'vento']], falas: [['caixa', 400, 1130, 'Lá dentro, no escuro, alguém estava contando.']], cauda: 1.2, cam: ilu('risc-mao', [.5, .55, 1.5], [.5, .5, 1.08], 6) },
-    { id: 'rosto', h: 900, vao: 120, inc: [-30, 30], vem: 'dir', papel: '#14161c', primeira: 1, falas: [['fala', 300, 780, '…onze. Doze.', [450, 620]], ['fala', 690, 840, 'Doze sou eu.', [560, 640], .5]], cauda: 1.6, cam: s => gente('beno', 'noite', s) },
+    { id: 'rosto', h: 900, vao: 120, inc: [-30, 30], vem: 'dir', papel: '#14161c', primeira: 1, falas: [['fala', 300, 780, '…onze. Doze.', [450, 620]], ['fala', 690, 840, 'Doze sou eu.', [560, 640], .5]], cauda: 1.6, cam: s => gente('beno', 'cova', s) },
   ] };
   /* o homem do fundo da galeria tem a marca */
   const c2batedor = { quadros: () => [
-    { id: 'larga', h: 820, vao: 0, inc: [0, -35], vem: 'sonho', papel: '#0c0b10', foco: [60, 1], primeira: 1.4, som: [[0, 'M', 'vazio']], ...pancada(.5), falas: [['caixa', 400, 740, 'O martelo caiu. Ele não.']], cauda: 1, cam: s => gente('batedor', 'noite', s, { z: .86 }) },
-    { id: 'marca', h: 760, vao: 110, inc: [-35, 30], vem: 'dir', papel: '#0c0b10', primeira: 1.5, som: [[.9, 'S', 'risco']], falas: [['caixa', 520, 680, 'Debaixo do pó, um corte vermelho.']], cauda: 1.2, cam: s => gente('batedor', 'noite', s, { z: mis(1.5, 2.1, fx(s, 0, 4)), dy: -.13 }) },
-    { id: 'teo', h: 700, vao: 110, inc: [30, -30], vem: 'esq', papel: '#14161c', primeira: 1.2, falas: [['caixa', 420, 620, 'Igual ao que Téo esconde.']], cauda: 1.8, cam: s => gente('teo-choque', 'noite', s, { z: 1.3 }) },
+    { id: 'larga', h: 820, vao: 0, inc: [0, -35], vem: 'sonho', papel: '#0c0b10', foco: [60, 1], primeira: 1.4, som: [[0, 'M', 'vazio']], ...pancada(.5), falas: [['caixa', 400, 740, 'O martelo caiu. Ele não.']], cauda: 1, cam: s => gente('batedor-po', 'cova', s, { z: .86 }) },
+    { id: 'marca', h: 760, vao: 110, inc: [-35, 30], vem: 'dir', papel: '#0c0b10', primeira: 1.5, som: [[.9, 'S', 'risco']], falas: [['caixa', 520, 680, 'Debaixo do pó, um corte vermelho.']], cauda: 1.2, cam: s => gente('batedor', 'cova', s, { z: mis(1.5, 2.1, fx(s, 0, 4)), dy: -.13 }) },
+    { id: 'teo', h: 700, vao: 110, inc: [30, -30], vem: 'esq', papel: '#14161c', primeira: 1.2, falas: [['caixa', 420, 620, 'Igual ao que Téo esconde.']], cauda: 1.8, cam: s => gente('teo-choque', 'cova', s, { z: 1.3 }) },
   ] };
   return { porta, c1forja, c1marca, c1festa, c1heranca, c1nega, c1jura, c1ferradura, c1portao, c1sonho, c1memoria, c1aura, c1medo, c1capital, c2riscado, c2cela, c2batedor };
 })();
