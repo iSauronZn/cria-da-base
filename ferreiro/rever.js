@@ -6,7 +6,7 @@ window.REVER = (() => {
   const L = [
     ['Prólogo'], ['promessa', 'A promessa', 'promessa'], ['arauto', 'O arauto na praça', 'infancia'], ['despedida', 'A despedida', 'infancia'], ['inverno', 'O primeiro inverno', 'lenda'], ['ponte', 'A ponte', 'lenda'], ['mascara', 'A máscara', 'lenda'], ['devolvida', 'A carta devolvida', 'lenda'], ['porta', 'Dez anos depois, a porta', 'porta'], ['morte', 'A fogueira', 'campo'], ['verdade', 'As cartas', 'campo'],
     ['Capítulo 1'], ['c1forja', 'O sonho do martelo', 'c1forja'], ['c1marca', 'A marca na testa', 'c1forja'], ['c1festa', 'A lenda do Ferreiro', 'c1festa'], ['c1heranca', 'A pergunta do enviado', 'c1heranca'], ['c1nega', 'A resposta do barão', 'c1heranca'], ['c1jura', 'A jura', 'c1heranca'], ['c1ferradura', 'A ferradura', 'c1partida'], ['c1portao', 'O portão', 'c1partida'], ['c1sonho', 'Naquela noite', 'c1mundo', 'm5'], ['c1memoria', 'A espada que escutou', 'c1memoria', 'm9'], ['c1aura', 'O ferro quente', 'c1garra'], ['c1medo', 'Um passo para trás', 'c1preco'], ['c1capital', 'No terceiro dia, a capital', 'c1preco'], ['filme', 'Vídeo do fim do capítulo 1', 'c1fim'],
-    ['Capítulo 2'], ['c2riscado', 'O nome riscado', 'c2mundo', 'x'], ['c2cela', 'Doze riscos', 'c2mundo', 'x']
+    ['Capítulo 2'], ['c2riscado', 'O nome riscado', 'c2mundo', 'x'], ['c2cela', 'Doze riscos', 'c2mundo', 'x'], ['c2batedor', 'Quem bate no fundo', 'c2mundo', 'x']
   ];
   const le = () => { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch (e) { return {}; } }, ordem = () => JOGO.cenas;
   const viu = (n, o) => { try { const v = le(); v[n] = o || 1; localStorage.setItem(K, JSON.stringify(v)); } catch (e) { } };

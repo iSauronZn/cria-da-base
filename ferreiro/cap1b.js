@@ -278,6 +278,8 @@ window.CAP1B = (J, H, { L, GENTE, A, PL, ponto, vila, retrato }) => {
     { id: 'grosso', c2: 1, tp: 'veste', n: 'Colete de couro grosso', base: 84, nv: 12, c: { aco: 3, couro: 10 }, onde: 'bichos da Pedreira Real' },
     { id: 'canal', c2: 1, tp: 'arma', n: 'Ferro do canal', base: 58, nv: 14, c: { aco: 9, couro: 4, madeira: 2 }, onde: 'Esgotos' },
     { id: 'branca', c2: 1, tp: 'veste', n: 'Pele da rata branca', base: 104, nv: 14, c: { couro: 14, aco: 4 }, onde: 'fundo dos Esgotos' },
+    { id: 'fundo', c2: 1, tp: 'arma', n: 'Aço do fundo', base: 68, nv: 16, c: { aco: 14, ferro: 6, madeira: 3 }, onde: 'fundo das Galerias' },
+    { id: 'teia', c2: 1, tp: 'veste', n: 'Malha de teia', base: 126, nv: 16, c: { couro: 16, aco: 8 }, onde: 'aranhas das Galerias' },
     { id: 'pocao', ini: 1, n: 'Duas poções', d: 'Não precisa martelar', nv: 1, c: { erva: 2 } },
   ]; for (const p of REC) if (p.tp) p.d = p.tp === 'arma' ? `Força ${p.base}` : `Vida +${p.base}`;
   const valor = (T, tp) => tp === 'arma' ? T.arma.f : T.veste.v, temJa = (T, p) => p.tp && valor(T, p.tp) >= p.base + topo().v;
