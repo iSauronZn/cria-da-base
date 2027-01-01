@@ -513,6 +513,7 @@ window.CAP2 = (J, H, { L, GENTE, PL, ponto, retrato }) => {
   };
   J.FUNDOS.ponte = (c, W, HH, gy, s) => {
     const y = gy - 40 * s, i = J.pega('arte/luta-ponte.webp'); H.ceu(c, W, y, ['#4a1626', '#a8323a', '#f08a5a']); H.chao(c, W, HH, y - 30, '#c9b8c4', '#4a3a48'); H.piso(c, W, HH, y - 4, s, 'pedra');
+    c.fillStyle = 'rgba(206,208,228,.3)'; c.fillRect(0, y - 4, W, HH);
     if (i.ok) { const e = Math.max(y / 600, W / 1920), w = 1920 * e, x = Math.min(0, Math.max(W - w, W / 2 - 960 * e)); c.drawImage(i, x, y + 14 - 610 * e, w, 800 * e); }
   };
   J.FUNDOS.galeria = (c, W, HH, gy, s) => {

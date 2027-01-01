@@ -230,12 +230,12 @@ const PAGINAS = (() => {
   ] };
   const c2segura = { quadros: () => [
     { id: 'olho', h: 560, vao: 0, inc: [0, 30], vem: 'esq', papel: '#3a0c10', primeira: 1, som: [[0, 'M', 'espera'], [.2, 'S', 'vento']], falas: [['caixa', 420, 480, 'Doze no chão. A espada pesa o dobro.']], cauda: 1, cam: s => bran(s, { y: .345, z: mis(1.9, 2.1, fx(s, 0, 4)), luz: [.3, .06, .04], vento: 1, cara: rosto(s, 'serio', { pisca: [1.6] }) }) },
-    { id: 'segura', h: 1480, vao: 110, inc: [-30, 0], vem: 'nada', papel: '#4a1020', foco: [110, 1.03], clarao: [.5], treme: [[.5, 18], [1.1, 9]], primeira: 1.8, som: [[.5, 'S', 'golpe'], [.55, 'S', 'ferro'], [.7, 'M', 'explode']], sfx: [[.5, 'CLANG', 760, 300, 260, 9, '#ffcf87']], falas: [['caixa', 330, 1130, 'Eles vêm todos de uma vez.'], ['caixa', 560, 1390, 'Ele para de recuar.']], cauda: 1.8, brasas: () => 40, cam: ilu('ponte-segura', [.5, .5, 1.3], [.5, .48, 1.04], 6) },
+    { id: 'segura', h: 1480, vao: 110, inc: [-30, 0], vem: 'nada', papel: '#4a1020', foco: [110, 1.03], clarao: [.5], treme: [[.5, 18], [1.1, 9]], primeira: 1.8, som: [[.5, 'S', 'golpe'], [.55, 'S', 'ferro'], [.7, 'M', 'explode']], sfx: [[.5, 'CLANG', 300, 130, 170, -8, '#ffcf87']], falas: [['caixa', 330, 1130, 'Eles vêm todos de uma vez.'], ['caixa', 560, 1390, 'Ele para de recuar.']], cauda: 1.8, brasas: () => 40, cam: ilu('ponte-segura', [.5, .5, 1.3], [.5, .48, 1.04], 6) },
   ] };
   const c2manha = { quadros: () => [
     { id: 'manha', h: 1480, vao: 0, inc: [0, -35], vem: 'sonho', papel: '#2a2028', foco: [110, 1], primeira: 1.8, som: [[0, 'M', 'infancia'], [.4, 'S', 'vento']], falas: [['caixa', 340, 150, 'De manhã, a ponte ainda era deles.'], ['caixa', 560, 1380, 'Foi a última vez que ele riu numa guerra.']], cauda: 2, cam: ilu('ponte-fim', [.5, .38, 1.35], [.5, .5, 1.04], 8) },
     { id: 'carta', h: 720, vao: 120, inc: [-30, 30], vem: 'dir', papel: '#2a2028', primeira: 1.4, falas: [['caixa', 420, 90, 'Naquela semana chegou uma resposta de casa.'], ['caixa', 620, 640, '“Volta logo.”']], cauda: 1.8, cam: ilu('carta3', [.5, .5, 1.45], [.5, .45, 1.2], 6) },
-    { id: 'teo', h: 660, vao: 120, inc: [30, -30], vem: 'esq', papel: '#14161c', primeira: 1.2, falas: [['caixa', 430, 580, 'Téo está sorrindo. E não sabe se devia.']], cauda: 1.8, cam: s => gente('teo-leve', 'noite', s, { z: 1.3 }) },
+    { id: 'teo', h: 660, vao: 120, inc: [30, -30], vem: 'esq', papel: '#14161c', primeira: 1.2, falas: [['caixa', 430, 580, 'Téo sente falta de gente que nunca conheceu.']], cauda: 1.8, cam: s => gente('teo-leve', 'noite', s, { z: 1.3 }) },
   ] };
   return { porta, c1forja, c1marca, c1festa, c1heranca, c1nega, c1jura, c1ferradura, c1portao, c1sonho, c1memoria, c1aura, c1medo, c1capital, c2riscado, c2cela, c2batedor, c2ponte, c2segura, c2manha };
 })();
