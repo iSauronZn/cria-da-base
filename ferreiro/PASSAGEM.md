@@ -41,6 +41,12 @@ Missões do capítulo 1: 4 principais (`T.serv`) e 4 secundárias. Os pedidos fi
 
 Receitas e raridade (`cap1b.js`): `REC` é a tabela de peças; `T.rec` o que já foi aprendido. `CAI` diz que bicho guarda qual receita (12% por inimigo, certo no oitavo, só perto do nível da peça; luta da história conta mas não solta). Caixas com receita certa (`caixa`): Bosque Torto (Espada de Valdaço) e Mina Velha (Cota de ferro); o lenhador dá o Manto de pele e a Hilda a Lâmina dobrada. Raridade em `RAR`: a martelada escolhe, o nível limita (Comum 1, Incomum 2, Raro 5, Épico 10, que só serve do capítulo 2 em diante). `antigo` converte jogo salvo de antes. Masmorra ainda não existe; ficou a ideia para o capítulo 2. Teste: `teste-receitas.js`.
 
+Regra de itens por capítulo e por área (pedido da pessoa, vale do capítulo 2 em diante; ainda sem código):
+- Cada capítulo tem a sua faixa de nível e os seus itens. Capítulo 1: 1 ao 9, fecha no 10. Capítulo 2: 10 ao 20. Capítulo 3: 20 ao 30, e assim por diante. A raridade nova não pode ficar longe demais (Épico só no 30 seria ruim).
+- As áreas de caça também seguem a regra: cada área solta só itens da faixa do capítulo dela, para ninguém pegar cedo demais.
+- Como fazer (proposta nossa, falta a pessoa confirmar): cada área tem faixa de nível e lista própria de receitas e materiais; quem passou muito da faixa ganha menos experiência e não acha receita nova ali; material de área antiga continua servindo; a melhor receita da área fica com chefe ou masmorra, não com bicho comum; cada capítulo tem um nível máximo (`TETO`), para a caça não quebrar a história.
+- Hoje, no capítulo 1, a receita depende do bicho (`CAI`), não da área. O teto de nível 9 já segura a caça.
+
 ## Falta, nesta ordem
 1. (feito) Arma nas mãos na luta: ver "Pronto".
 2. (feito) Morador de Valdaço, dois mineiros e o Bran jovem da memória no estilo novo (`p-morador`, `p-mina1`, `p-mina2`, `jovem2`), montados por `cena/ferramentas/rostos/povo2.py`. O prólogo continua com os desenhos antigos `h1`, `h2` e `jovem`.
