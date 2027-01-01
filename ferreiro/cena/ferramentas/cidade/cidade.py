@@ -1,6 +1,6 @@
 """Prédios da capital: originais/*.png (fundo branco, FLUX.2 klein 4B a partir de uma casa do cenário) -> arte/cidade.webp + arte/cidade.js. Rodar nesta pasta: python3 cidade.py"""
 import cv2,json,glob,os,numpy as np
-A='../../../arte/'; LARG={'c-castelo':760,'c-guilda':620,'c-portao':560,'c-estal':440,'c-nobre':380,'c-muro':760,'c-fonte':230,'c-poste':90,'c-edric':220}
+A='../../../arte/'; LARG={'c-castelo':760,'c-guilda':620,'c-portao':560,'c-estal':440,'c-nobre':380,'c-nobre2':340,'c-muro':760,'c-fonte':230,'c-poste':90,'c-edric':220}
 def corta(n):
     I=cv2.imread(n).astype('float32'); h,w=I.shape[:2]; d=255-I.min(2); m=np.zeros((h+2,w+2),'uint8'); q=(d<26).astype('uint8')*255; b=cv2.copyMakeBorder(q,1,1,1,1,cv2.BORDER_CONSTANT,value=255); k=np.zeros((h+4,w+4),'uint8'); cv2.floodFill(b,k,(0,0),128); fora=(b[1:-1,1:-1]==128)
     dentro=(~fora).astype('uint8'); t,L,S,_=cv2.connectedComponentsWithStats(dentro); dentro=(L==1+np.argmax(S[1:,4])).astype('uint8'); borda=cv2.dilate(1-dentro,np.ones((3,3),'uint8'))*dentro
