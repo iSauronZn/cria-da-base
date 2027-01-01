@@ -28,7 +28,7 @@ window.CAP1B = (J, H, { L, GENTE, A, PL, ponto, vila, retrato }) => {
   const HEROI = () => ({ nome: 'Téo', look: { ...L.teo, arma: t().arma.f < 18 ? 'curta' : 'espada' }, hp: Math.max(1, Math.round(t().hp)), max: maxHp(), fol: 3, olhos: A + 't-teo.webp', olhosY: .425 });
   async function briga(tipos, nv, o = {}) {
     const T = t(), B0 = tipos.map(k => INI[k](nv)), op = ['atacar', ...(T.nv >= 5 ? ['golpes'] : []), 'defender', ...(T.pocao ? ['pocao'] : []), ...(o.serio ? [] : ['fugir'])]; let fugiu = 0; ficha();
-    const R = await luta({ fundo: o.fundo || 'bosque', tm: 'tenso', clima: o.clima ?? 'folha', forca: forca(), op, golpes: T.m9 ? ['quebra', 'amplo'] : ['quebra'], cheio: 1, queda: o.queda || 'Téo cai. A estrada é assim com quem anda sozinho.', nomes: { pocao: `Beber poção (${T.pocao})` }, heroi: HEROI(), ini: B0,
+    const R = await luta({ fundo: o.fundo || 'bosque', tm: 'tenso', clima: o.clima ?? 'folha', forca: forca(), op, golpes: T.m9 ? ['quebra', 'amplo'] : ['quebra'], cheio: 1, queda: o.queda || 'Téo cai. A estrada é assim com quem anda sozinho.', nomes: { pocao: `Beber poção (${T.pocao})` }, heroi: HEROI(), ini: B0, aliados: o.aliados,
       acao: async (a, n, B) => { if (a === 'fugir') { fugiu = 1; B.fugiu = 1; SOM.toca('passo'); await tween(.4, p => B.h.ox = -160 * p); return; } T.pocao--; B.h.hp = Math.min(B.h.max, B.h.hp + Math.round(B.h.max * .5)); SOM.toca('ok'); B.cfg.nomes.pocao = `Beber poção (${T.pocao})`; if (!T.pocao) B.tem.delete('pocao'); await espera(.4); }, ...o.cfg });
     T.hp = Math.min(maxHp(), Math.max(1, R.hp) + (fugiu ? 0 : maxHp() * .2)); ficha(); if (fugiu) return false; const mat = {}; let xp = 0, m = 0; for (const e of B0) { xp += e.xp + nv * 2; m += e.m; for (const k in e.mat) mat[k] = (mat[k] || 0) + e.mat[k]; } if (o.faixa && T.nv > o.faixa) xp = Math.round(xp / 4); /* área que já ficou fácil ensina pouco */ J.F.c2 && J.ferr.matou?.(tipos); contaLobos(tipos.filter(k => k === 'lobo').length); if (!o.semGanho) { await ganha(xp, m, mat); await larga(tipos, o.serio); } return true;
   }
@@ -45,7 +45,7 @@ window.CAP1B = (J, H, { L, GENTE, A, PL, ponto, vila, retrato }) => {
   function solta(m, grupos) {
     m.gente = m.gente || []; grupos.forEach(([tipo, x, y, n, nv], i) => m.gente.push({ id: 'b' + i, bicho: 1, tipos: Array(n).fill(tipo), nv, look: { ...INI[tipo](0).look, arma: 0 }, x, y, x0: x, y0: y, d: i % 2 ? 'l' : 'r', pensa: i * .4, nome: INI[tipo](0).nome.toLowerCase(), fundo: m.fundo }));
     const antes = m.vivo; m.vivo = dt => { antes?.(dt); const h = J.heroi; for (const g of m.gente.map(g => quem(g.id)).filter(g => g?.bicho && !g.sumiu)) {
-      const dx = h.x - g.x, dy = h.y - g.y, d = Math.hypot(dx, dy); if (g.calma > 0) { g.calma -= dt; } else if (d < 30) { g.sumiu = 1; g.rota = null; J.roda(async () => { const ok = await briga(g.tipos, g.nv, { fundo: m.fundo, clima: m.clima, faixa: m.faixa }); if (ok) { J.tira(g.id); m.morreu?.(g); } else { g.sumiu = 0; g.calma = 4; } }); return; }
+      const dx = h.x - g.x, dy = h.y - g.y, d = Math.hypot(dx, dy); if (g.calma > 0) { g.calma -= dt; } else if (d < 30) { g.sumiu = 1; g.rota = null; J.roda(async () => { const ok = await briga(g.tipos, g.nv, { fundo: m.fundo, clima: m.clima, faixa: m.faixa, aliados: m.aliados?.() }); if (ok) { J.tira(g.id); m.morreu?.(g); } else { g.sumiu = 0; g.calma = 4; } }); return; }
       if (!(g.calma > 0) && d < 125 && Math.hypot(h.x - g.x0, h.y - g.y0) < 260) { g.rota = null; const v = 66 * dt, X = g.x + dx / d * v, Y = g.y + dy / d * v; if (J.solto(X, Y)) { g.x = X; g.y = Y; } g.anda = true; g.d = dx < 0 ? 'l' : 'r'; }
       else { g.pensa -= dt; if (g.pensa <= 0) { g.pensa = 2.5 + Math.random() * 3; if (!g.rota) anda(g.id, g.x0 + (Math.random() - .5) * 130, g.y0 + (Math.random() - .5) * 90, 34); } if (!g.rota) g.anda = false; else g.d = g.rota[0]?.[0] < g.x ? 'l' : 'r'; } } };
   }
@@ -276,6 +276,8 @@ window.CAP1B = (J, H, { L, GENTE, A, PL, ponto, vila, retrato }) => {
     { id: 'couraca', c2: 1, tp: 'veste', n: 'Couraça da guilda', base: 66, nv: 10, c: { ferro: 6, couro: 8 }, onde: 'Hadrik' },
     { id: 'pedreira', c2: 1, tp: 'arma', n: 'Lâmina da pedreira', base: 50, nv: 12, c: { aco: 6, ferro: 4, madeira: 2 }, onde: 'Pedreira Real' },
     { id: 'grosso', c2: 1, tp: 'veste', n: 'Colete de couro grosso', base: 84, nv: 12, c: { aco: 3, couro: 10 }, onde: 'bichos da Pedreira Real' },
+    { id: 'canal', c2: 1, tp: 'arma', n: 'Ferro do canal', base: 58, nv: 14, c: { aco: 9, couro: 4, madeira: 2 }, onde: 'Esgotos' },
+    { id: 'branca', c2: 1, tp: 'veste', n: 'Pele da rata branca', base: 104, nv: 14, c: { couro: 14, aco: 4 }, onde: 'fundo dos Esgotos' },
     { id: 'pocao', ini: 1, n: 'Duas poções', d: 'Não precisa martelar', nv: 1, c: { erva: 2 } },
   ]; for (const p of REC) if (p.tp) p.d = p.tp === 'arma' ? `Força ${p.base}` : `Vida +${p.base}`;
   const valor = (T, tp) => tp === 'arma' ? T.arma.f : T.veste.v, temJa = (T, p) => p.tp && valor(T, p.tp) >= p.base + topo().v;

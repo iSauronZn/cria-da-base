@@ -139,7 +139,7 @@ window.INTERIOR = (() => {
   const em = (P, x, y) => { let d = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[i], [c, e] = P[j]; if (b > y !== e > y && x < (c - a) * (y - b) / (e - b) + a) d = !d; } return d; };
   /* devolve o mapa pronto para J.monta, ou null se a pintura não carregou (aí o jogo segue como antes) */
   async function abre(n) {
-    const s = SALAS[n], img = await carrega(n); if (!img) return null; const k = s.k, p = ([x, y]) => [x * k, y * k];
+    const s = SALAS[n], img = s && await carrega(n); if (!img) return null; const k = s.k, p = ([x, y]) => [x * k, y * k];
     const livre = (x, y) => em(s.piso, x, y) && !s.mesas.some(([a, b, c, d]) => ((x - a) / c) ** 2 + ((y - b) / d) ** 2 < 1) && !s.tapa.some(([a, b, c, d]) => x > a && x < c && y > b && y < d) && !(s.coisas || []).some(([P, H, B]) => B ? em(B, x, y) : em(P, x, y) && em(P, x, y - H));
     const objs = s.frente.map(([y, C]) => ({ t: 'recorte', x: s.w * k / 2, y: y * k, P: C.map(q => q.map(p)) }));
     /* cada coisa vira fatias em pé, cada uma com o seu chão: barraca torta cobre certo dos dois lados */
