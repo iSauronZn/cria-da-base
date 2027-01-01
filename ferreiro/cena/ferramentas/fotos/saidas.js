@@ -1,0 +1,6 @@
+// anda até cada saída de um bairro e diz onde caiu. uso: node saidas.js URL bairro
+const {chromium}=require('playwright'),[,,U,K]=process.argv;(async()=>{const b=await chromium.launch();
+const um=async i=>{const p=await b.newPage({viewport:{width:390,height:844}});p.on('pageerror',e=>console.log('ERRO',e.stack.slice(0,300)));await p.addInitScript(k=>localStorage.setItem('ferreiro-prologo-1',JSON.stringify({cena:'c2mundo',F:{c2:{b:k,de:'sul',vistos:{entrada:1,[k]:1},p:1},t:{nv:10,xp:0,hp:60,moedas:40,arma:{n:'E',f:22},veste:{n:'R',v:0},mat:{ferro:0,madeira:0,couro:0,erva:0},pocao:1,serv:6,rec:{},desenho:1,lugar:'cidade',de:'norte'}}})),K);await p.goto(U);await p.waitForTimeout(700);await p.click('#cont');await p.waitForFunction(()=>JOGO.estado.livre,null,{timeout:25000});
+const n=await p.evaluate(()=>JOGO.mapa().zonas.length);if(i>=n)return n;await p.evaluate(i=>{const z=JOGO.mapa().zonas[i],m=JOGO.mapa();let x=z.x+z.w/2,y=z.y+z.h/2;JOGO.vel=3;JOGO.vaiAte(x,y)},i);
+const ok=await p.waitForFunction(k=>JOGO.F.c2.b!==k,K,{timeout:22000}).then(()=>1,()=>0);await p.waitForTimeout(1800);console.log(i,ok?'chegou em':'NÃO SAIU',await p.evaluate(()=>[JOGO.F.c2.b,JOGO.F.c2.de,JOGO.heroi.x|0,JOGO.heroi.y|0,JOGO.mapa().anda?.(JOGO.heroi.x,JOGO.heroi.y)].join(' ')));return n};
+await Promise.all([0,1,2,3].map(um));await b.close()})()
