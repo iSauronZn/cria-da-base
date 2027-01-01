@@ -1,9 +1,9 @@
 """Companheiros: grupo/*.png (FLUX.2, fundo cinza, a partir do desenho da pessoa) -> arte/sela-luta.webp, lado e costas de sela e corin nas folhas deles, e arte/rata.webp. uso: python3 grupo.py"""
 import os,sys,json,cv2,numpy as np
 R0=os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../..'))+'/'; G=os.path.join(os.path.dirname(os.path.abspath(__file__)),'grupo/')
-def tira(n,partes=1):   # só sai o cinza ligado à borda; buraco grande da mesma cor também
+def tira(n,partes=1,buraco=90):   # só sai o cinza ligado à borda; buraco grande da mesma cor também
     I=cv2.imread(G+n+'.png').astype('float32'); K=np.median(np.concatenate([I[:8].reshape(-1,3),I[:,-8:].reshape(-1,3)]),0); m=(np.abs(I-K).max(2)<24).astype('uint8'); q,L,S,_=cv2.connectedComponentsWithStats(m,connectivity=4)
-    b=set(np.concatenate([L[0],L[:,0],L[:,-1],L[-1]]))-{0}; f=np.isin(L,list(b|{i for i in range(1,q) if S[i,4]>90 and np.abs(I[L==i]-K).max(1).mean()<9})); d=(~f).astype('uint8'); d=cv2.morphologyEx(d,cv2.MORPH_OPEN,np.ones((3,3),'uint8'))
+    b=set(np.concatenate([L[0],L[:,0],L[:,-1],L[-1]]))-{0}; f=np.isin(L,list(b|{i for i in range(1,q) if S[i,4]>buraco and np.abs(I[L==i]-K).max(1).mean()<9})); d=(~f).astype('uint8'); d=cv2.morphologyEx(d,cv2.MORPH_OPEN,np.ones((3,3),'uint8'))
     q,L,S,_=cv2.connectedComponentsWithStats(d); o=sorted(range(1,q),key=lambda i:-S[i,4])[:partes]; R=[]
     for i in sorted(o,key=lambda i:S[i,0]):
         e=(L==i).astype('uint8'); a=cv2.GaussianBlur(cv2.erode(e,np.ones((3,3),'uint8')).astype('float32'),(0,0),.9); x,y,w,h=S[i][:4]; x=max(0,x-1); R.append((np.dstack([I,a*255])[y:y+h,x:x+w],x,y))
