@@ -189,7 +189,7 @@ const JOGO = (() => {
   let faixa = null; const corteQuadro = async (cor = '#8d1420') => { const i = pega(B.h.olhos || 'cena/arte/bran-frente-mascara.webp'); if (!i.ok || calmo) return; faixa = { i, p: 0, cor, y: B.h.olhosY || .315 }; SOM.toca('racha'); await tween(.16, p => faixa.p = p); await espera(.42); await tween(.13, p => faixa.p = 1 + p); faixa = null; };
   function desenhaFaixa() { if (!faixa) return; const { i, p, cor, y } = faixa, a = p <= 1 ? p : 2 - p, h = Math.min(H * .24, 230) * a, cy = H * .36, inc = W * .07; c.save(); c.fillStyle = `rgba(6,2,6,${.6 * a})`; c.fillRect(0, 0, W, H); c.beginPath(); c.moveTo(0, cy - h / 2 + inc); c.lineTo(W, cy - h / 2 - inc); c.lineTo(W, cy + h / 2 - inc); c.lineTo(0, cy + h / 2 + inc); c.closePath(); c.save(); c.clip(); c.fillStyle = cor; c.fillRect(0, 0, W, H); c.strokeStyle = 'rgba(8,2,6,.6)'; for (let k = 0; k < 26; k++) { const yy = cy - h + (k * 53 % 97) / 97 * h * 2, x = ((k * 71 % 101) / 101 * W * 1.6 - T * 1900 * (1 + k % 3 * .3)) % (W * 1.6); c.lineWidth = 1 + k % 4 * 1.6; c.beginPath(); c.moveTo(x + W * 1.6, yy); c.lineTo(x + W * 1.6 + W * .5, yy - inc); c.moveTo(x, yy); c.lineTo(x + W * .5, yy - inc); c.stroke(); } const w = Math.min(W * 1.7, 1150), hh = w * i.naturalHeight / i.naturalWidth; c.drawImage(i, W / 2 - w * .515 + (p - 1) * W * .16, cy - hh * y, w, hh); c.restore(); c.strokeStyle = '#fff3e0'; c.lineWidth = 4; c.stroke(); c.restore(); }
   async function executa(A) {
-    const h = B.h; h.guarda = 0;
+    const h = B.h; h.guarda = 0; B.ult = A.a;
     if (A.g) h.fol -= A.g.c; painel(); if (A.g && !B.cego && B.h.olhos !== 0) await corteQuadro(A.a === 'fio' ? '#c21a24' : '#5e0f18');
     if (A.a === 'atacar') { await golpeia(A.e, B.forca, { fura: B.cego, mudo: B.cego }); h.fol = Math.min(6, h.fol + 1); }
     if (A.a === 'amplo') { const [hx] = pos(h), dx = W * .22; await tween(.2, p => h.ox = dx * suave(p)); SOM.toca('aco'); await tween(.13, p => h.golpe = p || .01); for (const e of vivos()) { const [x, y] = pos(e); B.rastro = { x, y: y - 38 * esc(), t: .24, g: 1 }; fere(e, B.forca * .8); } await espera(.3); await tween(.25, p => { h.ox = dx * (1 - p); h.golpe = 1 - p; }); h.golpe = 0; }
@@ -202,7 +202,7 @@ const JOGO = (() => {
     painel(); await espera(.25);
   }
   /* a vez do grupo. fraco: prefere quem está mais ferido; os outros batem em quem o jogador bateu */
-  async function ajudam(A) { if (A.a === 'junto') return; for (const a of amigos()) { const v = vivos(); if (!v.length) return; const e = a.fraco ? v.reduce((m, x) => x.hp < m.hp ? x : m) : v.includes(A.e) ? A.e : v.find(x => x.i !== 'guarda') || v[0]; await golpeia(e, a.f, { q: a, fura: a.fura }); } }
+  async function ajudam(A) { if (A.a === 'junto') return; if (B.susto) { B.susto = 0; return; } /* a aura matou alguém perto deles */ for (const a of amigos()) { const v = vivos(); if (!v.length) return; const e = a.fraco ? v.reduce((m, x) => x.hp < m.hp ? x : m) : v.includes(A.e) ? A.e : v.find(x => x.i !== 'guarda') || v[0]; await golpeia(e, a.f, { q: a, fura: a.fura }); } }
   const quemApanha = () => { const L = amigos(); return !B.h.muro && L.length && Math.random() < .5 ? L[Math.random() * L.length | 0] : B.h; };
   async function noAmigo(e, a) {
     const s = esc(), i = e.i; if (['guarda', 'mira', 'tonto', 'parado', 'medo'].includes(i) || e.hp <= 0) return; const [ex, ey] = pos(e), [ax, ay] = pos(a), longe = i === 'tiro', dx = longe ? 0 : ax - ex + 46 * s, dy = longe ? 0 : ay - ey;

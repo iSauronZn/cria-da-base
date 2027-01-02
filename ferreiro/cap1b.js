@@ -6,7 +6,7 @@ window.CAP1B = (J, H, { L, GENTE, A, PL, ponto, vila, retrato }) => {
 
   /* ================= a ficha do Téo ================= */
   const novo = () => ({ nv: 1, xp: 0, hp: 80, moedas: 40, arma: { n: 'Martelo velho', f: 15 }, veste: { n: 'Roupa de casa', v: 0 }, mat: { ferro: 0, madeira: 0, couro: 0, erva: 0 }, pocao: 1, serv: 0, lugar: 'estrada', de: 'norte', rec: {} });
-  const t = () => { const T = J.F.t || (J.F.t = novo()); if (J.F.c2) T.mat.aco ??= 0; /* aço bruto só existe do capítulo 2 em diante */ return T.rec ? T : antigo(T); }, maxHp = () => 70 + t().nv * 10 + t().veste.v, forca = () => t().arma.f + t().nv * 2, falta = () => 20 + t().nv * 12, TETO = () => J.F.c2 ? 19 : 9; /* no capítulo 2 o nível para no 19 até o Brask */
+  const t = () => { const T = J.F.t || (J.F.t = novo()); if (J.F.c2) T.mat.aco ??= 0; /* aço bruto só existe do capítulo 2 em diante */ return T.rec ? T : antigo(T); }, maxHp = () => 70 + t().nv * 10 + t().veste.v, forca = () => t().arma.f + t().nv * 2, falta = () => 20 + t().nv * 12, TETO = () => J.F.c2 ? J.F.c2.p > 9 ? 20 : 19 : 9; /* no capítulo 2 o nível para no 19 até o Brask */
   /* jogo salvo de antes das receitas: fica com as que o nível já abria, e os nomes antigos de qualidade viram raridade */
   const antigo = T => { T.rec = { ...(T.nv >= 4 ? { aco: 1 } : {}), ...(T.nv >= 5 ? { malha: 1 } : {}), ...(T.recD ? { dobrada: 1 } : {}) }; for (const k of ['arma', 'veste']) if (T[k]?.r) T[k] = { ...T[k], r: { Boa: 'Incomum', Rara: 'Raro' }[T[k].r] || T[k].r }; return T; };
   /* raridade: a martelada diz até onde a peça chega (q, de 0 a 1), e o nível diz até onde ela pode chegar. v = quanto soma */
@@ -46,10 +46,17 @@ window.CAP1B = (J, H, { L, GENTE, A, PL, ponto, vila, retrato }) => {
   const rende = f => f ? [1, .5, .25][Math.max(0, t().nv - f)] ?? 0 : 1;
   /* o que Téo herdou de Bran até agora */
   const golpesDe = () => ['quebra', ...(t().m9 ? ['amplo'] : []), ...(t().m15 ? ['muro'] : [])];
+  /* a aura do Bran, livre depois da ponte do Brask (T.auraL): uma vez por luta, pega todos, acompanha a força, quebra guarda e golpe pesado.
+     Matar gente com ela pesa no carma, e quem luta do lado de Téo perde a vez de susto. k: quantas vezes a força */
+  async function acende(B, k = 1.5) {
+    B.usou = 1; B.tem.delete('aura'); await J.quadro('#c2541a'); J.tremor = 18; J.rubro = .3; SOM.toca('corte'); B.h.aura = 1.6; const v = B.ini.filter(e => e.hp > 0), pes = v.filter(e => e.i === 'pesado'); for (const e of v) if (e.i === 'guarda') e.i = '';
+    await Promise.all(v.map(e => J.fere(e, forca() * k, { fura: 1 }))); for (const e of pes) if (e.hp > 0) e.i = 'tonto'; await espera(.5); J.rubro = 0; B.h.aura = .35;
+    if (v.some(e => e.hp <= 0 && e.look.boneco === L.saq.boneco)) { ponto('k', -1); if (B.al.some(a => a.hp > 0)) { B.susto = 1; recado('Quem está do seu lado dá um passo para trás.'); await espera(1.1); } }
+  }
   async function briga(tipos, nv, o = {}) {
-    const T = t(), B0 = tipos.map(k => INI[k](nv)), op = ['atacar', ...(T.nv >= 5 ? ['golpes'] : []), 'defender', ...(T.pocao ? ['pocao'] : []), ...(o.serio ? [] : ['fugir'])]; let fugiu = 0; ficha();
+    const T = t(), B0 = tipos.map(k => INI[k](nv)), op = ['atacar', ...(T.nv >= 5 ? ['golpes'] : []), 'defender', ...(T.auraL || o.aura ? ['aura'] : []), ...(T.pocao ? ['pocao'] : []), ...(o.serio ? [] : ['fugir'])]; let fugiu = 0; ficha();
     const R = await luta({ fundo: o.fundo || 'bosque', tm: 'tenso', clima: o.clima ?? 'folha', forca: forca(), op, golpes: golpesDe(), cheio: 1, queda: o.queda || 'Téo cai. A estrada é assim com quem anda sozinho.', nomes: { pocao: `Beber poção (${T.pocao})` }, heroi: HEROI(), ini: B0, aliados: o.aliados,
-      acao: async (a, n, B) => { if (a === 'fugir') { fugiu = 1; B.fugiu = 1; SOM.toca('passo'); await tween(.4, p => B.h.ox = -160 * p); return; } T.pocao--; B.h.hp = Math.min(B.h.max, B.h.hp + Math.round(B.h.max * .5)); SOM.toca('ok'); B.cfg.nomes.pocao = `Beber poção (${T.pocao})`; if (!T.pocao) B.tem.delete('pocao'); await espera(.4); }, ...o.cfg });
+      acao: async (a, n, B) => { if (a === 'aura') return acende(B, o.aura); if (a === 'fugir') { fugiu = 1; B.fugiu = 1; SOM.toca('passo'); await tween(.4, p => B.h.ox = -160 * p); return; } T.pocao--; B.h.hp = Math.min(B.h.max, B.h.hp + Math.round(B.h.max * .5)); SOM.toca('ok'); B.cfg.nomes.pocao = `Beber poção (${T.pocao})`; if (!T.pocao) B.tem.delete('pocao'); await espera(.4); }, ...o.cfg });
     T.hp = Math.min(maxHp(), Math.max(1, R.hp) + (fugiu ? 0 : maxHp() * .2)); ficha(); if (fugiu) return false; const mat = {}; let xp = 0, m = 0; for (const e of B0) { xp += e.xp + nv * 2; m += e.m; for (const k in e.mat) mat[k] = (mat[k] || 0) + e.mat[k]; } const k = rende(o.faixa); xp = Math.round(xp * k); J.F.c2 && J.ferr.matou?.(tipos); contaLobos(tipos.filter(k => k === 'lobo').length); if (k < 1 && T.nv < TETO()) T.avisa = [T.avisa, k ? 'Lugar fácil, ensina pouco.' : 'Este lugar não ensina mais nada a Téo.'].filter(Boolean).join(' '); if (!o.semGanho) { await ganha(xp, m, mat); await larga(tipos, o.serio); } return true;
   }
   /* receitas que caem de bicho: CAI diz qual; 12% por inimigo, e com certeza no oitavo. Em luta da história só conta, não cai */
@@ -402,6 +409,6 @@ window.CAP1B = (J, H, { L, GENTE, A, PL, ponto, vila, retrato }) => {
     const g = J.F.pai === 'cobrou'; await diz('teo', g ? 'É a segunda vez que você me manda embora.' : 'Eu sei, pai. Eu sei.', 'triste'); await diz('joaquim', g ? 'E as duas vezes eu queria que fosse eu.' : 'Eu nunca vou saber viver com isso.', 'triste'); await narra('Ninguém comemora. Alguém começa a jogar água no fogo.'); await escurece(1.2); T.nv = 10; T.xp = 0; T.meio = 'dez'; J.salva(); } J.veu = 1; await cartao('Nível 10', 'Você segura um pedaço da espada de Bran. Faltam seis.', 2.6);
     if (!await J.cena('c1capital')) { await narra('Na estrada, o ferro puxa para um lado, como se chamasse os outros pedaços.'); await narra('No terceiro dia, aparece a capital.'); } delete T.meio; J.vai('c1fim');
   }
-  J.ferr = { golpesDe, INI, CAI, solta, colhe, caixa, briga, terra, ondeEstava, peca, forja, REC, t, maxHp, forca, HEROI, lista, ficha, ganha, mochila, aprende, rio, ponte, brilha, noRio, saida, enfeita };   /* o que o capítulo 2 aproveita */
+  J.ferr = { golpesDe, acende, INI, CAI, solta, colhe, caixa, briga, terra, ondeEstava, peca, forja, REC, t, maxHp, forca, HEROI, lista, ficha, ganha, mochila, aprende, rio, ponte, brilha, noRio, saida, enfeita };   /* o que o capítulo 2 aproveita */
   return [{ id: 'c1mundo', roda: mundo }, { id: 'c1memoria', roda: memoria }, { id: 'c1volta', roda: volta }, { id: 'c1garra', roda: garra }, { id: 'c1preco', roda: preco }, { id: 'c1fim', roda: async () => { await J.filme('cena/video/capitulo-1.mp4'); J.fim('Fim do capítulo 1', 'Téo tem um pedaço da espada e um irmão que não sabe mais quem ele é. A capital já abre as portas. O resto do capítulo 2 está sendo feito.', 'c2mundo'); } }];
 };
