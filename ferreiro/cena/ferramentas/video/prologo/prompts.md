@@ -16,7 +16,7 @@ Não desenhe nada ainda. Só confirme que entendeu.
 ## Cenas
 1. Cena 1. Praça da vila em chamas. Bran no centro, de corpo inteiro, em guarda, segurando a espada com as duas mãos. Quatro guardas em volta apontam as lanças para ele, dois de cada lado, sem encostar nele. Deixe um espaço vazio entre cada personagem.
 2. Cena 2. Mesma praça e mesma câmera da cena 1. Bran terminou um giro largo com a espada, com a capa aberta no ar. Os quatro guardas são empurrados para trás pelo impacto, desequilibrados, com as lanças quebradas voando. Faíscas e cinza no ar.
-3. Cena 3. Close do rosto do Bran com a máscara, de frente, olhando para a câmera. Olhos abertos, cansados e humanos. Cabelo sobre a testa. Fogo desfocado atrás. Rosto no centro da imagem.
+3. Cena 3. Close do rosto do Bran com a máscara, de frente, olhando para a câmera. Olhos abertos, cansados e humanos. Cabelo sobre a testa. Máscara sem nenhum brilho vermelho. Fogo desfocado atrás. Rosto no centro da imagem.
 4. Cena 4. Use a cena 3 como base e mantenha tudo igual: câmera, posição do rosto, cabelo e máscara. Mude só isto: os olhos agora brilham em vermelho como brasa, há rachaduras vermelhas acesas na máscara e uma sombra preta sobe em volta dele.
 5. Cena 5. Bran de costas, de corpo inteiro, na parte de baixo da imagem, com a espada na mão direita e uma aura vermelha e preta em volta. Mais longe, de frente para ele, cinco aldeões adultos com roupas simples, segurando forcado e pá, com medo. Espaço vazio entre Bran e os aldeões. Casas em chamas atrás.
 6. Cena 6. Mesma cena e mesma câmera da cena 5. A aura do Bran se abre para a frente como uma onda vermelha. Os aldeões são silhuetas pretas contra o clarão, correndo para longe e largando as ferramentas.
