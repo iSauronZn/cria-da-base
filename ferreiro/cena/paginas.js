@@ -239,15 +239,15 @@ const PAGINAS = (() => {
   ] };
   /* a ponte do Brask */
   const c2corda = { quadros: () => [
-    { id: 'sorri', h: 620, vao: 0, inc: [0, 30], vem: 'esq', papel: '#14161c', primeira: 1.1, som: [[0, 'M', 'espera'], [.2, 'S', 'vento']], falas: [['caixa', 430, 540, 'Do outro lado, Brask acena. Educado, como sempre.']], cauda: 1.1, cam: ilu('corda-corta', [.5, .2, 2.5], [.5, .2, 2.2], 5) },
+    { id: 'sorri', h: 620, vao: 0, inc: [0, 30], vem: 'esq', papel: '#14161c', primeira: 1.1, som: [[0, 'M', 'espera'], [.2, 'S', 'vento']], falas: [['caixa', 430, 540, 'Do outro lado, Brask acena. Educado, como sempre.']], cauda: 1.1, cam: ilu('corda-corta', [.48, .31, 2.5], [.48, .31, 2.2], 5) },
     { id: 'corta', h: 1480, vao: 110, inc: [-30, 0], vem: 'nada', papel: '#14161c', foco: [110, 1.03], clarao: [.4], treme: [[.4, 18], [1.2, 8]], primeira: 1.7, som: [[.4, 'S', 'golpe'], [.45, 'S', 'ferro'], [.6, 'M', 'explode']], sfx: [[.4, 'TRAC', 250, 1000, 180, -8, '#f4ead8']], falas: [['caixa', 560, 1210, 'A corda do lado deles.'], ['caixa', 400, 1390, 'Depois a outra. Sem pressa. Como quem fecha uma janela.']], cauda: 1.9, cam: ilu('corda-corta', [.5, .5, 1.3], [.5, .48, 1.04], 6) },
   ] };
   const c2fogo = { quadros: () => [
-    { id: 'faixa', h: 600, vao: 0, inc: [0, -30], vem: 'dir', papel: '#0b0609', primeira: 1, som: [[0, 'M', 'vazio']], falas: [['caixa', 420, 520, 'A faixa cai. Ele não abaixa para pegar.']], cauda: 1, cam: s => gente('teo-choque', 'sangue', s, { z: 1.35 }) },
+    { id: 'faixa', h: 600, vao: 0, inc: [0, -30], vem: 'dir', papel: '#0b0609', primeira: 1, som: [[0, 'M', 'vazio']], falas: [['caixa', 420, 520, 'Debaixo da faixa, a marca acende.']], cauda: 1, cam: s => gente('teo-choque', 'sangue', s, { z: 1.35 }) },
     { id: 'fogo', h: 1480, vao: 110, inc: [30, 0], vem: 'nada', papel: '#2a070a', foco: [120, 1.04], clarao: [.4], treme: [[.4, 18], [1.1, 9]], primeira: 1.8, som: [[.4, 'S', 'golpe'], [.5, 'M', 'explode']], falas: [['caixa', 330, 1180, 'Trinta homens.'], ['caixa', 580, 1390, 'O corpo dele lembra como se faz.']], cauda: 2, brasas: () => 60, cam: ilu('corda-aura', [.5, .4, 1.35], [.5, .48, 1.04], 6) },
   ] };
   const c2junto = { quadros: () => [
-    { id: 'junto', h: 1500, vao: 0, inc: [0, -35], vem: 'nada', papel: '#14161c', foco: [110, 1.03], treme: [[.5, 12]], primeira: 1.8, som: [[0, 'M', 'tema'], [.5, 'S', 'ferro']], falas: [['caixa', 330, 1180, 'Um círculo pequeno. Três costas.'], ['caixa', 580, 1400, 'Na outra ponte ele estava sozinho. Nesta, não.']], cauda: 2.1, cam: ilu('corda-junto', [.5, .4, 1.35], [.5, .48, 1.04], 7) },
+    { id: 'junto', h: 1500, vao: 0, inc: [0, -35], vem: 'nada', papel: '#14161c', foco: [110, 1.03], treme: [[.5, 12]], primeira: 1.8, som: [[0, 'M', 'tema'], [.5, 'S', 'ferro']], falas: [['caixa', 330, 1180, 'Ombro com ombro. Três.'], ['caixa', 580, 1400, 'Na outra ponte ele estava sozinho. Nesta, não.']], cauda: 2.1, cam: ilu('corda-junto', [.5, .4, 1.35], [.5, .48, 1.04], 7) },
   ] };
   const c2remendo = { quadros: () => [
     { id: 'quebra', h: 1480, vao: 0, inc: [0, 30], vem: 'nada', papel: '#0b0609', foco: [110, 1.02], clarao: [.3], treme: [[.3, 14]], primeira: 1.7, som: [[.3, 'S', 'ferro'], [.5, 'M', 'calor']], falas: [['caixa', 340, 150, 'A espada de Brask quebra bem no remendo.'], ['caixa', 580, 1390, 'Aquele ferro nunca foi dele.']], cauda: 2, brasas: () => 36, cam: ilu('corda-remendo', [.5, .6, 1.4], [.5, .5, 1.04], 7) },
