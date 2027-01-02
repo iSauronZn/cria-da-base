@@ -1,7 +1,7 @@
 """it-*.png (FLUX.2, fundo cinza liso) -> arte/itens/*.webp, 256 px, sem fundo. uso: python3 itens.py"""
 import os,glob,cv2,numpy as np
 A=os.path.dirname(os.path.abspath(__file__))+'/'; R=os.path.normpath(A+'../../..')+'/arte/itens/'; os.makedirs(R,exist_ok=True)
-FURADO={'ferradura'}  # só estes têm buraco de verdade por dentro
+FURADO={'ferradura','faixa'}  # só estes têm buraco de verdade por dentro
 for f in sorted(glob.glob(A+'it-*.png')):
     n=os.path.basename(f)[3:-4]; I=cv2.resize(cv2.imread(f),(768,768),interpolation=cv2.INTER_CUBIC).astype('float32')
     # o fundo às vezes vem com um brilho suave: a tinta espalha de ponto em ponto pelas bordas e para no contorno preto do item
