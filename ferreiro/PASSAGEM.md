@@ -140,7 +140,7 @@ Limite dado pela pessoa: **até 40 segundos por vídeo** (uns oito planos de 5 s
 - Não verificado: celular de verdade e como as lutas parecem para gente (o robô não caiu nenhuma vez no nível 17 e 18).
 
 ## Vídeo em quadrinho animado (teste, 02/01/2027)
-A pessoa não gostou do Wan 2.2 e pediu para testar outro jeito: as imagens dela, sem redesenhar, com camadas, fogo, pano, brasa, câmera e som feitos por código. Ela ainda não disse se aprovou. Isto muda a decisão de antes ("não montar nada do vídeo") só para este estilo.
+A pessoa não gostou do Wan 2.2 e pediu para testar outro jeito: as imagens dela, sem redesenhar, com camadas, fogo, pano, brasa, câmera e som feitos por código. Ela gostou muito, mas achou a animação parada. Isto muda a decisão de antes ("não montar nada do vídeo") só para este estilo.
 `cena/ferramentas/video/quadrinho/`: `cam.py` (recorte com skytnt/anime-seg e profundidade com Depth Anything V2 Small, os dois Apache 2.0, do Hugging Face), `plate.py` (fundo atrás dos personagens com LaMa, Apache 2.0), `quad.py` (câmera e quadros; `foto t...` para conferir, `parte total saida` para montar em paralelo), `som.py` (som sintetizado). As imagens de entrada são `fica.png` e `foge.png`, ampliadas em dobro por `bairros/nitidez.py` (`*-g.png`). 18 s levam cerca de 2 minutos.
 
 ## A gaveta: o arquivo com a Maeve (feita)
@@ -149,3 +149,5 @@ A pessoa não gostou do Wan 2.2 e pediu para testar outro jeito: as imagens dela
 - Liga com o prólogo: a carruagem da coroa e a mulher de capuz vermelho na estrada. Pistas novas, criadas aqui: o imposto cobrado três dias depois do incêndio, Maeve viu Téo menino no túmulo, e o papel não tem assinatura. A chave vem da casa do pai dela (o duque Casmir), sem dizer o nome.
 - Cena `c2gaveta`; pinturas por `interiores/arquivo.py`. Teste: `fotos/teste-gaveta.js URL opcao [LxA] [gav | semfoto]`.
 - Para fechar o capítulo 2: vídeo do fim e missões menores.
+- **Plano da pessoa (02/01/2027):** ela gera as imagens que faltam com `cena/ferramentas/video/prologo/prompts.md` (nove cenas e quatro folhas de poses) e aqui se monta o vídeo completo do prólogo. Depois: fechar o capítulo 2, ver o que o capítulo 3 precisa e talvez começar.
+- Para dar mais vida: **See-through** (github.com/shitagaki-lab/see-through, código Apache 2.0, modelo openrail++ de 10 GB, roda em AMD), separa um personagem de anime em até 23 peças já completadas. A pessoa disse "ainda não" ao teste: só usar quando o vídeo completo for montado e ela concordar. Não faz corrida; para isso são as folhas de poses.
