@@ -252,5 +252,11 @@ const PAGINAS = (() => {
   const c2remendo = { quadros: () => [
     { id: 'quebra', h: 1480, vao: 0, inc: [0, 30], vem: 'nada', papel: '#0b0609', foco: [110, 1.02], clarao: [.3], treme: [[.3, 14]], primeira: 1.7, som: [[.3, 'S', 'ferro'], [.5, 'M', 'calor']], falas: [['caixa', 340, 150, 'A espada de Brask quebra bem no remendo.'], ['caixa', 580, 1390, 'Aquele ferro nunca foi dele.']], cauda: 2, brasas: () => 36, cam: ilu('corda-remendo', [.5, .6, 1.4], [.5, .5, 1.04], 7) },
   ] };
-  return { porta, c1forja, c1marca, c1festa, c1heranca, c1nega, c1jura, c1ferradura, c1portao, c1sonho, c1memoria, c1aura, c1medo, c1capital, c2riscado, c2cela, c2batedor, c2ponte, c2segura, c2manha, c2corda, c2fogo, c2junto, c2remendo };
+  /* o arquivo: a gaveta sem nome */
+  const c2gaveta = { quadros: () => [
+    { id: 'abre', h: 1480, vao: 0, inc: [0, 30], vem: 'sonho', papel: '#0c0e16', foco: [90, 1], primeira: 1.8, som: [[0, 'M', 'vazio'], [.5, 'S', 'porta']], falas: [['caixa', 340, 130, 'Cem anos de poeira saem juntos.'], ['caixa', 580, 1390, 'Dentro, um papel só.']], cauda: 1.7, cam: ilu('arq-gaveta', [.5, .5, 1.5], [.5, .5, 1.04], 7) },
+    { id: 'papel', h: 1480, vao: 120, inc: [-30, 0], vem: 'dir', papel: '#0c0e16', primeira: 1.7, som: [[.2, 'S', 'papel']], falas: [['caixa', 360, 110, '“Salvo-conduto. Por ordem da coroa.”'], ['caixa', 560, 250, '“Ninguém pare Bran, de Cinzal. Ele vai para casa.”', null, .8], ['caixa', 560, 1390, 'A data é a da noite do incêndio.', null, .9]], cauda: 2.2, cam: ilu('arq-papel', [.5, .4, 1.3], [.5, .5, 1.04], 8) },
+    { id: 'rosto', h: 1480, vao: 120, inc: [0, -35], vem: 'nada', papel: '#14161c', foco: [110, 1], treme: [[.3, 8]], primeira: 1.8, som: [[0, 'M', 'infancia']], falas: [['caixa', 340, 1180, 'Maeve lê por cima do ombro dele. Uma vez só.'], ['caixa', 560, 1380, '“Eles sabiam que ele estava vivo.”', null, 1]], cauda: 2.6, cam: ilu('arq-rosto', [.5, .36, 1.5], [.5, .48, 1.04], 8) },
+  ] };
+  return { porta, c1forja, c1marca, c1festa, c1heranca, c1nega, c1jura, c1ferradura, c1portao, c1sonho, c1memoria, c1aura, c1medo, c1capital, c2riscado, c2cela, c2batedor, c2ponte, c2segura, c2manha, c2corda, c2fogo, c2junto, c2remendo, c2gaveta };
 })();
