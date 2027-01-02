@@ -138,3 +138,7 @@ Limite dado pela pessoa: **até 40 segundos por vídeo** (uns oito planos de 5 s
 - Aura livre: `T.auraL = 1`; `acende()` em `cap1b.js` (1,5 vez a força em todos, uma vez por luta, −1 de carma se matar gente, aliados perdem a vez com `B.susto`). `briga` aceita `aura: n` para liberar com outra força. O teto de nível passa a 20 com `c2.p` > 9.
 - Mapa `SALAS.corda`; pinturas por `bairros/corda.py`, `bairros/corda_mapa.py` e `cidade/brask_luta.py`. Cenas `c2corda`, `c2fogo`, `c2junto`, `c2remendo`. Teste: `fotos/teste-corda.js URL opcao [passo] [nivel] [LxA] [aura|junto]`.
 - Não verificado: celular de verdade e como as lutas parecem para gente (o robô não caiu nenhuma vez no nível 17 e 18).
+
+## Vídeo em quadrinho animado (teste, 02/01/2027)
+A pessoa não gostou do Wan 2.2 e pediu para testar outro jeito: as imagens dela, sem redesenhar, com camadas, fogo, pano, brasa, câmera e som feitos por código. Ela ainda não disse se aprovou. Isto muda a decisão de antes ("não montar nada do vídeo") só para este estilo.
+`cena/ferramentas/video/quadrinho/`: `cam.py` (recorte com skytnt/anime-seg e profundidade com Depth Anything V2 Small, os dois Apache 2.0, do Hugging Face), `plate.py` (fundo atrás dos personagens com LaMa, Apache 2.0), `quad.py` (câmera e quadros; `foto t...` para conferir, `parte total saida` para montar em paralelo), `som.py` (som sintetizado). As imagens de entrada são `fica.png` e `foge.png`, ampliadas em dobro por `bairros/nitidez.py` (`*-g.png`). 18 s levam cerca de 2 minutos.
