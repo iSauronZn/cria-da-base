@@ -10,4 +10,4 @@ for o,f in (('corta','cd-corda'),('aura','cd-aura'),('junto','cd-junto'),('remen
     I=le(f)
     if I is not None: cv2.imwrite(R0+f'cena/arte/corda-{o}.webp',cv2.resize(I,(round(I.shape[1]*1700/I.shape[0]),1700),interpolation=cv2.INTER_LANCZOS4),Q)
 I=le('cd-mapa-nit')
-if I is not None: cv2.imwrite(R0+'arte/ponte-velha.webp',cv2.resize(I,(2560,1440),interpolation=cv2.INTER_AREA),Q)
+if I is not None: cv2.imwrite(R0+'arte/ponte-velha.webp',cv2.resize(I,(2246,1354),interpolation=cv2.INTER_AREA),Q)

@@ -118,7 +118,7 @@ A preparação da placa de vídeo do PC (ComfyUI) segue em outra conversa. Na co
 - Lendário: a ideia é exigir os três passos quase perfeitos. Ainda não existe.
 - Fundos: `arte/forja-{fogo,bigorna,agua}.webp`; o ponto principal de cada um fica em `FUNDO`. Teste: `fotos/teste-forja.js`.
 
-**Aura fora da luta do Garra** (decidido pela pessoa em 01/01/2027, ainda não feito): volta na escolha da ponte com o Brask e fica liberada para todas as batalhas **no fim do capítulo 2**, depois dessa luta. Uma vez por luta; dano que acompanha o nível (ajuda contra grupo, não derruba chefe sozinha); matar com ela pesa no carma e assusta quem está perto; cresce a cada pedaço da espada do Bran.
+**Aura fora da luta do Garra** (decidido pela pessoa em 01/01/2027, feito na ponte do Brask; só falta crescer a cada pedaço): volta na escolha da ponte com o Brask e fica liberada para todas as batalhas **no fim do capítulo 2**, depois dessa luta. Uma vez por luta; dano que acompanha o nível (ajuda contra grupo, não derruba chefe sozinha); matar com ela pesa no carma e assusta quem está perto; cresce a cada pedaço da espada do Bran.
 
 **Vídeo de fim de capítulo, ideia nova** (pedido da pessoa em 01/01/2027, ainda não aprovado o teste): o do capítulo 1 ficou bom, mas "em partes", porque cada plano nasceu de um recorte sem ligação com o outro. Agora cada vídeo conta, como anime contínuo, o momento mais forte do fim do capítulo, **sem usar os recortes do jogo**. Exemplo da pessoa, prólogo: Bran contra os soldados, perde o controle com os aldeões, estende a mão para a menina (Lina), ela tem medo e vai embora. Caminho proposto: quadros-chave pintados do zero aqui (FLUX.2 com o personagem de referência), todos no mesmo lugar e luz; no PC, Wan 2.2 com primeiro e último quadro, e o último quadro de um plano é o primeiro do seguinte.
 Limite dado pela pessoa: **até 40 segundos por vídeo** (uns oito planos de 5 s encadeados).
@@ -130,3 +130,11 @@ Limite dado pela pessoa: **até 40 segundos por vídeo** (uns oito planos de 5 s
 - Golpe **Ninguém passa** (`muro`, 3 de fôlego): todos batem no herói, ele defende e devolve cada golpe (70% da força). A lista de golpes do Téo sai de `golpesDe()` em `cap1b.js`; golpe novo de lembrança entra ali.
 - Pinturas: `cidade/bran_ponte.py` (Bran de luta) e `bairros/ponte.py` (fundo e quadrinhos). Cenas `c2ponte`, `c2segura`, `c2manha`, já em Rever cenas. Teste: `fotos/teste-ponte.js`. `teste-riscado.js` aceita `VEL=4` (a parte 4 é longa em velocidade normal).
 - Vídeo do prólogo: a pessoa recebeu os pedidos das 11 imagens (7 trechos). Ela gera no ChatGPT e manda; aqui se confere e se escreve o texto do movimento para o ComfyUI.
+
+## Uma ponte: a emboscada do Brask (feita)
+- `c2.p` 9 com `c2.o` 0 a 5, depois da lembrança (`T.m15`); termina em `c2.p` 10 ("A gaveta", o arquivo com a Maeve: próxima parte). Código em `cap2.js`: `alvoO`, `poeCorda`, `escolta`, `meioPonte`, `trinta`, `torre`, `relata4`. Checkpoints: `c2.o`, `c2.cc` (cena da corda já vista), `c2.meio = 'bk'` (Brask vencido). `mundo()` retoma o 2 e o 3.
+- Escolha na ponte, `c2.ponte`: `aura` (Téo sozinho, companheiros com medo, chefe enfrentado só) ou `junto` (três ondas com Corin e Sela, Téo ferido, chefe em grupo). Depois, `c2.brask`: `vivo` ou `morto`. Runa fica devendo uma: `c2.divida`. Ninguém do grupo morre: a pergunta do roteiro ainda não foi decidida pela pessoa.
+- Chefe: defender o golpe pesado prende os dois ferros e deixa Brask tonto (`B.ult`); abaixo de metade da vida ele repete o pesado. Segundo pedaço: `c2.ped = 2`.
+- Aura livre: `T.auraL = 1`; `acende()` em `cap1b.js` (1,5 vez a força em todos, uma vez por luta, −1 de carma se matar gente, aliados perdem a vez com `B.susto`). `briga` aceita `aura: n` para liberar com outra força. O teto de nível passa a 20 com `c2.p` > 9.
+- Mapa `SALAS.corda`; pinturas por `bairros/corda.py`, `bairros/corda_mapa.py` e `cidade/brask_luta.py`. Cenas `c2corda`, `c2fogo`, `c2junto`, `c2remendo`. Teste: `fotos/teste-corda.js URL opcao [passo] [nivel] [LxA] [aura|junto]`.
+- Não verificado: celular de verdade e como as lutas parecem para gente (o robô não caiu nenhuma vez no nível 17 e 18).

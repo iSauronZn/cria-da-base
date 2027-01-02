@@ -51,6 +51,12 @@ window.INTERIOR = (() => {
     mesas: [[940, 580, 42, 22], [1018, 578, 32, 22], [355, 500, 36, 28]], fogo: [[940, 574, .8]], luzes: [[940, 560, 190, 'rgba(255,150,60,.34)'], [1000, 120, 90, 'rgba(30,20,40,.25)']],
     lugar: { entra: [642, 676], galeria: [968, 220], caixa: [1030, 396], veio: [[345, 388], [590, 248], [868, 242], [1040, 336], [425, 580]], lenha: [[735, 612], [820, 250]], erva: [[530, 610], [800, 622], [480, 318]], bichos: [['ratao', 480, 430, 2, 0], ['ratao', 640, 300, 3, 1], ['ratao', 750, 430, 2, 1], ['lobo2', 470, 550, 2, 0], ['lobo2', 790, 575, 2, 1], ['ladrao', 920, 490, 2, 1], ['ladrao', 900, 320, 3, 0]] },
   };
+  /* A ponte velha da Estrada do Rei, só na missão do Brask (FLUX.2; o penhasco da torre foi trazido até a ponte por corda_mapa.py) */
+  SALAS.corda = {
+    img: 'arte/ponte-velha.webp', w: 1123, h: 677, k: 1.5, q: 1.25, entra: [632, 640], sai: [560, 664, 150, 13], am: 'vento', tm: 'tenso', tom: '#d2d4e2', fora: '#141820', tapa: [], frente: [], mesas: [], fogo: [], luzes: [[822, 176, 90, 'rgba(255,170,80,.34)']],
+    piso: [[540, 677], [545, 620], [590, 588], [598, 575], [604, 385], [640, 376], [700, 350], [728, 322], [752, 292], [752, 240], [786, 218], [824, 224], [816, 262], [806, 316], [764, 362], [700, 386], [676, 392], [680, 575], [700, 592], [720, 620], [720, 677]],
+    lugar: { entra: [632, 640], meio: [639, 480], norte: [668, 372], torre: [806, 236], carga: [770, 622] },
+  };
   /* Esgotos, debaixo do bairro baixo (feito aqui, FLUX.2 no traço dos bairros) */
   SALAS.esgoto = {
     img: 'arte/esgoto.webp', w: 1280, h: 720, k: 1.5, q: 1.25, entra: [620, 682], sai: [470, 706, 470, 14], am: 'vento', tm: 'tenso', tom: '#eef2f4', fora: '#0c0d10', tapa: [], frente: [], mesas: [],
