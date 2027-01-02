@@ -142,3 +142,10 @@ Limite dado pela pessoa: **até 40 segundos por vídeo** (uns oito planos de 5 s
 ## Vídeo em quadrinho animado (teste, 02/01/2027)
 A pessoa não gostou do Wan 2.2 e pediu para testar outro jeito: as imagens dela, sem redesenhar, com camadas, fogo, pano, brasa, câmera e som feitos por código. Ela ainda não disse se aprovou. Isto muda a decisão de antes ("não montar nada do vídeo") só para este estilo.
 `cena/ferramentas/video/quadrinho/`: `cam.py` (recorte com skytnt/anime-seg e profundidade com Depth Anything V2 Small, os dois Apache 2.0, do Hugging Face), `plate.py` (fundo atrás dos personagens com LaMa, Apache 2.0), `quad.py` (câmera e quadros; `foto t...` para conferir, `parte total saida` para montar em paralelo), `som.py` (som sintetizado). As imagens de entrada são `fica.png` e `foge.png`, ampliadas em dobro por `bairros/nitidez.py` (`*-g.png`). 18 s levam cerca de 2 minutos.
+
+## A gaveta: o arquivo com a Maeve (feita)
+- `c2.p` 10 com `c2.q` 0 a 2 (`alvoQ`, `LIVROS`, `maeve`, `livro`, `gaveta` em `cap2.js`); termina em `c2.p` 11, "Vivo": a história do capítulo 2 acaba ali. `c2.ql` é um bit por livro lido; `c2.meio = 'gav'` guarda o ponto depois da cena. Guarda `c2.maeve` (`sabe` ou `calou`) e `c2.salvo = 1`.
+- Sala `arquivo` (`SALAS.arquivo`, `SALA.arquivo`), pela escada do fundo do salão; sair dela volta para o salão (`dentro('guilda', 'arquivo')`). Antes do passo 10 a escada só tem um aviso.
+- Liga com o prólogo: a carruagem da coroa e a mulher de capuz vermelho na estrada. Pistas novas, criadas aqui: o imposto cobrado três dias depois do incêndio, Maeve viu Téo menino no túmulo, e o papel não tem assinatura. A chave vem da casa do pai dela (o duque Casmir), sem dizer o nome.
+- Cena `c2gaveta`; pinturas por `interiores/arquivo.py`. Teste: `fotos/teste-gaveta.js URL opcao [LxA] [gav | semfoto]`.
+- Para fechar o capítulo 2: vídeo do fim e missões menores.

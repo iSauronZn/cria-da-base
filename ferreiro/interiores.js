@@ -51,6 +51,12 @@ window.INTERIOR = (() => {
     mesas: [[940, 580, 42, 22], [1018, 578, 32, 22], [355, 500, 36, 28]], fogo: [[940, 574, .8]], luzes: [[940, 560, 190, 'rgba(255,150,60,.34)'], [1000, 120, 90, 'rgba(30,20,40,.25)']],
     lugar: { entra: [642, 676], galeria: [968, 220], caixa: [1030, 396], veio: [[345, 388], [590, 248], [868, 242], [1040, 336], [425, 580]], lenha: [[735, 612], [820, 250]], erva: [[530, 610], [800, 622], [480, 318]], bichos: [['ratao', 480, 430, 2, 0], ['ratao', 640, 300, 3, 1], ['ratao', 750, 430, 2, 1], ['lobo2', 470, 550, 2, 0], ['lobo2', 790, 575, 2, 1], ['ladrao', 920, 490, 2, 1], ['ladrao', 900, 320, 3, 0]] },
   };
+  /* O arquivo da guilda, no alto da escada do salão (FLUX.2) */
+  SALAS.arquivo = {
+    img: 'arte/int-arquivo.webp', w: 1120, h: 832, k: .68, entra: [568, 735], sai: [492, 796, 156, 36], am: 'vento', tm: 'casa', tom: '#dfe4f6', tapa: [], frente: [], mesas: [], fogo: [], luzes: [[172, 462, 300, 'rgba(255,180,90,.4)'], [567, 590, 230, 'rgba(120,160,230,.16)']],
+    piso: [[286, 420], [800, 420], [815, 480], [838, 575], [892, 600], [898, 730], [930, 768], [646, 768], [646, 832], [494, 832], [494, 768], [300, 768], [300, 716], [352, 590], [346, 452], [290, 446]],
+    lugar: { maeve: [420, 520], gaveta: [567, 428], livro0: [362, 610], livro1: [806, 470], livro2: [884, 660] },
+  };
   /* A ponte velha da Estrada do Rei, só na missão do Brask (FLUX.2; o penhasco da torre foi trazido até a ponte por corda_mapa.py) */
   SALAS.corda = {
     img: 'arte/ponte-velha.webp', w: 1123, h: 677, k: 1.5, q: 1.25, entra: [632, 640], sai: [560, 664, 150, 13], am: 'vento', tm: 'tenso', tom: '#d2d4e2', fora: '#141820', tapa: [], frente: [], mesas: [], fogo: [], luzes: [[822, 176, 90, 'rgba(255,170,80,.34)']],
