@@ -148,7 +148,7 @@ A pessoa não gostou do Wan 2.2 e pediu para testar outro jeito: as imagens dela
 - Sala `arquivo` (`SALAS.arquivo`, `SALA.arquivo`), pela escada do fundo do salão; sair dela volta para o salão (`dentro('guilda', 'arquivo')`). Antes do passo 10 a escada só tem um aviso.
 - Liga com o prólogo: a carruagem da coroa e a mulher de capuz vermelho na estrada. Pistas novas, criadas aqui: o imposto cobrado três dias depois do incêndio, Maeve viu Téo menino no túmulo, e o papel não tem assinatura. A chave vem da casa do pai dela (o duque Casmir), sem dizer o nome.
 - Cena `c2gaveta`; pinturas por `interiores/arquivo.py`. Teste: `fotos/teste-gaveta.js URL opcao [LxA] [gav | semfoto]`.
-- Para fechar o capítulo 2: vídeo do fim e missões menores.
+- Para fechar o capítulo 2 falta só o vídeo do fim.
 - **Plano da pessoa (02/01/2027):** ela gera as imagens que faltam com `cena/ferramentas/video/prologo/prompts.md` (nove cenas e quatro folhas de poses) e aqui se monta o vídeo completo do prólogo. Depois: fechar o capítulo 2, ver o que o capítulo 3 precisa e talvez começar.
 - Para dar mais vida: **See-through** (github.com/shitagaki-lab/see-through, código Apache 2.0, modelo openrail++ de 10 GB, roda em AMD), separa um personagem de anime em até 23 peças já completadas. A pessoa disse "ainda não" ao teste: só usar quando o vídeo completo for montado e ela concordar. Não faz corrida; para isso são as folhas de poses.
 - O vídeo do prólogo ainda é **teste**: depois de ver pronto, a pessoa decide se fica esse estilo ou se entra algum recurso de fora. O vídeo do capítulo 1 (`cena/video/capitulo-1.mp4`) **fica como está** por enquanto; talvez seja refeito por último.
@@ -156,3 +156,12 @@ A pessoa não gostou do Wan 2.2 e pediu para testar outro jeito: as imagens dela
 - **Vídeo do prólogo no jogo:** `cena/video/prologo.mp4` (11 MB) toca na cena nova `cinzas` (`prologo.js`), depois da morte de Bran e das cartas e antes do martelo e do nascimento do Téo. Baixa adiantado durante `campo`. Em Rever cenas é `filme0`. Teste: `teste-prologo-filme.js`.
 - **Estilo dos vídeos, decidido pela pessoa:** ela gostou mais do quadrinho animado feito aqui do que do vídeo do capítulo 1 feito com outro programa ("passou mais emoção"). Usar este estilo nos próximos. O do capítulo 1 fica como está por enquanto.
 - **Amigos da pessoa:** vão jogar desde o começo do prólogo. Mandar o link sem `#capitulo-1`.
+
+## Missões secundárias do capítulo 2 (feitas, 02/01/2027)
+- Tudo em `cap2b.js` (carrega antes do `cap2.js`, que chama `CAP2B` e guarda em `B2`). `MIS` tem nome, história, recado de "Alguém precisa de ajuda" (`pede`), a partir de que passo aparece (`ha`) e o que fazer em cada passo (`d`). `poe(m, onde)` liga as missões nas pessoas; `destino()` é a seta quando a pessoa aperta "Seguir".
+- Estado: `c2.lat[id] = { f }`, `f` 99 = feita; `c2.segue` = missão seguida. No meio de uma missão da história (`calmo()`) ninguém pede favor.
+- Quando aparecem (`c2.p`): Ivo 5, cabo do avô 6, moeda, aposta e casa sem porta 8, dívida 9 (só com `F.saq` `pao` ou `guarda`), carta de Nino 10, páginas 11.
+- Guardam para os próximos capítulos: `c2.rasgado` ou `c2.bau` (o desenho lendário rasgado: com Téo ou no baú do Hadrik), `c2.pipa` (`conta`, `segredo`), `c2.balde` (`serio`, `caiu`), `c2.tear` (`mostrou`, `calou`), `c2.ronda` (`saiu` = a guarda anotou o nome de Téo, `apagou` = casa marcada com giz), `c2.faixa`, `c2.rufo` (`amigo`, `sopa`, `foi`), `c2.carta2` (`volto`, `escrevo`, `verdade`), `c2.pag` (`pai`, `ela`), `c2.papel`, `c2.camag` (cama de graça na Alda).
+- História criada aqui: Ivo fugiu de uma escolta do Brask e não volta para não pôr Alda em perigo; o cabo do martelo do avô do Hadrik era oco, com a metade de baixo do desenho de uma espada lendária (falta a lâmina); Pipa pagou o cobrador com a moeda da Sela para salvar o Tomé, o menino marcado da casa sem porta; o campeão surpresa da taverna é o Corin com um balde; quem cortou as páginas foi Maeve aos nove anos, a pedido do pai (o duque Casmir), como se fosse um jogo.
+- Salas novas `taverna`, `ivo` e `tear`; cenas `c2ivo`, `c2cabo`, `c2moeda`, `c2porta`. Pinturas por `interiores/secundarias.py`; bonecos por `cidade/balde.py` e `cidade/tear.py`.
+- Testes: `fotos/teste-secundarias.js URL missao op [LxA] [saq] [rec]` (joga seguindo a seta) e `fotos/teste-pontos.js URL` (todo ponto tem caminho a pé).
