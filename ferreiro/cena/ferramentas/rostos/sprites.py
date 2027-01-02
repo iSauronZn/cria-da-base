@@ -1,0 +1,31 @@
+import json
+V,G=("Solid flat pure bright %s background"%c for c in ('green','magenta pink'))
+def est(f): return " 2D mobile game sprite art, stylized short proportions about four and a half heads tall with a big head, Korean manhwa ink line art with bold clean dark outlines, cel shading, rich colors, evenly lit, crisp silhouette, whole body visible from head to feet with margin. "+f+", no ground, no shadow, no text."
+VIS=" Three full body views of the same character standing still in one row with wide empty gaps between them: on the left the front view facing the viewer, in the middle a strict side profile view facing right with legs together and arms hanging down, on the right the back view seen from behind. Empty hands."
+LUTA=" Two full body side views of the same character facing right, in one row with a wide empty gap between them, both with completely empty hands and no weapon anywhere: on the left a combat ready stance facing right, knees bent, both closed fists held together in front of the belly; on the right a deep lunge to the right with both closed fists together stretched out far in front at chest height."
+KN=" Two full body views of the same character kneeling with both knees on the ground, sitting on the heels, head lowered in sorrow, empty hands resting on the thighs, in one row with a wide empty gap between them: on the left seen from the front, on the right a side view facing right."
+L=[]
+def p(n,t,ref,d,pose,f=V,lado=(960,576)):
+    q=dict(sai=f's/{n}-{t}.png',pedido=f+', no ground, no shadow, no text. '+d+pose+est(f),lado=list(lado))
+    if ref: q['ref']='rs/'+ref+'.png'
+    L.append(q)
+BR="This strong warrior: long messy black hair, black iron mask covering the lower face, dark leather armor with a black fur collar, torn crimson cape, tall dark boots"
+NU="This strong warrior without any mask: bare face, long messy black hair, scar on the forehead, dark leather armor with a black fur collar, torn dark cape, tall dark boots"
+VE="This old warrior: long messy grey hair, cracked black iron mask covering the lower face, worn dark leather armor with a grey fur collar, torn dark crimson cape, tall dark boots"
+IN="An enemy foot soldier in this drawing style: plain grey steel helmet, teal blue padded tunic over a mail shirt, dark trousers, leather boots"
+AR="An enemy archer in this drawing style: dark green hood, teal blue tunic, quiver of arrows on the back, dark trousers, leather boots"
+RU="This enemy commander, huge and broad: dark steel helmet with a golden plume, red beard, silver shoulder armor, dark teal armor, golden yellow cape"
+GU="This castle guard: golden helmet, plum purple tunic over mail, dark trousers, boots"
+VO="This guard captain: short black hair, black beard, golden shoulder armor, plum purple coat, dark purple cape, boots"
+AZ="A royal soldier in this drawing style: steel helmet, blue grey tunic with steel chest plate, dark trousers, boots"
+ME="This very young scared soldier, a teenage boy with messy red brown hair and no helmet: blue grey tunic too big for him, dark trousers, boots"
+H1="A medieval village man, dark brown hair, sage green shirt, brown trousers, worn boots"; H2="A medieval village old man, grey hair and grey beard, brown shirt, dark trousers, worn boots"; H3="A medieval village woman, long brown hair, faded rose dress with a dark skirt"
+for a in [('bran','l','bran-frente-mascara',BR+", no sword on the back.",LUTA),('inim','l','g-soldado-azul',IN+".",LUTA,G),('guarda','l','g-guarda',GU+".",LUTA),('velho','l','bran-velho-mascara',VE+".",LUTA),('rurik','l','g-rurik',RU+".",LUTA),('voss','l','g-voss',VO+".",LUTA),('az','l','g-soldado-azul',AZ+".",LUTA),('arq','l','g-soldado-azul',AR+".",LUTA,G),('menino','l','g-menino-inimigo',ME+".",LUTA),('h1','l',None,H1+".",LUTA,G),('h2','l',None,H2+".",LUTA),
+ ('bran','v','bran-frente-mascara',BR+", one single plain steel greatsword strapped diagonally on his back.",VIS),('nu','v','bran-frente',NU+", no sword.",VIS),('nu','k','bran-frente',NU+", no sword.",KN),('velho','v','bran-velho-mascara',VE+", no sword.",VIS),('velho','k','bran-velho-mascara',VE+", no sword.",KN),
+ ('oswin','v','g-oswin',"This veteran soldier: bald, thick grey beard, dark red tunic, steel shoulder armor, dark trousers, boots, short sword at the belt.",VIS),('sold','v','g-pell',"This foot soldier: plain steel helmet, dark red tunic, dark trousers, boots.",VIS),('garrick','v','g-garrick',"This soldier: short black hair, short black beard, brown skin, dark red tunic, dark trousers, boots.",VIS),('lute','v','g-lute',"This young skinny army cook boy: blond hair, a cooking pot worn as a helmet, dark red tunic, brown trousers.",VIS),('rurik','v','g-rurik',RU+".",VIS),
+ ('guarda','v','g-guarda',GU+".",VIS),('voss','v','g-voss',VO+".",VIS),('nessa','v','g-nessa',"This middle aged village baker woman: long brown hair, brown dress, cream apron.",VIS),('lina','v','g-lina',"This cute little eight year old village girl, much shorter, child proportions: long red hair, mustard yellow dress.",VIS),('ansel','v','g-ansel',"This traveling merchant: brown hair and beard, olive hood down on the shoulders, brown tunic, trousers.",VIS,G),('isolda','v','g-isolda',"This noble woman in a long crimson hooded cloak, hood up, pale face, dark red dress.",VIS),
+ ('h1','v',None,H1+".",VIS,G),('h2','v',None,H2+".",VIS),('h3','v',None,H3+", holding a small baby wrapped in a cream blanket in her arms.",VIS),('az','v','g-soldado-azul',AZ+".",VIS),('menino','v','g-menino-inimigo',ME+".",VIS)]: p(*a)
+W=" Game item sprites, each one separate, perfectly vertical, side by side in one row with wide empty gaps, handle at the bottom and blade pointing up. Korean manhwa ink line art, bold clean dark outlines, cel shading, evenly lit. "
+p('armas1','x',None,"Five medieval weapons: a huge plain steel greatsword with a long dark leather grip, a short steel sword, a one handed battle axe, a long wooden spear with a steel tip, a brown wooden longbow with string."+W,"",V,(960,640))
+p('armas2','x',None,"Three medieval kite shields seen from the front and two farm tools: a teal shield with steel rim, a plum purple shield with a golden rim, a steel grey blue shield, an iron pitchfork with a wooden handle, an iron shovel with a wooden handle."+W,"",G,(960,640))
+json.dump(L,open('sprites.json','w')); print(len(L))

@@ -1,0 +1,8 @@
+// fotos de cada lutador: guarda e golpe, dentro da luta de verdade
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});p.on('pageerror',e=>console.log('ERRO',e.message));p.on('requestfailed',r=>console.log('FALHOU',r.url()));
+await p.addInitScript(()=>localStorage.setItem('ferreiro-prologo-1',JSON.stringify({cena:'c1mundo',F:{t:{nv:3,xp:0,hp:90,moedas:40,arma:{n:'Espada',f:22},veste:{n:'Roupa',v:0},mat:{ferro:0,madeira:0,couro:0,erva:0},pocao:1,serv:1,lugar:'cidade',de:'centro'}}})));
+await p.goto('http://localhost:8123/');await p.waitForTimeout(900);await p.click('#cont');for(let i=0;i<50;i++){await p.waitForTimeout(200);if(await p.evaluate(()=>{if(CENA.estado.on&&CENA.estado.t>.3)CENA.pula();const q=document.getElementById('toca');if(!q.hidden)q.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true}));return JOGO.estado.livre&&JOGO.heroi.x>500}))break}
+const casos=JSON.parse(process.argv[3]);
+for(const [i,[ha,ini]] of casos.entries()){await p.evaluate(([ha,ini])=>{const e=ini.map(([bo,arma,esc])=>({nome:bo,look:{boneco:bo,arma,esc},hp:90,f:5,at:['corte']}));JOGO.luta({fundo:'vila',heroi:{nome:'Téo',look:{boneco:'teo',arma:ha},hp:90,max:90},ini:e})},[ha,ini]);await p.waitForTimeout(1500);
+const clip={x:0,y:200,width:390,height:330};await p.screenshot({path:`${process.argv[2]}/${i}-p.png`,clip});await p.evaluate(()=>{JOGO.B.h.golpe=1;for(const e of JOGO.B.ini)e.golpe=1});await p.waitForTimeout(120);await p.screenshot({path:`${process.argv[2]}/${i}-g.png`,clip});await p.evaluate(()=>JOGO.fechaLuta('nada'));await p.waitForTimeout(100)}
+await b.close()})()
